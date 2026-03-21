@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Box,
   IconButton,
@@ -14,6 +14,7 @@ import {
   Text,
   VStack,
   HStack,
+  chakra,
 } from "@chakra-ui/react";
 import { DownloadIcon } from "@chakra-ui/icons";
 import {
@@ -24,18 +25,25 @@ import {
   FaExpandAlt,
 } from "react-icons/fa";
 import { FaShareNodes, FaXTwitter } from "react-icons/fa6";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type MotionStyle,
+} from "framer-motion";
+
+const MotionBox = chakra(motion.div);
 
 const HomeProfilePhoto: React.FC = () => {
   const { colorMode } = useColorMode();
   const isDark = colorMode === "dark";
 
-  // Disclosure for Share Modal
   const {
     isOpen: isShareOpen,
     onOpen: onShareOpen,
     onClose: onShareClose,
   } = useDisclosure();
-  // Disclosure for Full Image Modal
   const {
     isOpen: isExpandOpen,
     onOpen: onExpandOpen,
@@ -63,7 +71,7 @@ const HomeProfilePhoto: React.FC = () => {
     {
       icon: <FaLinkedin />,
       label: "LinkedIn",
-      url: `https://www.linkedin.com/sharing/share-offsite/`,
+      url: "https://www.linkedin.com/sharing/share-offsite/",
     },
     {
       icon: <FaTelegram />,
@@ -81,7 +89,7 @@ const HomeProfilePhoto: React.FC = () => {
   ];
 
   const ActionButtons = [
-    { icon: <FaExpandAlt />, onClick: onExpandOpen }, // Added Expand
+    { icon: <FaExpandAlt />, onClick: onExpandOpen },
     {
       icon: <DownloadIcon />,
       onClick: () => window.open(profileImg, "_blank"),
@@ -93,6 +101,58 @@ const HomeProfilePhoto: React.FC = () => {
     })),
   ];
 
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [14, -14]), {
+    damping: 20,
+    stiffness: 180,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-14, 14]), {
+    damping: 20,
+    stiffness: 180,
+  });
+  const translateX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), {
+    damping: 16,
+    stiffness: 140,
+  });
+  const translateY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-12, 12]), {
+    damping: 16,
+    stiffness: 140,
+  });
+  const glareX = useTransform(mouseX, [-0.5, 0.5], [-28, 28]);
+  const glareY = useTransform(mouseY, [-0.5, 0.5], [-24, 24]);
+
+  const cardStyle = useMemo<MotionStyle>(
+    () => ({
+      rotateX,
+      rotateY,
+      transformStyle: "preserve-3d",
+      willChange: "transform",
+    }),
+    [rotateX, rotateY],
+  );
+
+  const handlePointerMove = (
+    event: React.MouseEvent<HTMLDivElement, MouseEvent>,
+  ) => {
+    if (isMobile) {
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+
+    mouseX.set(x - 0.5);
+    mouseY.set(y - 0.5);
+  };
+
+  const resetPointer = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <>
       <Box
@@ -101,11 +161,18 @@ const HomeProfilePhoto: React.FC = () => {
         height="340px"
         mx="auto"
         onMouseEnter={() => !isMobile && setHovered(true)}
-        onMouseLeave={() => !isMobile && setHovered(false)}
-        onClick={() => isMobile && onExpandOpen()} // Mobile tap expands image
+        onMouseLeave={() => {
+          if (!isMobile) {
+            setHovered(false);
+            resetPointer();
+          }
+        }}
+        onMouseMove={handlePointerMove}
+        onClick={() => isMobile && onExpandOpen()}
         overflow="visible"
+        style={{ perspective: "1100px" }}
       >
-        <Box
+        <MotionBox
           width="100%"
           height="100%"
           borderTopLeftRadius={{ base: "50px", md: "30px" }}
@@ -113,20 +180,47 @@ const HomeProfilePhoto: React.FC = () => {
           borderTopRightRadius={{ base: "40px", md: "50px" }}
           borderBottomRightRadius={{ base: "120px", md: "150px" }}
           overflow="hidden"
-          boxShadow="xl"
           border={isDark ? "solid 5px #222222" : "solid 5px #FFFFFF"}
           cursor="pointer"
+          boxShadow={
+            isDark
+              ? "0 30px 90px rgba(8, 12, 20, 0.85)"
+              : "0 22px 75px rgba(36, 54, 95, 0.24)"
+          }
+          style={isMobile ? undefined : cardStyle}
         >
+          <MotionBox
+            position="absolute"
+            inset={0}
+            zIndex={0}
+            bgGradient={
+              isDark
+                ? "radial(circle at 20% 10%, rgba(0,255,255,0.18), transparent 42%), radial(circle at 90% 90%, rgba(116,91,255,0.22), transparent 45%)"
+                : "radial(circle at 20% 10%, rgba(0,157,255,0.22), transparent 40%), radial(circle at 90% 90%, rgba(124,58,237,0.24), transparent 48%)"
+            }
+            style={isMobile ? undefined : { x: translateX, y: translateY }}
+          />
           <Image
             src={profileImg}
             alt="Profile"
             width="100%"
             height="100%"
             objectFit="cover"
+            position="relative"
+            zIndex={1}
             transition="0.3s ease"
-            filter={hovered ? "grayscale(40%)" : "none"}
+            filter={hovered ? "grayscale(22%) contrast(1.05)" : "none"}
           />
-        </Box>
+          <MotionBox
+            position="absolute"
+            inset={0}
+            zIndex={2}
+            bgGradient="linear(to-br, whiteAlpha.300, transparent 48%, whiteAlpha.50)"
+            style={isMobile ? undefined : { x: glareX, y: glareY }}
+            mixBlendMode="screen"
+            pointerEvents="none"
+          />
+        </MotionBox>
 
         {!isMobile &&
           hovered &&
