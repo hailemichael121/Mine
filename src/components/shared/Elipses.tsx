@@ -1,5 +1,5 @@
 import { Stack } from "@chakra-ui/react";
-import { ElipseMold } from "../../pages";
+import ElipseMold from "./ElipseMold";
 
 const Elipses = () => {
   return (

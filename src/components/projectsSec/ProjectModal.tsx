@@ -106,12 +106,16 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
           zIndex={1}
           color={colorMode === "dark" ? "white" : "black"}
         />
-        <Flex direction={isMobile ? "column" : "row"} h="full">
+        <Flex direction={isMobile ? "column" : "row"} minH={{ md: "520px" }}>
           {!isMobile && (
             <Box
-              flex={1}
+              flex="1.15"
               position="relative"
+              minH="520px"
               bg={colorMode === "dark" ? "gray.800" : "gray.100"}
+              display="flex"
+              alignItems="center"
+              justifyContent="center"
             >
               {video ? (
                 <video
@@ -129,10 +133,15 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
               ) : images && images.length > 0 ? (
                 <>
                   <Image
-                    src={images[currentImageIndex]}
+                    src={
+                      images[currentImageIndex].startsWith("/")
+                        ? images[currentImageIndex]
+                        : `/${images[currentImageIndex]}`
+                    }
                     alt={title}
                     w="100%"
                     h="100%"
+                    maxH="520px"
                     objectFit="contain"
                     p={4}
                   />
@@ -258,7 +267,13 @@ const ProjectModal: React.FC<ProjectModalProps> = ({
                   ) : (
                     <>
                       <Image
-                        src={images?.[currentImageIndex] || ""}
+                        src={
+                          images?.[currentImageIndex]
+                            ? images[currentImageIndex].startsWith("/")
+                              ? images[currentImageIndex]
+                              : `/${images[currentImageIndex]}`
+                            : ""
+                        }
                         alt={title}
                         w="100%"
                         maxH="300px"

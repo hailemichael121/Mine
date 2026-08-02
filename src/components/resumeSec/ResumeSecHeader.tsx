@@ -1,31 +1,43 @@
 import { Heading, HStack, Text, Box, useColorMode } from "@chakra-ui/react";
 import { motion } from "framer-motion";
-import { FaFileAlt } from "react-icons/fa";
+import { FaGraduationCap } from "react-icons/fa";
 
 const ResumeSecHeader: React.FC = () => {
   const { colorMode } = useColorMode();
   const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
   return (
-    <Box mb={10}>
-      <HStack spacing={4} align="center">
+    <Box mb={{ base: 6, md: 10 }}>
+      <HStack spacing={{ base: 3, md: 4 }} align="center">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <FaFileAlt size={30} color={baseColor} />
+          <Box fontSize={{ base: "22px", md: "30px" }} color={baseColor}>
+            <FaGraduationCap />
+          </Box>
         </motion.div>
-        <Box>
-          <Heading as="h1" size="xl" fontWeight="700" color={baseColor}>
-            My Resume
+        <Box minW={0}>
+          <Heading
+            as="h1"
+            fontSize={{ base: "2xl", md: "3xl" }}
+            fontWeight="700"
+            color={baseColor}
+          >
+            Education
           </Heading>
-          <Text fontSize="lg" color={baseColor} mt={1} opacity={0.75}>
-            Education, Experience & Skills
+          <Text
+            fontSize={{ base: "sm", md: "lg" }}
+            color={baseColor}
+            mt={1}
+            opacity={0.75}
+          >
+            The schools that shaped the craft
           </Text>
         </Box>
       </HStack>
       <Box
-        mt={6}
+        mt={{ base: 4, md: 6 }}
         height="1px"
         width={{ base: "100%", md: "70%" }}
         bg={baseColor}

@@ -1,15 +1,22 @@
 // components/projectsSec/ProjectsCurtain.tsx
+"use client";
+
 import { useState, useRef, useEffect } from "react";
 import { Box, Icon, Flex, useColorMode } from "@chakra-ui/react";
 import { ChevronDownIcon } from "@chakra-ui/icons";
 import { motion } from "framer-motion";
-import { Projects } from "../../pages";
+import Projects from "../../views/Projects";
 
 const ProjectsCurtain = () => {
   const { colorMode } = useColorMode();
   const [isExpanded, setIsExpanded] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [visibleHeight, setVisibleHeight] = useState(0);
+  const [visibleHeight, setVisibleHeight] = useState(320);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (containerRef.current) {
@@ -21,7 +28,6 @@ const ProjectsCurtain = () => {
     }
   }, []);
 
-  // Updated gradient with completely transparent top
   const gradient =
     colorMode === "dark"
       ? "linear-gradient(to bottom, rgba(34,34,34,0) 0%, rgba(34,34,34,0.3) 30%, rgba(34,34,34,0.7) 70%, rgba(34,34,34,1) 100%)"
@@ -39,7 +45,6 @@ const ProjectsCurtain = () => {
         <Projects />
       </Box>
 
-      {/* Curtain overlay with smooth fade */}
       {!isExpanded && (
         <Box
           position="absolute"
@@ -53,27 +58,37 @@ const ProjectsCurtain = () => {
         />
       )}
 
-      {/* Animated arrow button */}
       <Flex justify="center" mt={4}>
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{
-            repeat: Infinity,
-            duration: 1.5,
-            ease: "easeInOut",
-          }}
-          style={{ cursor: "pointer" }}
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
+        {mounted ? (
+          <motion.div
+            animate={{ y: [0, 5, 0] }}
+            transition={{
+              repeat: Infinity,
+              duration: 1.5,
+              ease: "easeInOut",
+            }}
+            style={{ cursor: "pointer" }}
+            onClick={() => setIsExpanded(!isExpanded)}
+          >
+            <Icon
+              as={ChevronDownIcon}
+              w={10}
+              h={10}
+              color={colorMode === "dark" ? "white" : "gray.700"}
+              transform={isExpanded ? "rotate(180deg)" : "rotate(0deg)"}
+              transition="transform 0.3s ease"
+            />
+          </motion.div>
+        ) : (
           <Icon
             as={ChevronDownIcon}
             w={10}
             h={10}
             color={colorMode === "dark" ? "white" : "gray.700"}
-            transform={isExpanded ? "rotate(180deg)" : "rotate(0deg)"}
-            transition="transform 0.3s ease"
+            cursor="pointer"
+            onClick={() => setIsExpanded(!isExpanded)}
           />
-        </motion.div>
+        )}
       </Flex>
     </Box>
   );

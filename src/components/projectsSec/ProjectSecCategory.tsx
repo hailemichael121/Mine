@@ -54,7 +54,7 @@ const ProjectSecCategory: React.FC<Props> = ({
     ...(projectCounts.fullstack
       ? [{ name: "Full Stack", count: projectCounts.fullstack }]
       : []),
-  ];
+  ].filter((category) => category.name === "All Projects" || category.count > 0);
 
   // Mobile view - dropdown menu
   if (isMobile) {

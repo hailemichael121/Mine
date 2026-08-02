@@ -1,4 +1,4 @@
-import { useColorMode, Tooltip, useBreakpointValue } from "@chakra-ui/react";
+import { useColorMode, useBreakpointValue } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import React, { useState, useEffect } from "react";
 import {
@@ -9,7 +9,7 @@ import {
   FaTelegram,
 } from "react-icons/fa6";
 
-const MotionDiv = motion.div;
+const MotionButton = motion.button;
 
 const socials = [
   {
@@ -31,7 +31,7 @@ const socials = [
   {
     icon: FaXTwitter,
     url: "https://www.x.com/hailemichael121",
-    label: "X / Twitter",
+    label: "X",
   },
 ];
 
@@ -39,18 +39,16 @@ const HomeSocialMediaBtn: React.FC = () => {
   const { colorMode } = useColorMode();
   const isDark = colorMode === "dark";
   const [mounted, setMounted] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // RESPONSIVE VALUES
-  // Mobile: 40px buttons | Desktop: 48px (slightly reduced from your 52px)
-  const btnSize = useBreakpointValue({ base: 40, md: 48 }) || 40;
-  // Mobile: 280px wide | Desktop: 350px wide
-  const containerWidth =
-    useBreakpointValue({ base: 280, sm: 320, md: 350 }) || 280;
-  const iconSize = useBreakpointValue({ base: 18, md: 22 }) || 18;
+  const btnSize = useBreakpointValue({ base: 38, md: 44 }) || 38;
+  const iconSize = useBreakpointValue({ base: 16, md: 20 }) || 16;
+  const fontSize = useBreakpointValue({ base: "11px", md: "13px" }) || "11px";
+  const gap = useBreakpointValue({ base: 8, md: 10 }) || 8;
 
   const baseColor = isDark ? "#FFFFFF" : "#262626";
   const invertColor = isDark ? "#262626" : "#FFFFFF";
@@ -60,94 +58,101 @@ const HomeSocialMediaBtn: React.FC = () => {
   return (
     <div
       style={{
-        position: "relative",
         width: "100%",
-        // Reduced height to keep it tight
-        height: btnSize + 20 + "px",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        flexWrap: "nowrap",
+        gap: `${gap}px`,
         marginTop: "20px",
         marginBottom: "10px",
         overflow: "visible",
       }}
     >
-      <div
-        style={{
-          position: "relative",
-          width: containerWidth + "px",
-          height: "100%",
-        }}
-      >
-        {socials.map((social, index) => {
-          const totalItems = socials.length;
-          const spacing =
-            (containerWidth - totalItems * btnSize) / (totalItems - 1);
-          const finalX =
-            (btnSize + spacing) * index - containerWidth / 2 + btnSize / 2;
-          const delay = index * 0.08;
+      {socials.map((social, index) => {
+        const isHovered = hovered === social.label;
 
-          return (
-            <Tooltip
-              key={social.label}
-              label={social.label}
-              placement="top"
-              hasArrow
-              bg={baseColor}
-              color={invertColor}
+        return (
+          <div
+            key={social.label}
+            style={{
+              position: "relative",
+              width: btnSize,
+              height: btnSize,
+              flexShrink: 0,
+              zIndex: isHovered ? 20 : socials.length - index,
+            }}
+          >
+            <MotionButton
+              type="button"
+              aria-label={social.label}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.06, duration: 0.35 }}
+              onMouseEnter={() => setHovered(social.label)}
+              onMouseLeave={() => setHovered(null)}
+              onFocus={() => setHovered(social.label)}
+              onBlur={() => setHovered(null)}
+              onClick={() => window.open(social.url, "_blank")}
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                height: btnSize,
+                width: isHovered ? "auto" : btnSize,
+                minWidth: btnSize,
+                paddingLeft: 0,
+                paddingRight: isHovered ? 14 : 0,
+                borderRadius: 999,
+                border: `1.2px solid ${baseColor}`,
+                backgroundColor: isHovered ? baseColor : "transparent",
+                color: isHovered ? invertColor : baseColor,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                cursor: "pointer",
+                overflow: "hidden",
+                whiteSpace: "nowrap",
+                transition:
+                  "background-color 0.25s ease, color 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease",
+                boxShadow: isHovered
+                  ? `0 10px 24px -16px ${baseColor}`
+                  : "none",
+              }}
             >
-              <MotionDiv
+              <span
                 style={{
-                  position: "absolute",
-                  top: "50%",
-                  left: "50%",
-                  width: btnSize + "px",
-                  height: btnSize + "px",
-                  backgroundColor: "transparent",
-                  borderRadius: "12px",
-                  border: `1.2px solid ${baseColor}`,
-                  display: "flex",
+                  width: btnSize,
+                  height: btnSize,
+                  flexShrink: 0,
+                  display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  cursor: "pointer",
-                  zIndex: socials.length - index,
-                  color: baseColor,
                 }}
-                initial={{
-                  y: 20,
-                  x: "-50%", // Keep horizontal centering
-                  translateX: 0,
-                  scale: 0.8,
-                  opacity: 0,
-                }}
-                animate={{
-                  y: "-50%", // Keep vertical centering
-                  translateX: finalX,
-                  scale: 1,
-                  opacity: 1,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 20,
-                  delay: delay,
-                }}
-                whileHover={{
-                  y: "-65%", // Slight lift
-                  scale: 1.1,
-                  backgroundColor: baseColor,
-                  color: invertColor,
-                  transition: { delay: 0, duration: 0.2 },
-                }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => window.open(social.url, "_blank")}
               >
                 {React.createElement(social.icon, { size: iconSize })}
-              </MotionDiv>
-            </Tooltip>
-          );
-        })}
-      </div>
+              </span>
+
+              <span
+                style={{
+                  display: "inline-block",
+                  maxWidth: isHovered ? 96 : 0,
+                  opacity: isHovered ? 1 : 0,
+                  overflow: "hidden",
+                  fontSize,
+                  fontWeight: 600,
+                  letterSpacing: "0.02em",
+                  paddingRight: isHovered ? 2 : 0,
+                  transition:
+                    "max-width 0.28s ease, opacity 0.2s ease, padding 0.28s ease",
+                }}
+              >
+                {social.label}
+              </span>
+            </MotionButton>
+          </div>
+        );
+      })}
     </div>
   );
 };

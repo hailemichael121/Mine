@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Box,
   Heading,
@@ -7,7 +9,7 @@ import {
   VStack,
   useBreakpointValue,
 } from "@chakra-ui/react";
-import { Link as RouterLink } from "react-router-dom";
+import NextLink from "next/link";
 import { blogPosts } from "./blogsData";
 
 const BlogsHighlight = () => {
@@ -16,15 +18,16 @@ const BlogsHighlight = () => {
   const surfaceColor = colorMode === "light" ? "#FFFFFF" : "#262626";
   const cards = blogPosts.slice(0, 3);
 
-  // Responsive values to prevent viewport overflow
-  const rotations = useBreakpointValue({
-    base: [-5, 0, 5],
-    md: [-10, 0, 10],
-  }) || [-5, 0, 5];
-  const offsets = useBreakpointValue({
-    base: [-60, 0, 60],
-    md: [-120, 0, 120],
-  }) || [-60, 0, 60];
+  const rotations =
+    useBreakpointValue({
+      base: [-5, 0, 5],
+      md: [-10, 0, 10],
+    }) || [-5, 0, 5];
+  const offsets =
+    useBreakpointValue({
+      base: [-60, 0, 60],
+      md: [-120, 0, 120],
+    }) || [-60, 0, 60];
   const cardWidth = useBreakpointValue({
     base: "160px",
     sm: "200px",
@@ -41,7 +44,7 @@ const BlogsHighlight = () => {
       px={{ base: 4, md: 8, lg: 16 }}
       py={{ base: 8, md: 14 }}
       bg={surfaceColor}
-      overflow="hidden" // Safety net to prevent horizontal scroll
+      overflow="hidden"
     >
       <VStack spacing={6} align="stretch" maxW="1200px" mx="auto">
         <HStack justify="space-between" flexWrap="wrap" spacing={4}>
@@ -58,8 +61,8 @@ const BlogsHighlight = () => {
             </Text>
           </Box>
           <Box
-            as={RouterLink}
-            to="/blogs"
+            as={NextLink}
+            href="/blogs/"
             border="1px solid"
             borderColor={baseColor}
             borderRadius="full"
@@ -85,12 +88,11 @@ const BlogsHighlight = () => {
             return (
               <Box
                 key={post.id}
-                as={RouterLink}
-                to="/blogs"
+                as={NextLink}
+                href="/blogs/"
                 position="absolute"
                 top="50%"
                 left="50%"
-                // Use the responsive values here
                 transform={`translate(-50%, -50%) rotate(${rotation}deg) translateX(${offset}px)`}
                 width={cardWidth}
                 height={cardHeight}
@@ -103,7 +105,7 @@ const BlogsHighlight = () => {
                 bgPosition="center"
                 boxShadow={`0 20px 40px -20px ${baseColor}66`}
                 transition="all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)"
-                zIndex={index === 1 ? 2 : 1} // Keep the middle card on top
+                zIndex={index === 1 ? 2 : 1}
                 _hover={{
                   zIndex: 10,
                   transform: `translate(-50%, -50%) rotate(0deg) translateX(${offset}px) scale(1.1)`,
