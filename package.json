@@ -2,7 +2,7 @@
   "name": "mine",
   "private": true,
   "version": "0.0.0",
-  "packageManager": "pnpm@11.8.0",
+  "packageManager": "pnpm@9.15.4",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
