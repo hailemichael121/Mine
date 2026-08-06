@@ -21,8 +21,8 @@ export interface ExtraItem {
 interface Props {
   apps: MobileAppItem[];
   extras: ExtraItem[];
-  selectedAppId: number | null;
   onAppSelect: (id: number) => void;
+  onDoubleTapLock?: () => void;
 }
 
 const ICON_RADIUS = "22%"; // iOS "squircle" proportion for a rounded-square icon
@@ -38,7 +38,10 @@ const AppIcon: React.FC<{
   <VStack spacing={1.5} w="100%">
     <Box
       as={onClick ? "button" : "div"}
-      onClick={onClick}
+      onClick={(e) => {
+        e.stopPropagation(); // prevent triggering wallpaper background double tap
+        onClick?.();
+      }}
       position="relative"
       w={size}
       h={size}
@@ -85,8 +88,23 @@ export const MobileHomeScreen: React.FC<Props> = ({
   apps,
   extras,
   onAppSelect,
+  onDoubleTapLock,
 }) => {
   const [folderOpen, setFolderOpen] = useState(false);
+  const lastTapRef = useState(() => ({ current: 0 }))[0];
+
+  const handleWallpaperClick = () => {
+    const now = Date.now();
+    const DOUBLE_TAP_DELAY = 300;
+
+    if (now - lastTapRef.current < DOUBLE_TAP_DELAY) {
+      // Double tap on Home Screen wallpaper -> lock phone!
+      onDoubleTapLock?.();
+      lastTapRef.current = 0;
+    } else {
+      lastTapRef.current = now;
+    }
+  };
 
   // Group the "in progress" apps into a folder, like iOS groups related apps.
   const { folderApps, gridApps } = useMemo(() => {
@@ -101,7 +119,14 @@ export const MobileHomeScreen: React.FC<Props> = ({
   const dockExtra = extras[0];
 
   return (
-    <Box w="100%" h="100%" position="relative" overflow="hidden">
+    <Box
+      w="100%"
+      h="100%"
+      position="relative"
+      overflow="hidden"
+      onClick={handleWallpaperClick}
+      cursor="pointer"
+    >
       {/* Scrollable icon surface */}
       <Box w="100%" h="100%" overflowY="auto" px="18px" pt="6px" pb="118px" sx={{ "&::-webkit-scrollbar": { display: "none" } }}>
         {/* Featured widget — the "iOS widget" touch: a 2-wide card summarizing the portfolio */}

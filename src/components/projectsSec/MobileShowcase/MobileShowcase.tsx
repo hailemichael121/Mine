@@ -105,6 +105,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                   apps={projects}
                   extras={HOME_SCREEN_EXTRAS}
                   onAppSelect={(id) => handleAppSelect(id)}
+                  onDoubleTapLock={() => setIsLocked(true)}
                 />
               </IPhoneFrame>
             </Box>

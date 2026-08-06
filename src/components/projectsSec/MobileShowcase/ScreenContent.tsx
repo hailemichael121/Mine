@@ -20,6 +20,7 @@ interface Props {
   apps: MobileAppItem[];
   extras: ExtraItem[];
   onAppSelect: (id: number) => void;
+  onDoubleTapLock?: () => void;
 }
 
 export const ScreenContent: React.FC<Props> = ({
@@ -27,6 +28,7 @@ export const ScreenContent: React.FC<Props> = ({
   apps,
   extras,
   onAppSelect,
+  onDoubleTapLock,
 }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
@@ -49,8 +51,8 @@ export const ScreenContent: React.FC<Props> = ({
       <MobileHomeScreen
         apps={apps}
         extras={extras}
-        selectedAppId={null}
         onAppSelect={onAppSelect}
+        onDoubleTapLock={onDoubleTapLock}
       />
     );
   }
