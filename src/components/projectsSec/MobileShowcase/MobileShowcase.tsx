@@ -23,10 +23,8 @@ const HOME_SCREEN_EXTRAS: ExtraItem[] = [
 
 export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   const { colorMode } = useColorMode();
-  // Single source of truth state for active app selection (null = home screen)
-  const [selectedAppId, setSelectedAppId] = useState<number | null>(
-    projects.length > 0 ? projects[0].id : null,
-  );
+  // Single source of truth state for active app selection (null = home screen by default)
+  const [selectedAppId, setSelectedAppId] = useState<number | null>(null);
 
   const selectedApp = useMemo(
     () => projects.find((p) => p.id === selectedAppId) || null,

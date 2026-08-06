@@ -124,7 +124,8 @@ export const ScreenContent: React.FC<Props> = ({
               alt={`${selectedApp.title} screenshot`}
               w="100%"
               h="100%"
-              objectFit="cover"
+              objectFit="contain"
+              bg="#0F172A"
             />
           </motion.div>
         )}

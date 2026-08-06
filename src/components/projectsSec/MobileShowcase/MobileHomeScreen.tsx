@@ -254,38 +254,83 @@ export const MobileHomeScreen: React.FC<Props> = ({
         })}
       </SimpleGrid>
 
-      {/* Dock Bar at Bottom */}
+      {/* Dock Bar at Bottom (Authentic iOS Style) */}
       <Flex
         position="absolute"
-        bottom="20px"
+        bottom="16px"
         left="50%"
         transform="translateX(-50%)"
-        w="90%"
+        w="92%"
         px={3}
         py={2}
-        borderRadius="24px"
-        bg="rgba(255, 255, 255, 0.15)"
-        backdropFilter="blur(20px)"
-        border="1px solid rgba(255, 255, 255, 0.2)"
+        borderRadius="26px"
+        bg="rgba(255, 255, 255, 0.18)"
+        backdropFilter="blur(24px)"
+        border="1px solid rgba(255, 255, 255, 0.25)"
         justify="space-around"
         align="center"
+        zIndex={10}
       >
-        {apps.slice(0, 4).map((app) => (
+        {/* Phone */}
+        <Flex
+          w="44px"
+          h="44px"
+          borderRadius="12px"
+          bg="linear-gradient(135deg, #34C759, #248A3D)"
+          align="center"
+          justify="center"
+          boxShadow="0 4px 12px rgba(0, 0, 0, 0.3)"
+          cursor="pointer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+        </Flex>
+        {/* Safari */}
+        <Flex
+          w="44px"
+          h="44px"
+          borderRadius="12px"
+          bg="linear-gradient(135deg, #007AFF, #0A53A8)"
+          align="center"
+          justify="center"
+          boxShadow="0 4px 12px rgba(0, 0, 0, 0.3)"
+          cursor="pointer"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polygon points="12,6 15,15 6,12 9,9" fill="white"/>
+          </svg>
+        </Flex>
+        {/* Messages */}
+        <Flex
+          w="44px"
+          h="44px"
+          borderRadius="12px"
+          bg="linear-gradient(135deg, #34C759, #28A745)"
+          align="center"
+          justify="center"
+          boxShadow="0 4px 12px rgba(0, 0, 0, 0.3)"
+          cursor="pointer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+          </svg>
+        </Flex>
+        {/* User First App */}
+        {apps.length > 0 && (
           <Box
-            key={`dock-${app.id}`}
             w="44px"
             h="44px"
             borderRadius="12px"
             overflow="hidden"
             cursor="pointer"
-            onClick={() => handleAppTap(app.id)}
-            _hover={{ transform: "scale(1.1)" }}
-            transition="all 0.15s ease"
+            onClick={() => handleAppTap(apps[0].id)}
             boxShadow="0 4px 12px rgba(0, 0, 0, 0.3)"
           >
-            <Image src={app.icon} alt={app.title} w="100%" h="100%" objectFit="cover" />
+            <Image src={apps[0].icon} alt={apps[0].title} w="100%" h="100%" objectFit="cover" bg="#0F172A" />
           </Box>
-        ))}
+        )}
       </Flex>
     </Box>
   );

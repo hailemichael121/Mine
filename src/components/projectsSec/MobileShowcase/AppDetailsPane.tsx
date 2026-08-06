@@ -36,28 +36,7 @@ export const AppDetailsPane: React.FC<Props> = ({
     colorMode === "dark" ? "rgba(255, 255, 255, 0.05)" : "rgba(38, 38, 38, 0.05)";
 
   if (!selectedApp) {
-    return (
-      <Box
-        p={{ base: 5, md: 6 }}
-        borderRadius="3xl"
-        border="1px dashed"
-        borderColor={baseColor}
-        opacity={0.8}
-        bg={subtleBg}
-        textAlign="center"
-      >
-        <Icon as={FiGrid} boxSize={8} color={baseColor} mb={3} opacity={0.6} />
-        <Heading size="md" mb={2} color={baseColor}>
-          Interactive Virtual Mobile Showcase
-        </Heading>
-        <Text color={baseColor} opacity={0.7} fontSize="sm" mb={4}>
-          Tap any app icon on the 3D iPhone screen or select from the list on the right to preview live features and details.
-        </Text>
-        <Tag size="md" variant="outline" borderColor={baseColor} color={baseColor}>
-          5 Mobile Apps Included
-        </Tag>
-      </Box>
-    );
+    return null;
   }
 
   return (
