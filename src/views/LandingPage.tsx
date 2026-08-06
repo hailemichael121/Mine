@@ -4,12 +4,24 @@ import dynamic from "next/dynamic";
 import { Box, Heading, SimpleGrid, Text, useColorMode } from "@chakra-ui/react";
 import NavigationBar from "./NavigationBar";
 import Home from "./Home";
-import About from "./About";
-import Experience from "./Experience";
-import Resume from "./Resume";
 import SideMenu from "../components/shared/SideMenu";
 import Footer from "../components/shared/Footer";
 import { projects } from "../components/projectsSec/dummyData";
+
+const About = dynamic(() => import("./About"), {
+  ssr: false,
+  loading: () => <Box minH="400px" />,
+});
+
+const Experience = dynamic(() => import("./Experience"), {
+  ssr: false,
+  loading: () => <Box minH="400px" />,
+});
+
+const Resume = dynamic(() => import("./Resume"), {
+  ssr: false,
+  loading: () => <Box minH="400px" />,
+});
 
 function ProjectsFallback() {
   const { colorMode } = useColorMode();
