@@ -45,7 +45,6 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     setSelectedAppId(projects[prevIdx].id);
   };
 
-  const baseColor = colorMode === "dark" ? "#FFFFFF" : "#262626";
   const surfaceColor = colorMode === "light" ? "transparent" : "#222222";
 
   return (

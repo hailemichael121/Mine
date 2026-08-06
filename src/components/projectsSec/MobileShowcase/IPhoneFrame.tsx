@@ -91,6 +91,9 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { rotateX, rotateY, pointerPos, isSupported } = useTilt(containerRef);
   const [currentTime, setCurrentTime] = useState("");
+  const [currentDate, setCurrentDate] = useState("");
+  const [isScreenOff, setIsScreenOff] = useState(false);
+  const lastTapRef = useRef<number>(0);
 
   useEffect(() => {
     const updateTime = () => {
@@ -98,11 +101,36 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
       const hours = now.getHours().toString().padStart(2, "0");
       const minutes = now.getMinutes().toString().padStart(2, "0");
       setCurrentTime(`${hours}:${minutes}`);
+
+      const options: Intl.DateTimeFormatOptions = {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+      };
+      setCurrentDate(now.toLocaleDateString("en-US", options));
     };
+
     updateTime();
     const interval = setInterval(updateTime, 10000);
     return () => clearInterval(interval);
   }, []);
+
+  const handleScreenClick = () => {
+    const now = Date.now();
+    const DOUBLE_TAP_DELAY = 300;
+
+    if (now - lastTapRef.current < DOUBLE_TAP_DELAY) {
+      // Double tap detected -> toggle screen off / lock screen
+      setIsScreenOff((prev) => !prev);
+      lastTapRef.current = 0;
+    } else {
+      lastTapRef.current = now;
+      if (isScreenOff) {
+        // Single tap when screen is off -> wake up screen
+        setIsScreenOff(false);
+      }
+    }
+  };
 
   // Brushed-titanium shell, matching the real Pro finish in each color mode.
   const frameOuterBg =
@@ -191,6 +219,7 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
           bg={frameOuterBg}
           boxShadow={bezelInnerShadow}
           overflow="hidden"
+          onClick={handleScreenClick}
         >
           {/* Inner Screen Area */}
           <Box
@@ -326,10 +355,56 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
               <Box w="6px" h="6px" borderRadius="full" bg="#0a0a0c" />
             </Flex>
 
-            {/* Screen Content Container */}
-            <Box position="relative" zIndex={1} w="100%" h="100%" pt="47px" pb="26px">
-              {children}
-            </Box>
+            {/* Always-On Display / Lock Screen Overlay (Toggled by Double-Tap, Woken by Single-Tap) */}
+            {isScreenOff ? (
+              <Flex
+                position="absolute"
+                inset={0}
+                zIndex={50}
+                bg="#050507"
+                direction="column"
+                align="center"
+                justify="center"
+                px={4}
+                cursor="pointer"
+              >
+                <Text
+                  fontSize="13px"
+                  fontWeight="600"
+                  color="rgba(255, 255, 255, 0.75)"
+                  letterSpacing="0.02em"
+                  mb={1}
+                >
+                  {currentDate || "Thursday, August 6"}
+                </Text>
+                <Text
+                  fontSize="64px"
+                  fontWeight="700"
+                  color="white"
+                  lineHeight="1"
+                  letterSpacing="-0.03em"
+                  mb={8}
+                  style={{ fontFeatureSettings: "'tnum'" }}
+                >
+                  {currentTime || "09:41"}
+                </Text>
+
+                <Text
+                  fontSize="11px"
+                  fontWeight="500"
+                  color="rgba(255, 255, 255, 0.45)"
+                  position="absolute"
+                  bottom="36px"
+                >
+                  Single tap to wake • Double tap to lock
+                </Text>
+              </Flex>
+            ) : (
+              /* Screen Content Container */
+              <Box position="relative" zIndex={1} w="100%" h="100%" pt="47px" pb="26px">
+                {children}
+              </Box>
+            )}
 
             {/* Home Bar Indicator */}
             <Box

@@ -84,7 +84,6 @@ const AppIcon: React.FC<{
 export const MobileHomeScreen: React.FC<Props> = ({
   apps,
   extras,
-  selectedAppId,
   onAppSelect,
 }) => {
   const [folderOpen, setFolderOpen] = useState(false);
