@@ -46,7 +46,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   };
 
   const baseColor = colorMode === "dark" ? "#FFFFFF" : "#262626";
-  const surfaceColor = colorMode === "dark" ? "#222222" : "#FFFFFF";
+  const surfaceColor = colorMode === "light" ? "transparent" : "#222222";
 
   return (
     <Box w="100%" py={{ base: 4, md: 8 }}>
@@ -59,9 +59,9 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
           p={{ base: 2, sm: 4, lg: 6 }}
           borderRadius="3xl"
           bg={surfaceColor}
-          border={colorMode === "dark" ? "none" : "1px solid"}
-          borderColor={colorMode === "dark" ? "transparent" : baseColor}
-          boxShadow={colorMode === "dark" ? "none" : `0 30px 60px -35px ${baseColor}`}
+          border="none"
+          borderColor="transparent"
+          boxShadow="none"
           overflow="hidden"
         >
           {/* Responsive Layout Grid */}

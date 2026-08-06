@@ -143,7 +143,7 @@ export const MobileHomeScreen: React.FC<Props> = ({
                   ml={idx === 0 ? 0 : "-8px"}
                   boxShadow="0 2px 6px rgba(0,0,0,0.4)"
                 >
-                  <Image src={a.icon} w="100%" h="100%" objectFit="cover" />
+                  <Image src={a.icon} alt={a.title} w="100%" h="100%" objectFit="cover" />
                 </Box>
               ))}
             </Flex>
@@ -171,7 +171,7 @@ export const MobileHomeScreen: React.FC<Props> = ({
               >
                 {folderApps.slice(0, 4).map((a) => (
                   <Box key={a.id} borderRadius="30%" overflow="hidden">
-                    <Image src={a.icon} w="100%" h="100%" objectFit="cover" />
+                    <Image src={a.icon} alt={a.title} w="100%" h="100%" objectFit="cover" />
                   </Box>
                 ))}
                 {/* pad empty cells so the mini-grid always looks like 2x2 */}

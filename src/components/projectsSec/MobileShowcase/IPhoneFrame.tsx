@@ -105,7 +105,6 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
   }, []);
 
   // Brushed-titanium shell, matching the real Pro finish in each color mode.
-  const bezelBorderColor = colorMode === "light" ? "#C7C9CC" : "#3A3A3C";
   const frameOuterBg =
     colorMode === "light"
       ? "linear-gradient(155deg, #E4E4E7 0%, #C9CACD 35%, #B9BABD 55%, #DCDDE0 100%)"
@@ -289,7 +288,7 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
               color="white"
               pointerEvents="none"
             >
-              <Text fontSize="15px" fontWeight="600" letterSpacing="-0.01em" fontFeatureSettings="'tnum'">
+              <Text fontSize="15px" fontWeight="600" letterSpacing="-0.01em" style={{ fontFeatureSettings: "'tnum'" }}>
                 {currentTime || "9:41"}
               </Text>
               <Flex align="center" gap="5px">
