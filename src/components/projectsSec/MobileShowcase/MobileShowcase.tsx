@@ -25,17 +25,25 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   const { colorMode } = useColorMode();
   // Single source of truth state for active app selection (null = home screen by default)
   const [selectedAppId, setSelectedAppId] = useState<number | null>(null);
+  // Phone starts locked (Always-On Display Lock Screen) by default
+  const [isLocked, setIsLocked] = useState<boolean>(true);
 
   const selectedApp = useMemo(
     () => projects.find((p) => p.id === selectedAppId) || null,
     [projects, selectedAppId],
   );
 
+  const handleAppSelect = (id: number) => {
+    setSelectedAppId(id);
+    setIsLocked(false); // Clicking any app wakes up & unlocks the phone immediately
+  };
+
   const handleNextApp = () => {
     if (projects.length === 0) return;
     const currentIdx = projects.findIndex((p) => p.id === selectedAppId);
     const nextIdx = (currentIdx + 1) % projects.length;
     setSelectedAppId(projects[nextIdx].id);
+    setIsLocked(false);
   };
 
   const handlePrevApp = () => {
@@ -43,6 +51,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     const currentIdx = projects.findIndex((p) => p.id === selectedAppId);
     const prevIdx = (currentIdx - 1 + projects.length) % projects.length;
     setSelectedAppId(projects[prevIdx].id);
+    setIsLocked(false);
   };
 
   const surfaceColor = colorMode === "light" ? "transparent" : "#222222";
@@ -85,12 +94,17 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
 
             {/* Center Column: 3D iPhone Stage (Order 1 on mobile, Order 2 on desktop) */}
             <Box order={{ base: 1, lg: 2 }}>
-              <IPhoneFrame onHomeBarTap={() => setSelectedAppId(null)}>
+              <IPhoneFrame
+                isLocked={isLocked}
+                isHomeScreen={selectedAppId === null}
+                onLockToggle={(locked) => setIsLocked(locked)}
+                onHomeBarTap={() => setSelectedAppId(null)}
+              >
                 <ScreenContent
                   selectedApp={selectedApp}
                   apps={projects}
                   extras={HOME_SCREEN_EXTRAS}
-                  onAppSelect={(id) => setSelectedAppId(id)}
+                  onAppSelect={(id) => handleAppSelect(id)}
                 />
               </IPhoneFrame>
             </Box>
@@ -100,7 +114,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
               <AppListPane
                 apps={projects}
                 selectedAppId={selectedAppId}
-                onAppSelect={(id) => setSelectedAppId(id)}
+                onAppSelect={(id) => handleAppSelect(id)}
               />
             </Box>
           </Grid>

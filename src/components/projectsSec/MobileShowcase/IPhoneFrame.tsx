@@ -86,13 +86,18 @@ const BatteryIcon: React.FC<{ level?: number; charging?: boolean }> = ({
   </Flex>
 );
 
-export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
+export const IPhoneFrame: React.FC<Props> = ({
+  children,
+  isLocked,
+  isHomeScreen,
+  onLockToggle,
+  onHomeBarTap,
+}) => {
   const { colorMode } = useColorMode();
   const containerRef = useRef<HTMLDivElement>(null);
   const { rotateX, rotateY, pointerPos, isSupported } = useTilt(containerRef);
   const [currentTime, setCurrentTime] = useState("");
   const [currentDate, setCurrentDate] = useState("");
-  const [isScreenOff, setIsScreenOff] = useState(false);
   const lastTapRef = useRef<number>(0);
 
   useEffect(() => {
@@ -120,14 +125,16 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
     const DOUBLE_TAP_DELAY = 300;
 
     if (now - lastTapRef.current < DOUBLE_TAP_DELAY) {
-      // Double tap detected -> toggle screen off / lock screen
-      setIsScreenOff((prev) => !prev);
+      // Double tap detected -> Lock screen ONLY if currently on the Home Screen!
+      if (isHomeScreen) {
+        onLockToggle(true);
+      }
       lastTapRef.current = 0;
     } else {
       lastTapRef.current = now;
-      if (isScreenOff) {
-        // Single tap when screen is off -> wake up screen
-        setIsScreenOff(false);
+      if (isLocked) {
+        // Single tap when screen is locked -> wake up screen
+        onLockToggle(false);
       }
     }
   };
@@ -355,8 +362,8 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
               <Box w="6px" h="6px" borderRadius="full" bg="#0a0a0c" />
             </Flex>
 
-            {/* Always-On Display / Lock Screen Overlay (Toggled by Double-Tap, Woken by Single-Tap) */}
-            {isScreenOff ? (
+            {/* Always-On Display / Lock Screen Overlay (Toggled by Double-Tap on Home Screen, Woken by Single-Tap or App List) */}
+            {isLocked ? (
               <Flex
                 position="absolute"
                 inset={0}
@@ -371,20 +378,24 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
                 <Text
                   fontSize="13px"
                   fontWeight="600"
-                  color="rgba(255, 255, 255, 0.75)"
+                  color="rgba(255, 255, 255, 0.85)"
                   letterSpacing="0.02em"
-                  mb={1}
+                  mb={2}
+                  fontFamily='-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif'
+                  textTransform="uppercase"
                 >
                   {currentDate || "Thursday, August 6"}
                 </Text>
                 <Text
-                  fontSize="64px"
-                  fontWeight="700"
+                  fontSize={{ base: "64px", sm: "76px" }}
+                  fontWeight="900"
                   color="white"
-                  lineHeight="1"
-                  letterSpacing="-0.03em"
+                  lineHeight="0.95"
+                  letterSpacing="-0.04em"
+                  fontFamily='-apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Display", system-ui, sans-serif'
+                  textShadow="0 4px 30px rgba(0,0,0,0.8)"
                   mb={8}
-                  style={{ fontFeatureSettings: "'tnum'" }}
+                  style={{ fontFeatureSettings: "'tnum'", fontVariantNumeric: "tabular-nums" }}
                 >
                   {currentTime || "09:41"}
                 </Text>
@@ -392,11 +403,12 @@ export const IPhoneFrame: React.FC<Props> = ({ children, onHomeBarTap }) => {
                 <Text
                   fontSize="11px"
                   fontWeight="500"
-                  color="rgba(255, 255, 255, 0.45)"
+                  color="rgba(255, 255, 255, 0.5)"
                   position="absolute"
                   bottom="36px"
+                  fontFamily='-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif'
                 >
-                  Single tap to wake • Double tap to lock
+                  Single tap screen or select app to wake
                 </Text>
               </Flex>
             ) : (
