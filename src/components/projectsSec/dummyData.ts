@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 1,
     title: "Gebeta SACCOS",
-    category: "Full Stack",
+    category: "Web",
     description:
       "Financial services platform for Ethiopia's most trusted SACCOS.",
     images: [
@@ -17,7 +17,7 @@ export const projects = [
   {
     id: 2,
     title: "BOA Fayda Connect",
-    category: "Full Stack",
+    category: "Web",
     description:
       "Digital national ID (Fayda) identity integration service for Bank of Abyssinia.",
     images: [
@@ -30,7 +30,7 @@ export const projects = [
   {
     id: 3,
     title: "AURA Community",
-    category: "FrontEnd",
+    category: "Web",
     description: "Mental wellness & community support platform.",
     images: [
       "/images/ProjectsImage/aura1.png",
@@ -43,7 +43,7 @@ export const projects = [
   {
     id: 4,
     title: "Hate Speech Detection",
-    category: "Machine Learning",
+    category: "Others",
     description:
       "Telegram bot for machine-learning-based hate speech detection.",
     images: ["/images/ProjectsImage/HatespeechImage.jpeg"],
@@ -70,3 +70,4 @@ export const projects = [
     sourceLink: "https://github.com/yabulala432/mezgebe_zema_releases",
   },
 ];
+

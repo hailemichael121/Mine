@@ -18,29 +18,39 @@ import { projects } from "../components/projectsSec/dummyData";
 const INITIAL_VISIBLE_MOBILE = 4;
 
 const Projects: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [activeCategory, setActiveCategory] = useState("Web");
   const [showAll, setShowAll] = useState(false);
   const { colorMode } = useColorMode();
   const isMobile = useBreakpointValue({ base: true, md: false });
   const baseColor = colorMode === "dark" ? "white" : "#262626";
 
-  const projectCounts = {
-    all: projects.length,
-    frontend: projects.filter((p) => p.category === "FrontEnd").length,
-    backend: projects.filter((p) => p.category === "Backend").length,
-    ml: projects.filter((p) => p.category === "Machine Learning").length,
-    mobile: projects.filter((p) => p.category === "Mobile").length,
-    others: projects.filter((p) => p.category === "Others").length,
-    fullstack: projects.filter((p) => p.category === "Full Stack").length,
-  };
+  const isWebProject = (category: string) =>
+    ["Web", "FrontEnd", "Backend", "Full Stack"].includes(category);
 
-  const filteredProjects = useMemo(
-    () =>
-      activeCategory === "All Projects"
-        ? projects
-        : projects.filter((project) => project.category === activeCategory),
-    [activeCategory],
+  const isMobileProject = (category: string) => category === "Mobile";
+
+  const isOthersProject = (category: string) =>
+    ["Others", "Machine Learning", "ML", "C++", "ML / Others"].includes(category);
+
+  const projectCounts = useMemo(
+    () => ({
+      all: projects.length,
+      web: projects.filter((p) => isWebProject(p.category)).length,
+      mobile: projects.filter((p) => isMobileProject(p.category)).length,
+      others: projects.filter((p) => isOthersProject(p.category)).length,
+    }),
+    [],
   );
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "Web")
+      return projects.filter((p) => isWebProject(p.category));
+    if (activeCategory === "Mobile")
+      return projects.filter((p) => isMobileProject(p.category));
+    if (activeCategory === "Others")
+      return projects.filter((p) => isOthersProject(p.category));
+    return projects.filter((project) => project.category === activeCategory);
+  }, [activeCategory]);
 
   const visibleProjects =
     isMobile && !showAll

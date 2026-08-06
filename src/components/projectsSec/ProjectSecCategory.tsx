@@ -21,12 +21,9 @@ interface Props {
   activeCategory: string;
   projectCounts: {
     all: number;
-    frontend: number;
-    backend: number;
-    ml: number;
+    web: number;
     mobile: number;
     others: number;
-    fullstack?: number;
   };
 }
 
@@ -45,16 +42,10 @@ const ProjectSecCategory: React.FC<Props> = ({
       : "rgba(255, 255, 255, 0.08)";
 
   const categories = [
-    { name: "All Projects", count: projectCounts.all },
-    { name: "FrontEnd", count: projectCounts.frontend },
-    { name: "Backend", count: projectCounts.backend },
-    { name: "Machine Learning", count: projectCounts.ml },
+    { name: "Web", count: projectCounts.web },
     { name: "Mobile", count: projectCounts.mobile },
     { name: "Others", count: projectCounts.others },
-    ...(projectCounts.fullstack
-      ? [{ name: "Full Stack", count: projectCounts.fullstack }]
-      : []),
-  ].filter((category) => category.name === "All Projects" || category.count > 0);
+  ].filter((category) => category.count > 0);
 
   // Mobile view - dropdown menu
   if (isMobile) {
