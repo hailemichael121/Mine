@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="appStoreBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1877F2"/>
+      <stop offset="50%" stop-color="#0066FF"/>
+      <stop offset="100%" stop-color="#0047BA"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Rounded App Icon Background -->
+  <rect width="512" height="512" rx="115" fill="url(#appStoreBg)"/>
+  
+  <!-- Subtle Inner Glass Accent -->
+  <rect x="12" y="12" width="488" height="488" rx="103" fill="none" stroke="white" stroke-opacity="0.25" stroke-width="4"/>
+
+  <!-- App Store Stylized 'A' Made of Pencils/Rulers -->
+  <g filter="url(#shadow)" stroke="white" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left bar -->
+    <line x1="170" y1="360" x2="256" y2="150" />
+    <!-- Right bar -->
+    <line x1="256" y1="150" x2="342" y2="360" />
+    <!-- Horizontal Cross bar -->
+    <line x1="140" y1="290" x2="372" y2="290" />
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Box,
   Button,
@@ -15,13 +16,18 @@ import ProjectSecCategory from "../components/projectsSec/ProjectSecCategory";
 import ProjectSecHeader from "../components/projectsSec/ProjectSecHeader";
 import { projects } from "../components/projectsSec/dummyData";
 
+const MobileShowcase = dynamic(
+  () => import("../components/projectsSec/MobileShowcase/MobileShowcase"),
+  { ssr: false },
+);
+
 const INITIAL_VISIBLE_MOBILE = 4;
 
 const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState("Web");
   const [showAll, setShowAll] = useState(false);
   const { colorMode } = useColorMode();
-  const isMobile = useBreakpointValue({ base: true, md: false });
+  const isMobileViewport = useBreakpointValue({ base: true, md: false });
   const baseColor = colorMode === "dark" ? "white" : "#262626";
 
   const isWebProject = (category: string) =>
@@ -52,13 +58,35 @@ const Projects: React.FC = () => {
     return projects.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
 
+  const mobileShowcaseProjects = useMemo(
+    () =>
+      projects
+        .filter((p) => isMobileProject(p.category))
+        .map((p) => ({
+          id: p.id,
+          title: p.title,
+          category: "Mobile" as const,
+          status: (p as any).status || "live",
+          description: p.description,
+          icon: (p as any).icon || "/images/mobile/mezgebe_sbhat.png",
+          apkLink: (p as any).apkLink,
+          playStoreLink: (p as any).playStoreLink,
+          images: p.images,
+          video: (p as any).video,
+          features: (p as any).features || [],
+          tags: p.tags,
+          sourceLink: (p as any).sourceLink,
+        })),
+    [],
+  );
+
   const visibleProjects =
-    isMobile && !showAll
+    isMobileViewport && !showAll
       ? filteredProjects.slice(0, INITIAL_VISIBLE_MOBILE)
       : filteredProjects;
 
   const hasMoreMobile =
-    !!isMobile && filteredProjects.length > INITIAL_VISIBLE_MOBILE;
+    !!isMobileViewport && filteredProjects.length > INITIAL_VISIBLE_MOBILE;
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
@@ -87,13 +115,11 @@ const Projects: React.FC = () => {
           projectCounts={projectCounts}
         />
 
-        {isMobile ? (
+        {activeCategory === "Mobile" ? (
+          <MobileShowcase projects={mobileShowcaseProjects} />
+        ) : isMobileViewport ? (
           <>
-            <VStack
-              spacing={3}
-              align="stretch"
-              mt={4}
-            >
+            <VStack spacing={3} align="stretch" mt={4}>
               {visibleProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
