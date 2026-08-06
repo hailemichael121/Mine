@@ -6,6 +6,9 @@ import { useTilt } from "./useTilt";
 
 interface Props {
   children: React.ReactNode;
+  isLocked: boolean;
+  isHomeScreen: boolean;
+  onLockToggle: (locked: boolean) => void;
   onHomeBarTap?: () => void;
 }
 
