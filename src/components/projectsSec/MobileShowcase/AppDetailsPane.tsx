@@ -133,7 +133,7 @@ export const AppDetailsPane: React.FC<Props> = ({
             letterSpacing="0.06em"
             mb={2}
           >
-            ✨ Key Highlights
+            Key Highlights
           </Text>
           <VStack align="start" spacing={1.5}>
             {selectedApp.features.map((feature, idx) => (
@@ -161,7 +161,7 @@ export const AppDetailsPane: React.FC<Props> = ({
             borderRadius="full"
             bg={baseColor}
             color={colorMode === "dark" ? "#262626" : "#FFFFFF"}
-            _hover={{ opacity: 0.9, transform: "translateY(-1px)" }}
+            _hover={{ opacity: 0.9 }}
             size="md"
           >
             Download APK Release

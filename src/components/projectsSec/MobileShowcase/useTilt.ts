@@ -6,7 +6,7 @@ interface TiltOptions {
 }
 
 export function useTilt(ref: RefObject<HTMLElement | null>, options: TiltOptions = {}) {
-  const maxRotation = options.maxRotation ?? 7;
+  const maxRotation = options.maxRotation ?? 0; // Disabled hover wiggle
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);

@@ -93,8 +93,8 @@ export const AppListPane: React.FC<Props> = ({
               boxShadow={isSelected ? `0 10px 24px -14px ${baseColor}` : "none"}
               cursor="pointer"
               onClick={() => onAppSelect(app.id)}
-              _hover={{ bg: activeBg, transform: "translateY(-1px)" }}
-              transition="all 0.2s ease"
+              _hover={{ bg: activeBg }}
+              transition="all 0.15s ease"
               position="relative"
             >
               <HStack spacing={3} align="center">

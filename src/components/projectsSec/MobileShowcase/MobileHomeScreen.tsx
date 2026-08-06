@@ -84,6 +84,52 @@ export const MobileHomeScreen: React.FC<Props> = ({
         pointerEvents="none"
       />
 
+      {/* iOS Push Notification Banner */}
+      <motion.div
+        initial={{ y: -50, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 20 }}
+      >
+        <Flex
+          mb={4}
+          p={2.5}
+          borderRadius="20px"
+          bg="rgba(15, 23, 42, 0.75)"
+          backdropFilter="blur(20px)"
+          border="1px solid rgba(255, 255, 255, 0.2)"
+          align="center"
+          gap={2.5}
+          cursor="pointer"
+          onClick={() => apps.length > 0 && handleAppTap(apps[0].id)}
+          boxShadow="0 10px 25px rgba(0,0,0,0.5)"
+          position="relative"
+          zIndex={5}
+        >
+          <Box w="32px" h="32px" borderRadius="10px" overflow="hidden" flexShrink={0}>
+            <Image
+              src={apps[0]?.icon || "/images/mobile/mezgebe_sbhat.png"}
+              alt="Notification App Icon"
+              w="100%"
+              h="100%"
+              objectFit="cover"
+            />
+          </Box>
+          <Box flex={1} minW={0}>
+            <Flex justify="space-between" align="center">
+              <Text fontSize="10px" fontWeight="700" color="white" textTransform="uppercase" letterSpacing="0.05em">
+                {apps[0]?.title || "Notification"}
+              </Text>
+              <Text fontSize="9px" color="rgba(255,255,255,0.6)">
+                now
+              </Text>
+            </Flex>
+            <Text fontSize="11px" color="rgba(255,255,255,0.9)" noOfLines={1}>
+              Tap to open latest Ge&apos;ez chants &amp; study features
+            </Text>
+          </Box>
+        </Flex>
+      </motion.div>
+
       {/* Grid of Apps */}
       <SimpleGrid columns={4} spacingX={3} spacingY={5} position="relative" zIndex={2}>
         {apps.map((app) => {

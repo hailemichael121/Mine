@@ -57,7 +57,42 @@ export const ScreenContent: React.FC<Props> = ({
 
   return (
     <Box w="100%" h="100%" position="relative" bg="black" overflow="hidden">
-      <AnimatePresence mode="wait">
+      {/* Native iOS Top Header Navigation Bar */}
+      <Flex
+        position="absolute"
+        top="0"
+        left="0"
+        right="0"
+        h="36px"
+        px={3}
+        bg="rgba(15, 23, 42, 0.88)"
+        backdropFilter="blur(12px)"
+        borderBottom="1px solid rgba(255, 255, 255, 0.1)"
+        align="center"
+        justify="space-between"
+        zIndex={25}
+      >
+        <Flex
+          align="center"
+          gap={1}
+          cursor="pointer"
+          onClick={() => onAppSelect(0)}
+          color="#38BDF8"
+          _hover={{ opacity: 0.8 }}
+        >
+          <FiChevronLeft size={16} />
+          <Text fontSize="xs" fontWeight="600">
+            Back
+          </Text>
+        </Flex>
+        <Text fontSize="xs" fontWeight="600" color="white" noOfLines={1} maxW="120px">
+          {selectedApp.title}
+        </Text>
+        <Box w="36px" />
+      </Flex>
+
+      <Box position="relative" w="100%" h="100%" pt="36px">
+        <AnimatePresence mode="wait">
         {showVideo && hasVideo ? (
           <motion.div
             key="video-view"
@@ -189,6 +224,7 @@ export const ScreenContent: React.FC<Props> = ({
           </Flex>
         </>
       )}
+      </Box>
     </Box>
   );
 };
