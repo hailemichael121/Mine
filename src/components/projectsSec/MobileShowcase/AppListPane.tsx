@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import {
   Box,
   VStack,
@@ -28,10 +28,21 @@ export const AppListPane: React.FC<Props> = ({
   const surfaceColor = colorMode === "dark" ? "#262626" : "#FFFFFF";
   const activeBg =
     colorMode === "dark"
-      ? "rgba(255, 255, 255, 0.1)"
+      ? "rgba(255, 255, 255, 0.12)"
       : "rgba(38, 38, 38, 0.08)";
 
   const selectedIndex = apps.findIndex((a) => a.id === selectedAppId);
+  const itemRefs = useRef<{ [key: number]: HTMLDivElement | null }>({});
+
+  // Auto-scroll active app into view within scrollable pane
+  useEffect(() => {
+    if (selectedAppId && itemRefs.current[selectedAppId]) {
+      itemRefs.current[selectedAppId]?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+    }
+  }, [selectedAppId]);
 
   // Keyboard navigation (Up/Down arrow keys)
   useEffect(() => {
@@ -53,6 +64,7 @@ export const AppListPane: React.FC<Props> = ({
 
   return (
     <VStack align="start" spacing={3} w="100%">
+      {/* Header Badge */}
       <Flex justify="space-between" align="center" w="100%" px={1}>
         <Text
           fontSize="xs"
@@ -75,88 +87,121 @@ export const AppListPane: React.FC<Props> = ({
         </Badge>
       </Flex>
 
-      <VStack spacing={2.5} w="100%" align="stretch">
-        {apps.map((app) => {
-          const isSelected = app.id === selectedAppId;
-          return (
-            <Box
-              key={app.id}
-              as="button"
-              type="button"
-              w="100%"
-              textAlign="left"
-              p={3}
-              borderRadius="2xl"
-              bg={isSelected ? activeBg : surfaceColor}
-              border="1px solid"
-              borderColor={isSelected ? baseColor : "transparent"}
-              boxShadow={isSelected ? `0 10px 24px -14px ${baseColor}` : "none"}
-              cursor="pointer"
-              onClick={() => onAppSelect(app.id)}
-              _hover={{ bg: activeBg }}
-              transition="all 0.15s ease"
-              position="relative"
-            >
-              <HStack spacing={3} align="center">
-                <Box
-                  w="42px"
-                  h="42px"
-                  borderRadius="12px"
-                  overflow="hidden"
-                  border="1px solid"
-                  borderColor={baseColor}
-                  flexShrink={0}
-                >
-                  <Image
-                    src={app.icon}
-                    alt={app.title}
-                    w="100%"
-                    h="100%"
-                    objectFit="cover"
-                  />
-                </Box>
-                <Box flex={1} minW={0}>
-                  <HStack justify="space-between" align="center">
-                    <Text
-                      fontWeight="600"
-                      fontSize="sm"
-                      color={baseColor}
-                      noOfLines={1}
-                    >
-                      {app.title}
-                    </Text>
-                    {app.status === "wip" && (
-                      <Badge size="sm" colorScheme="amber">
-                        WIP
-                      </Badge>
-                    )}
-                  </HStack>
-                  <HStack spacing={1.5} mt={0.5}>
-                    <Tag
-                      size="sm"
-                      variant="subtle"
-                      fontSize="10px"
-                      borderRadius="full"
-                    >
-                      {app.tags[0]}
-                    </Tag>
-                    {app.tags[1] && (
+      {/* Scrollable Apps Container with subtle slim scrollbar */}
+      <Box
+        w="100%"
+        maxH={{ base: "320px", lg: "520px", xl: "580px" }}
+        overflowY="auto"
+        pr={1.5}
+        overscrollBehavior="contain"
+        sx={{
+          "&::-webkit-scrollbar": {
+            width: "5px",
+          },
+          "&::-webkit-scrollbar-track": {
+            background: "transparent",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background:
+              colorMode === "dark"
+                ? "rgba(255, 255, 255, 0.18)"
+                : "rgba(0, 0, 0, 0.18)",
+            borderRadius: "999px",
+          },
+          "&::-webkit-scrollbar-thumb:hover": {
+            background:
+              colorMode === "dark"
+                ? "rgba(255, 255, 255, 0.35)"
+                : "rgba(0, 0, 0, 0.35)",
+          },
+        }}
+      >
+        <VStack spacing={2.5} w="100%" align="stretch" pb={2}>
+          {apps.map((app) => {
+            const isSelected = app.id === selectedAppId;
+            return (
+              <Box
+                key={app.id}
+                ref={(el: HTMLDivElement | null) => {
+                  itemRefs.current[app.id] = el;
+                }}
+                as="button"
+                type="button"
+                w="100%"
+                textAlign="left"
+                p={3}
+                borderRadius="2xl"
+                bg={isSelected ? activeBg : surfaceColor}
+                border="1px solid"
+                borderColor={isSelected ? baseColor : "transparent"}
+                boxShadow={isSelected ? `0 10px 24px -14px ${baseColor}` : "none"}
+                cursor="pointer"
+                onClick={() => onAppSelect(app.id)}
+                _hover={{ bg: activeBg }}
+                transition="all 0.15s ease"
+                position="relative"
+              >
+                <HStack spacing={3} align="center">
+                  <Box
+                    w="42px"
+                    h="42px"
+                    borderRadius="12px"
+                    overflow="hidden"
+                    border="1px solid"
+                    borderColor={baseColor}
+                    flexShrink={0}
+                  >
+                    <Image
+                      src={app.icon}
+                      alt={app.title}
+                      w="100%"
+                      h="100%"
+                      objectFit="cover"
+                    />
+                  </Box>
+                  <Box flex={1} minW={0}>
+                    <HStack justify="space-between" align="center">
+                      <Text
+                        fontWeight="600"
+                        fontSize="sm"
+                        color={baseColor}
+                        noOfLines={1}
+                      >
+                        {app.title}
+                      </Text>
+                      {app.status === "wip" && (
+                        <Badge size="sm" colorScheme="amber">
+                          WIP
+                        </Badge>
+                      )}
+                    </HStack>
+                    <HStack spacing={1.5} mt={0.5}>
                       <Tag
                         size="sm"
                         variant="subtle"
                         fontSize="10px"
                         borderRadius="full"
                       >
-                        {app.tags[1]}
+                        {app.tags[0]}
                       </Tag>
-                    )}
-                  </HStack>
-                </Box>
-              </HStack>
-            </Box>
-          );
-        })}
-      </VStack>
+                      {app.tags[1] && (
+                        <Tag
+                          size="sm"
+                          variant="subtle"
+                          fontSize="10px"
+                          borderRadius="full"
+                        >
+                          {app.tags[1]}
+                        </Tag>
+                      )}
+                    </HStack>
+                  </Box>
+                </HStack>
+              </Box>
+            );
+          })}
+        </VStack>
+      </Box>
     </VStack>
   );
 };
