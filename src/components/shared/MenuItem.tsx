@@ -35,12 +35,14 @@ const MenuItem: React.FC<MenuItemProps> = ({
         <Icon className={`${isActive ? "text-[22px]" : "text-[22px]"}`} />
       </button>
 
-      {/* Active and Hover Label badge on the RIGHT of the icon - 100% visible and uncluttered */}
+      {/* Bare label sitting directly on the background - NO border, NO pill container, NO box */}
       <span
-        className={`absolute left-full ml-3 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase whitespace-nowrap pointer-events-none transition-all duration-200 shadow-md ${
+        className={`absolute left-full ml-2 text-[12px] font-bold tracking-wider uppercase whitespace-nowrap pointer-events-none transition-opacity duration-200 ${
+          isLight ? "text-black" : "text-white"
+        } ${
           isActive
-            ? "opacity-100 translate-x-0 bg-black text-white dark:bg-white dark:text-black"
-            : "opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 bg-gray-900 text-white dark:bg-gray-100 dark:text-black"
+            ? "opacity-100"
+            : "opacity-0 group-hover:opacity-60"
         }`}
       >
         {label}

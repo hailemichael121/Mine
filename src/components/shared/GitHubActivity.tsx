@@ -42,7 +42,7 @@ const GitHubActivity: React.FC = () => {
   );
 
   return (
-    <div className="w-full bg-white dark:bg-[#222222] text-black dark:text-white rounded-xl shadow-lg p-4 md:p-6 transition-colors duration-200 border border-gray-100 dark:border-gray-800">
+    <div className="w-full bg-transparent text-black dark:text-white p-2 md:p-4 transition-colors duration-200">
       <div className="flex flex-col items-center">
         {/* Header */}
         <div className="flex flex-col md:flex-row items-center justify-between w-full mb-6 gap-4">
@@ -53,7 +53,7 @@ const GitHubActivity: React.FC = () => {
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-800/60 px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-current opacity-70">
             <FaStar className="w-4 h-4 text-amber-500" />
             <span className="text-sm font-semibold">Stars: {starCount}</span>
           </div>
@@ -61,16 +61,16 @@ const GitHubActivity: React.FC = () => {
 
         {/* Year Selector */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex rounded-lg border border-gray-200 dark:border-gray-700 p-1 bg-gray-50 dark:bg-gray-900/50">
+          <div className="inline-flex rounded-lg p-1 bg-gray-100 dark:bg-gray-800/50">
             {years.map((year) => (
               <button
                 key={year}
                 type="button"
                 onClick={() => handleYearChange(year)}
-                className={`px-3 py-1 text-xs md:text-sm font-medium rounded-md transition-all ${
+                className={`px-3 py-1 text-xs md:text-sm font-medium rounded-md transition-all cursor-pointer ${
                   selectedYear === year
-                    ? "bg-teal-500 text-white shadow-sm"
-                    : "text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white"
+                    ? "bg-black text-white dark:bg-white dark:text-black font-semibold"
+                    : "text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white"
                 }`}
               >
                 {year}
