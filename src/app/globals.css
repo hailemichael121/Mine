@@ -1,3 +1,22 @@
+:root {
+  --chakra-colors-primary: #FFFFFF;
+  --chakra-colors-secondary: #222222;
+}
+
+html, body {
+  background-color: #FFFFFF;
+  color: #000000;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+[data-theme="dark"] html,
+[data-theme="dark"] body {
+  background-color: #222222;
+  color: #FFFFFF;
+}
+
 ::-webkit-scrollbar {
   display: none;
 }

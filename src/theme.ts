@@ -9,6 +9,8 @@ const config: ThemeConfig = {
 const colors = {
   white: "#FFFFFF",
   black: "#000000",
+  primary: "#FFFFFF",
+  secondary: "#222222",
   gray: {
     50: "#FAFAFA",
     100: "#F5F5F5",
@@ -30,9 +32,10 @@ export const theme = extendTheme({
     body: '"Mova", system-ui, sans-serif',
   },
   colors: {
-    // Only define black and white
     white: colors.white,
     black: colors.black,
+    primary: colors.primary,
+    secondary: colors.secondary,
     gray: colors.gray,
   },
   semanticTokens: {

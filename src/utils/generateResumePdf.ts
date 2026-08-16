@@ -42,19 +42,19 @@ export const defaultResumeData: ResumeData = {
   email: "yihunaashe@gmail.com",
   portfolio: "https://yihun.netlify.app",
   github: "https://github.com/hailemichael121",
-  linkedin: "https://linkedin.com/in/yihunshekuri",
+  linkedin: "https://www.linkedin.com/in/hailemichael121/",
   summary:
-    "Results-driven Full-Stack Developer with extensive experience architecting scalable backend services, RESTful APIs, and cross-platform web & mobile applications. Experienced in developing production systems for banking infrastructure (Bank of Abyssinia) and commercial inventory management. Skilled in database architecture, backend logic, and responsive user interfaces with focus on simplicity, maintainability, and operational impact.",
+    "I work across the entire stack — frontend, backend, mobile apps, AI systems. TypeScript, Python, and PHP when needed. I don't specialize in one layer; I ship products. Web apps, mobile apps, AI agents, infrastructure — I've built and deployed all of it. From database schema design to AI orchestration to App Store deployment, I own the full pipeline.",
   skills: [
     {
       category: "Languages & Core",
       items:
-        "JavaScript (ES6+), TypeScript, Python, Java, Go, Dart, SQL, HTML5/CSS3",
+        "JavaScript (ES6+), TypeScript, Python, Java, PHP, Go, Dart, SQL, HTML5/CSS3",
     },
     {
-      category: "Backend & APIs",
+      category: "Backend & AI",
       items:
-        "Node.js, Express.js, Spring Boot, Django, REST APIs, JWT Auth, Microservices",
+        "Node.js, Express.js, Spring Boot, Django, REST APIs, JWT Auth, AI Agents & LLM Orchestration",
     },
     {
       category: "Frontend & Mobile",
@@ -64,12 +64,12 @@ export const defaultResumeData: ResumeData = {
     {
       category: "Databases & Cloud",
       items:
-        "MongoDB, PostgreSQL, MySQL, Supabase, Firebase, Docker, Postman, Git/GitHub",
+        "MongoDB, PostgreSQL, MySQL, Supabase, Firebase, Docker, Postman, Git/GitHub, CI/CD",
     },
     {
-      category: "Practices & Exposure",
+      category: "Practices & Architecture",
       items:
-        "Database Schema Design, Role-Based Access Control (RBAC), CI/CD, Agile/Scrum, Basic ML/NLP",
+        "End-to-End System Design, RBAC Security, Database Architecture, App Store Packaging, Agile",
     },
   ],
   experience: [
@@ -79,7 +79,7 @@ export const defaultResumeData: ResumeData = {
       period: "April 2026 – Present",
       location: "Addis Ababa, Ethiopia",
       bullets: [
-        "Architect and build end-to-end full-stack web and mobile products, connecting modular React/Flutter frontends with secure backend microservices.",
+        "Architect and build full-stack product features spanning responsive user interfaces, robust backend services, and AI systems.",
         "Develop high-throughput REST APIs and optimize database query performance for production workloads.",
       ],
     },
@@ -211,7 +211,7 @@ export const generateResumePdf = (data: ResumeData = defaultResumeData): void =>
   const links = [
     { label: `Portfolio: ${data.portfolio.replace(/^https?:\/\//, "")}`, url: data.portfolio },
     { label: `GitHub: ${data.github.replace(/^https?:\/\//, "")}`, url: data.github },
-    { label: `LinkedIn: ${data.linkedin.replace(/^https?:\/\//, "")}`, url: data.linkedin },
+    { label: `LinkedIn: ${data.linkedin.replace(/^https?:\/\/(www\.)?/, "")}`, url: data.linkedin },
   ];
 
   const dotSep = "   ·   ";
