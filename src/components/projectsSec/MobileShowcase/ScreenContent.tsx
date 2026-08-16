@@ -50,7 +50,7 @@ export const ScreenContent: React.FC<Props> = ({
   };
 
   const handleScreenAreaClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Determine if user clicked left 35% or right 65% of the screen
+    // Left 35% click -> previous, Right 65% click -> next
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const width = rect.width;
@@ -75,14 +75,14 @@ export const ScreenContent: React.FC<Props> = ({
 
   return (
     <Box w="100%" h="100%" position="relative" bg="#050508" overflow="hidden">
-      {/* Top Segmented Story Indicators (iOS / Story style) */}
+      {/* Top Segmented Story Indicators (iOS Story style) */}
       {images.length > 1 && (
         <HStack
           position="absolute"
           top="6px"
           left="12px"
           right="12px"
-          spacing="4px"
+          spacing="3px"
           zIndex={30}
           pointerEvents="none"
         >
@@ -97,7 +97,7 @@ export const ScreenContent: React.FC<Props> = ({
                   ? "white"
                   : idx < currentImageIndex
                   ? "rgba(255, 255, 255, 0.75)"
-                  : "rgba(255, 255, 255, 0.25)"
+                  : "rgba(255, 255, 255, 0.2)"
               }
               boxShadow={
                 idx === currentImageIndex
@@ -110,14 +110,14 @@ export const ScreenContent: React.FC<Props> = ({
         </HStack>
       )}
 
-      {/* Top Floating App Bar (Glassmorphic & Sleek) */}
+      {/* Top Floating App Header Bar */}
       <Flex
         position="absolute"
-        top={images.length > 1 ? "14px" : "6px"}
+        top={images.length > 1 ? "13px" : "6px"}
         left="0"
         right="0"
-        h="36px"
-        px={3}
+        h="34px"
+        px={2.5}
         bg="rgba(10, 10, 15, 0.75)"
         backdropFilter="blur(16px)"
         borderBottom="1px solid rgba(255, 255, 255, 0.08)"
@@ -131,15 +131,15 @@ export const ScreenContent: React.FC<Props> = ({
           cursor="pointer"
           onClick={() => onAppSelect(0)}
           bg="rgba(255, 255, 255, 0.12)"
-          px={2.5}
-          py={1}
+          px={2}
+          py={0.5}
           borderRadius="full"
           color="#38BDF8"
           _hover={{ bg: "rgba(255, 255, 255, 0.2)", transform: "scale(1.02)" }}
           transition="all 0.15s ease"
         >
-          <FiArrowLeft size={13} />
-          <Text fontSize="11px" fontWeight="600">
+          <FiArrowLeft size={12} />
+          <Text fontSize="10.5px" fontWeight="600">
             Apps
           </Text>
         </Flex>
@@ -149,31 +149,31 @@ export const ScreenContent: React.FC<Props> = ({
           fontWeight="600"
           color="white"
           noOfLines={1}
-          maxW="130px"
+          maxW="135px"
           textShadow="0 1px 4px rgba(0,0,0,0.8)"
         >
           {selectedApp.title}
         </Text>
 
         <Box
-          px={2}
+          px={1.5}
           py={0.5}
           borderRadius="full"
-          bg="rgba(255, 255, 255, 0.1)"
-          border="1px solid rgba(255, 255, 255, 0.15)"
+          bg="rgba(255, 255, 255, 0.08)"
+          border="1px solid rgba(255, 255, 255, 0.12)"
         >
-          <Text fontSize="10px" color="rgba(255, 255, 255, 0.85)" fontWeight="700" fontFamily="monospace">
+          <Text fontSize="9.5px" color="rgba(255, 255, 255, 0.85)" fontWeight="700" fontFamily="monospace">
             {images.length > 0 ? `${currentImageIndex + 1}/${images.length}` : ""}
           </Text>
         </Box>
       </Flex>
 
-      {/* Main Image Stage with Full Viewport Fitting & Tap-to-Advance */}
+      {/* Main Image Viewport — Clean & Clipped */}
       <Box
         position="absolute"
         inset={0}
-        pt={images.length > 1 ? "50px" : "42px"}
-        pb="38px"
+        pt={images.length > 1 ? "47px" : "40px"}
+        pb="26px"
         overflow="hidden"
         cursor="pointer"
         onClick={handleScreenAreaClick}
@@ -201,7 +201,7 @@ export const ScreenContent: React.FC<Props> = ({
               key={`img-${currentImageIndex}`}
               initial={{
                 opacity: 0,
-                x: swipeDirection > 0 ? 30 : -30,
+                x: swipeDirection > 0 ? 25 : -25,
                 scale: 0.98,
               }}
               animate={{
@@ -211,10 +211,10 @@ export const ScreenContent: React.FC<Props> = ({
               }}
               exit={{
                 opacity: 0,
-                x: swipeDirection > 0 ? -30 : 30,
+                x: swipeDirection > 0 ? -25 : 25,
                 scale: 0.98,
               }}
-              transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
+              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
               style={{ width: "100%", height: "100%" }}
             >
               <Image
@@ -231,18 +231,18 @@ export const ScreenContent: React.FC<Props> = ({
           )}
         </AnimatePresence>
 
-        {/* Video / Screenshot Toggle Pill (If video exists) */}
+        {/* Video / Screenshot Toggle Pill */}
         {hasVideo && (
           <Flex
             position="absolute"
-            top="12px"
+            top="10px"
             left="50%"
             transform="translateX(-50%)"
             zIndex={20}
             bg="rgba(0, 0, 0, 0.75)"
             backdropFilter="blur(10px)"
-            px={3}
-            py={1}
+            px={2.5}
+            py={0.8}
             borderRadius="full"
             border="1px solid rgba(255, 255, 255, 0.2)"
             align="center"
@@ -256,15 +256,15 @@ export const ScreenContent: React.FC<Props> = ({
           >
             {showVideo ? (
               <>
-                <FiImage color="white" size={12} />
-                <Text fontSize="10px" color="white" fontWeight="600">
+                <FiImage color="white" size={11} />
+                <Text fontSize="9.5px" color="white" fontWeight="600">
                   Screenshots
                 </Text>
               </>
             ) : (
               <>
-                <FiPlay color="#38BDF8" size={12} />
-                <Text fontSize="10px" color="white" fontWeight="600">
+                <FiPlay color="#38BDF8" size={11} />
+                <Text fontSize="9.5px" color="white" fontWeight="600">
                   Watch Demo
                 </Text>
               </>
@@ -273,7 +273,7 @@ export const ScreenContent: React.FC<Props> = ({
         )}
       </Box>
 
-      {/* Bottom Floating Glassmorphic Pill Controller */}
+      {/* Ultra-Minimal Bottom Dot Indicator Capsule */}
       {!showVideo && images.length > 1 && (
         <Flex
           position="absolute"
@@ -281,15 +281,14 @@ export const ScreenContent: React.FC<Props> = ({
           left="50%"
           transform="translateX(-50%)"
           zIndex={25}
-          bg="rgba(15, 15, 20, 0.82)"
+          bg="rgba(15, 15, 20, 0.75)"
           backdropFilter="blur(16px)"
-          border="1px solid rgba(255, 255, 255, 0.15)"
-          boxShadow="0 4px 20px rgba(0, 0, 0, 0.5)"
-          px={3}
-          py={1.5}
+          border="1px solid rgba(255, 255, 255, 0.12)"
+          boxShadow="0 4px 14px rgba(0, 0, 0, 0.4)"
+          px={2.5}
+          py={1}
           borderRadius="full"
           align="center"
-          gap={2}
           onClick={(e) => e.stopPropagation()}
         >
           <HStack spacing={1.5}>
@@ -298,8 +297,8 @@ export const ScreenContent: React.FC<Props> = ({
                 key={idx}
                 as="button"
                 aria-label={`Go to screenshot ${idx + 1}`}
-                w={idx === currentImageIndex ? "16px" : "6px"}
-                h="6px"
+                w={idx === currentImageIndex ? "14px" : "5px"}
+                h="5px"
                 borderRadius="full"
                 bg={
                   idx === currentImageIndex
@@ -308,7 +307,7 @@ export const ScreenContent: React.FC<Props> = ({
                 }
                 boxShadow={
                   idx === currentImageIndex
-                    ? "0 0 8px rgba(56, 189, 248, 0.8)"
+                    ? "0 0 6px rgba(56, 189, 248, 0.8)"
                     : "none"
                 }
                 cursor="pointer"
@@ -321,10 +320,6 @@ export const ScreenContent: React.FC<Props> = ({
               />
             ))}
           </HStack>
-
-          <Text fontSize="9px" color="rgba(255, 255, 255, 0.5)" fontWeight="600" pl={1} borderLeft="1px solid rgba(255,255,255,0.15)">
-            Tap to flip
-          </Text>
         </Flex>
       )}
     </Box>
