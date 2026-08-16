@@ -19,7 +19,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['"Noto Sans"', 'system-ui', 'sans-serif'],
-        heading: ['"Noto Sans"', '"Ruslan Display"', 'system-ui', 'sans-serif'],
+        heading: ['"Ruslan Display"', '"Noto Sans"', 'cursive', 'sans-serif'],
         body: ['"Noto Sans"', 'system-ui', 'sans-serif'],
         mono: ['"Space Mono"', 'monospace'],
         display: ['"Ruslan Display"', 'cursive'],

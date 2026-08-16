@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource/ruslan-display";
 import { Providers } from "./providers";
 import "./globals.css";
 
