@@ -35,14 +35,14 @@ const MenuItem: React.FC<MenuItemProps> = ({
         <Icon className={`${isActive ? "text-[22px]" : "text-[22px]"}`} />
       </button>
 
-      {/* Bare label sitting directly on the background - NO border, NO pill container, NO box */}
+      {/* Bare label sitting directly on the background with custom display font */}
       <span
-        className={`absolute left-full ml-2 text-[12px] font-bold tracking-wider uppercase whitespace-nowrap pointer-events-none transition-opacity duration-200 ${
+        className={`absolute left-full ml-2.5 font-display text-xs md:text-sm font-bold tracking-widest uppercase whitespace-nowrap pointer-events-none transition-opacity duration-200 ${
           isLight ? "text-black" : "text-white"
         } ${
           isActive
             ? "opacity-100"
-            : "opacity-0 group-hover:opacity-60"
+            : "opacity-0 group-hover:opacity-70"
         }`}
       >
         {label}
