@@ -5,8 +5,9 @@ import {
   useColorMode,
   keyframes,
 } from "@chakra-ui/react";
-import React from "react";
-import { FaDownload, FaPhone } from "react-icons/fa";
+import React, { useState } from "react";
+import { FaDownload, FaPhone, FaCheck } from "react-icons/fa";
+import { generateResumePdf } from "../../utils/generateResumePdf";
 
 // subtle glowing animation
 const glow = keyframes`
@@ -18,12 +19,19 @@ const glow = keyframes`
 const HomeMobileActionBtns: React.FC = () => {
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const handleDownloadResume = () => {
-    window.open(
-      "https://drive.google.com/uc?export=download&id=1FvmzIjVropeaYuFoeyRQ6vBNP74bzqHr",
-      "_blank",
-    );
+    try {
+      setIsGenerating(true);
+      generateResumePdf();
+      setTimeout(() => {
+        setIsGenerating(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Failed to generate resume PDF:", error);
+      setIsGenerating(false);
+    }
   };
 
   const scrollToContacts = () => {
@@ -40,9 +48,10 @@ const HomeMobileActionBtns: React.FC = () => {
       w="100%"
       zIndex={10}
     >
-      {/* Floating Resume Button */}
+      {/* Floating Dynamic Resume Button */}
       <Button
         onClick={handleDownloadResume}
+        isLoading={isGenerating}
         borderRadius="50px 30% 20% 50%"
         background={isLight ? "#1E2A4A" : "#F5C542"}
         color={isLight ? "#FFF" : "#0B0F1A"}
@@ -64,7 +73,8 @@ const HomeMobileActionBtns: React.FC = () => {
         }}
       >
         <HStack spacing={2} justify="center">
-          <FaDownload /> <Text>Resume</Text>
+          {isGenerating ? <FaCheck /> : <FaDownload />}
+          <Text>{isGenerating ? "Ready!" : "Resume"}</Text>
         </HStack>
       </Button>
 

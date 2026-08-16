@@ -5,8 +5,9 @@ import {
   Text,
   keyframes,
 } from "@chakra-ui/react";
-import React from "react";
-import { FaDownload } from "react-icons/fa";
+import React, { useState } from "react";
+import { FaDownload, FaCheck } from "react-icons/fa";
+import { generateResumePdf } from "../../utils/generateResumePdf";
 
 // subtle glowing animation for hover
 const glow = keyframes`
@@ -18,17 +19,26 @@ const glow = keyframes`
 const HomeResumeBtn: React.FC = () => {
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
+  const [isGenerating, setIsGenerating] = useState(false);
 
   const handleDownloadResume = () => {
-    window.open(
-      "https://drive.google.com/uc?export=download&id=1FvmzIjVropeaYuFoeyRQ6vBNP74bzqHr",
-      "_blank",
-    );
+    try {
+      setIsGenerating(true);
+      generateResumePdf();
+      setTimeout(() => {
+        setIsGenerating(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Failed to generate resume PDF:", error);
+      setIsGenerating(false);
+    }
   };
 
   return (
     <Button
       onClick={handleDownloadResume}
+      isLoading={isGenerating}
+      loadingText="Generating PDF..."
       width={{ base: "full", md: "auto" }}
       borderRadius={{ base: "60px", md: "30% 50px 10px" }}
       backgroundColor={isLight ? "primary" : "secondary"}
@@ -54,13 +64,17 @@ const HomeResumeBtn: React.FC = () => {
       }}
     >
       <HStack spacing={2}>
-        <FaDownload
-          style={{
-            transition: "all 0.3s ease",
-          }}
-          className="icon-hover"
-        />{" "}
-        <Text>Download Resume</Text>
+        {isGenerating ? (
+          <FaCheck />
+        ) : (
+          <FaDownload
+            style={{
+              transition: "all 0.3s ease",
+            }}
+            className="icon-hover"
+          />
+        )}
+        <Text>{isGenerating ? "Downloaded!" : "Download Resume"}</Text>
       </HStack>
       <style>{`
         .icon-hover:hover {
