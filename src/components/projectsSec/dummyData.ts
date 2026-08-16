@@ -58,7 +58,7 @@ export const projects = [
     description:
       "Ethiopian Orthodox Tewahedo liturgical study & prayer learning mobile app.",
     icon: "/images/mobile/mezgebe_sbhat.png",
-    apkLink: "https://github.com/hailemichael121/Releases/#app=mezgebe-sbhat",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/mezgebe-sbhat",
     images: [
       "/images/mobile/mezgebe_sbhat/screen_01.webp",
       "/images/mobile/mezgebe_sbhat/screen_02.webp",
@@ -86,7 +86,7 @@ export const projects = [
     description:
       "Ethiopian Orthodox Tewahedo sacred music, Zema notation, and audio player app.",
     icon: "/images/mobile/mezgebe_zema.png",
-    apkLink: "https://github.com/hailemichael121/Releases/#app=mezgebe-zema",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/mezgebe-zema",
     images: [
       "/images/mobile/mezgebe_zema/screen_01.webp",
       "/images/mobile/mezgebe_zema/screen_02.webp",
@@ -114,7 +114,7 @@ export const projects = [
     description:
       "Smart alarm and Ethiopian timekeeping notification manager.",
     icon: "/images/mobile/jan_alarm.png",
-    apkLink: "https://github.com/hailemichael121/Releases/#app=jan-alarm",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/jan-alarm",
     images: [
       "/images/mobile/jan_alarm/screen_01.webp",
       "/images/mobile/jan_alarm/screen_02.webp",
@@ -144,7 +144,7 @@ export const projects = [
     description:
       "Offline spiritual notebook & rich-text editor for Gubae study.",
     icon: "/images/mobile/jan_note.png",
-    apkLink: "https://github.com/hailemichael121/Releases/#app=jan-note",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/jan-note",
     images: [
       "/images/mobile/jan_note/screen_01.webp",
       "/images/mobile/jan_note/screen_02.webp",
@@ -175,7 +175,7 @@ export const projects = [
     description:
       "Interactive geospatial mapping & directory for Ethiopian Orthodox churches.",
     icon: "/images/mobile/mekanat.png",
-    apkLink: "https://github.com/hailemichael121/Releases/#app=mekanat",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/mekanat",
     images: [
       "/images/mobile/mekanat/screen_01.webp",
       "/images/mobile/mekanat/screen_02.webp",
@@ -199,7 +199,7 @@ export const projects = [
     description:
       "Native Android screenshot studio & automated portfolio package generator with floating camera shutter.",
     icon: "/images/mobile/appsnap.png",
-    apkLink: "https://github.com/hailemichael121/Releases/#app=appsnap",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/appsnap",
     images: [
       "/images/mobile/appsnap/screen_01.webp",
       "/images/mobile/appsnap/screen_02.webp",
@@ -226,7 +226,7 @@ export const projects = [
     description:
       "Forex trade journal, risk analytics, and performance tracking mobile app.",
     icon: "/images/mobile/fx_journal.webp",
-    apkLink: "https://github.com/hailemichael121/Releases",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/fx-journal",
     images: [
       "/images/mobile/fx_journal/screen_01.webp",
       "/images/mobile/fx_journal/screen_02.webp",
@@ -254,7 +254,7 @@ export const projects = [
     description:
       "Ethiopian Orthodox Bahire Hasab liturgical calendar & date converter app.",
     icon: "/images/mobile/yeethi_calendar.webp",
-    apkLink: "https://github.com/hailemichael121/Releases",
+    apkLink: "https://github.com/hailemichael121/Releases/tree/main/apps/yeethi-calendar",
     images: [
       "/images/mobile/yeethi_calendar/screen_01.webp",
       "/images/mobile/yeethi_calendar/screen_02.webp",
