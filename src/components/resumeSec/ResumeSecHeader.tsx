@@ -1,20 +1,14 @@
-import {
-  Heading,
-  HStack,
-  Text,
-  Box,
-  Button,
-  Flex,
-  useColorMode,
-} from "@chakra-ui/react";
-import { motion } from "framer-motion";
+"use client";
+
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { FaGraduationCap, FaDownload, FaCheck } from "react-icons/fa";
 import { generateResumePdf } from "../../utils/generateResumePdf";
+import { useColorMode } from "@/context/ThemeContext";
 
 const ResumeSecHeader: React.FC = () => {
   const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
+  const isLight = colorMode === "light";
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleDownload = () => {
@@ -29,71 +23,43 @@ const ResumeSecHeader: React.FC = () => {
   };
 
   return (
-    <Box mb={{ base: 6, md: 10 }}>
-      <Flex
-        direction={{ base: "column", sm: "row" }}
-        justify="space-between"
-        align={{ base: "start", sm: "center" }}
-        gap={4}
-      >
-        <HStack spacing={{ base: 3, md: 4 }} align="center">
+    <div className="mb-6 md:mb-10 w-full">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            <Box fontSize={{ base: "22px", md: "30px" }} color={baseColor}>
-              <FaGraduationCap />
-            </Box>
+            <FaGraduationCap className="text-2xl md:text-3xl text-teal-400" />
           </motion.div>
-          <Box minW={0}>
-            <Heading
-              as="h1"
-              fontSize={{ base: "2xl", md: "3xl" }}
-              fontWeight="700"
-              color={baseColor}
-            >
-              Resume & Education
-            </Heading>
-            <Text
-              fontSize={{ base: "sm", md: "md" }}
-              color={baseColor}
-              mt={1}
-              opacity={0.75}
-            >
-              Academic background, technical stack & production experience
-            </Text>
-          </Box>
-        </HStack>
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+              Resume &amp; Education
+            </h2>
+            <p className="text-xs md:text-sm opacity-75 mt-0.5">
+              Academic background, technical stack &amp; production experience
+            </p>
+          </div>
+        </div>
 
-        <Button
+        <button
+          type="button"
           onClick={handleDownload}
-          isLoading={isGenerating}
-          leftIcon={isGenerating ? <FaCheck /> : <FaDownload />}
-          size="sm"
-          borderRadius="full"
-          variant="outline"
-          borderColor={baseColor}
-          color={baseColor}
-          _hover={{
-            bg: colorMode === "light" ? "#262626" : "#FFFFFF",
-            color: colorMode === "light" ? "#FFFFFF" : "#262626",
-            transform: "translateY(-2px)",
-          }}
-          transition="all 0.2s ease"
+          disabled={isGenerating}
+          className={`flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-semibold rounded-full border transition-all duration-200 cursor-pointer ${
+            isLight
+              ? "border-black text-black hover:bg-black hover:text-white"
+              : "border-white text-white hover:bg-white hover:text-black"
+          }`}
         >
-          {isGenerating ? "Downloaded!" : "Download CV (PDF)"}
-        </Button>
-      </Flex>
+          {isGenerating ? <FaCheck /> : <FaDownload />}
+          <span>{isGenerating ? "Downloaded!" : "Download CV (PDF)"}</span>
+        </button>
+      </div>
 
-      <Box
-        mt={{ base: 4, md: 6 }}
-        height="1px"
-        width={{ base: "100%", md: "70%" }}
-        bg={baseColor}
-        opacity={0.2}
-      />
-    </Box>
+      <div className="mt-4 md:mt-6 h-[1px] w-full md:w-[70%] bg-current opacity-20" />
+    </div>
   );
 };
 

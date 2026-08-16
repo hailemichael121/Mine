@@ -1,61 +1,26 @@
-import { Heading, Box, useColorMode, Text } from "@chakra-ui/react";
+"use client";
 
-const NameHeading = ({ isDark }: { isDark: boolean }) => {
-  return (
-    <Heading
-      as="h1"
-      fontSize={{ base: "32px", md: "52px" }}
-      fontWeight="bold"
-      mb={2}
-      position="relative"
-      display="inline-block"
-      transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
-      _after={{
-        content: '""',
-        position: "absolute",
-        left: 0,
-        bottom: "4px",
-        width: { base: "100%", md: "0%" },
-        height: "3px",
-        bg: isDark ? "white" : "black",
-        borderRadius: "2px",
-        transition: "width 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-      }}
-      _hover={{
-        _after: { width: "100%" },
-      }}
-    >
-      Yihun Shekuri
-    </Heading>
-  );
-};
+import React from "react";
+import { useColorMode } from "@/context/ThemeContext";
 
-const IntroText = () => {
-  return (
-    <Text fontSize={{ base: "sm", md: "md" }} mt={6}>
-      Full-stack developer from Addis Ababa. I create clean & efficient web &
-      mobile apps.
-    </Text>
-  );
-};
-
-const HomeProfileText = () => {
+const HomeProfileText: React.FC = () => {
   const { colorMode } = useColorMode();
   const isDark = colorMode === "dark";
 
   return (
-    <Box
-      width={{ base: "90%", md: "70%" }}
-      mx="auto"
-      fontFamily="monospace"
-      color={isDark ? "white" : "black"}
-      textAlign={{ base: "center", md: "left" }}
-      pt={{ base: 10, md: "70px" }}
-      position="relative"
-    >
-      <NameHeading isDark={isDark} />
-      <IntroText />
-    </Box>
+    <div className="w-[90%] md:w-[70%] mx-auto font-mono text-center md:text-left pt-6 md:pt-[70px] relative">
+      <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold mb-2 relative inline-block transition-all duration-300 group">
+        <span>Yihun Shekuri</span>
+        <span
+          className={`absolute left-0 bottom-1 h-[3px] rounded transition-all duration-300 w-full md:w-0 group-hover:w-full ${
+            isDark ? "bg-white" : "bg-black"
+          }`}
+        />
+      </h1>
+      <p className="text-sm md:text-base mt-4 text-gray-700 dark:text-gray-300 font-sans leading-relaxed">
+        Full-stack developer from Addis Ababa. I create clean &amp; efficient web &amp; mobile apps.
+      </p>
+    </div>
   );
 };
 

@@ -1,20 +1,9 @@
-import {
-  Button,
-  HStack,
-  Text,
-  useColorMode,
-  keyframes,
-} from "@chakra-ui/react";
+"use client";
+
 import React, { useState } from "react";
 import { FaDownload, FaPhone, FaCheck } from "react-icons/fa";
 import { generateResumePdf } from "../../utils/generateResumePdf";
-
-// subtle glowing animation
-const glow = keyframes`
-  0% { box-shadow: 0 0 6px rgba(245,197,66,0.3); }
-  50% { box-shadow: 0 0 14px rgba(245,197,66,0.7); }
-  100% { box-shadow: 0 0 6px rgba(245,197,66,0.3); }
-`;
+import { useColorMode } from "@/context/ThemeContext";
 
 const HomeMobileActionBtns: React.FC = () => {
   const { colorMode } = useColorMode();
@@ -40,72 +29,36 @@ const HomeMobileActionBtns: React.FC = () => {
   };
 
   return (
-    <HStack
-      spacing={4}
-      mt={6}
-      justify="center"
-      position="relative"
-      w="100%"
-      zIndex={10}
-    >
-      {/* Floating Dynamic Resume Button */}
-      <Button
+    <div className="flex items-center justify-center gap-4 mt-6 w-full relative z-10">
+      {/* Resume Download */}
+      <button
+        type="button"
         onClick={handleDownloadResume}
-        isLoading={isGenerating}
-        borderRadius="50px 30% 20% 50%"
-        background={isLight ? "#1E2A4A" : "#F5C542"}
-        color={isLight ? "#FFF" : "#0B0F1A"}
-        border="1px solid #F5C542"
-        w="48%"
-        fontWeight="bold"
-        fontSize="md"
-        shadow="0px 5px 12px rgba(245,197,66,0.6)"
-        transition="all 0.4s ease"
-        position="relative"
-        overflow="hidden"
-        _hover={{
-          background: isLight
-            ? "linear-gradient(45deg, #F5C542, #FFD966)"
-            : "linear-gradient(45deg, #FFD966, #E0B93F)",
-          color: "#0B0F1A",
-          transform: "translateY(-4px) rotate(-2deg)",
-          animation: `${glow} 1.5s infinite alternate`,
-        }}
+        disabled={isGenerating}
+        className={`w-[48%] py-3 px-4 rounded-[50px_30%_20%_50%] font-bold text-sm sm:text-base border border-[#F5C542] shadow-[0px_5px_12px_rgba(245,197,66,0.6)] transition-all duration-400 hover:-translate-y-1 hover:-rotate-2 flex items-center justify-center gap-2 cursor-pointer ${
+          isLight
+            ? "bg-[#1E2A4A] text-white hover:bg-gradient-to-r hover:from-[#F5C542] hover:to-[#FFD966] hover:text-[#0B0F1A]"
+            : "bg-[#F5C542] text-[#0B0F1A] hover:bg-gradient-to-r hover:from-[#FFD966] hover:to-[#E0B93F]"
+        }`}
       >
-        <HStack spacing={2} justify="center">
-          {isGenerating ? <FaCheck /> : <FaDownload />}
-          <Text>{isGenerating ? "Ready!" : "Resume"}</Text>
-        </HStack>
-      </Button>
+        {isGenerating ? <FaCheck /> : <FaDownload />}
+        <span>{isGenerating ? "Ready!" : "Resume"}</span>
+      </button>
 
-      {/* Floating Contact Button */}
-      <Button
+      {/* Contact Button */}
+      <button
+        type="button"
         onClick={scrollToContacts}
-        borderRadius="30% 50% 50% 20%"
-        background={isLight ? "#1E2A4A" : "#F5C542"}
-        color={isLight ? "#FFF" : "#0B0F1A"}
-        border="1px solid #F5C542"
-        w="48%"
-        fontWeight="bold"
-        fontSize="md"
-        shadow="0px 5px 12px rgba(245,197,66,0.6)"
-        transition="all 0.4s ease"
-        position="relative"
-        overflow="hidden"
-        _hover={{
-          background: isLight
-            ? "linear-gradient(45deg, #F5C542, #FFD966)"
-            : "linear-gradient(45deg, #FFD966, #E0B93F)",
-          color: "#0B0F1A",
-          transform: "translateY(-4px) rotate(2deg)",
-          animation: `${glow} 1.5s infinite alternate`,
-        }}
+        className={`w-[48%] py-3 px-4 rounded-[30%_50%_50%_20%] font-bold text-sm sm:text-base border border-[#F5C542] shadow-[0px_5px_12px_rgba(245,197,66,0.6)] transition-all duration-400 hover:-translate-y-1 hover:rotate-2 flex items-center justify-center gap-2 cursor-pointer ${
+          isLight
+            ? "bg-[#1E2A4A] text-white hover:bg-gradient-to-r hover:from-[#F5C542] hover:to-[#FFD966] hover:text-[#0B0F1A]"
+            : "bg-[#F5C542] text-[#0B0F1A] hover:bg-gradient-to-r hover:from-[#FFD966] hover:to-[#E0B93F]"
+        }`}
       >
-        <HStack spacing={2} justify="center">
-          <FaPhone /> <Text>Contact</Text>
-        </HStack>
-      </Button>
-    </HStack>
+        <FaPhone />
+        <span>Contact</span>
+      </button>
+    </div>
   );
 };
 

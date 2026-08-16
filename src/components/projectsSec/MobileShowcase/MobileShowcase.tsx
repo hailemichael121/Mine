@@ -1,5 +1,6 @@
+"use client";
+
 import React, { useState, useMemo } from "react";
-import { Box, useColorMode, Grid } from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import { IPhoneFrame } from "./IPhoneFrame";
 import { ScreenContent, MobileProjectData } from "./ScreenContent";
@@ -22,10 +23,7 @@ const HOME_SCREEN_EXTRAS: ExtraItem[] = [
 ];
 
 export const MobileShowcase: React.FC<Props> = ({ projects }) => {
-  const { colorMode } = useColorMode();
-  // Single source of truth state for active app selection (null = home screen by default)
   const [selectedAppId, setSelectedAppId] = useState<number | null>(null);
-  // Phone starts locked (Always-On Display Lock Screen) by default
   const [isLocked, setIsLocked] = useState<boolean>(true);
 
   const selectedApp = useMemo(
@@ -35,7 +33,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
 
   const handleAppSelect = (id: number) => {
     setSelectedAppId(id);
-    setIsLocked(false); // Clicking any app wakes up & unlocks the phone immediately
+    setIsLocked(false);
   };
 
   const handleNextApp = () => {
@@ -54,46 +52,28 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     setIsLocked(false);
   };
 
-  const surfaceColor = colorMode === "light" ? "transparent" : "#222222";
-
   return (
-    <Box w="100%" py={{ base: 4, md: 8 }}>
+    <div className="w-full py-4 md:py-8">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.5 }}
       >
-        <Box
-          p={{ base: 2, sm: 4, lg: 6 }}
-          borderRadius="3xl"
-          bg={surfaceColor}
-          border="none"
-          borderColor="transparent"
-          boxShadow="none"
-          overflow="hidden"
-        >
-          {/* Responsive Layout Grid */}
-          <Grid
-            templateColumns={{
-              base: "1fr",
-              lg: "300px 1fr 280px",
-              xl: "340px 1fr 300px",
-            }}
-            gap={{ base: 8, lg: 6 }}
-            alignItems="center"
-          >
+        <div className="w-full p-2 sm:p-4 lg:p-6 overflow-hidden">
+          {/* Responsive 3-column layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr_280px] xl:grid-cols-[340px_1fr_300px] gap-8 lg:gap-6 items-center">
             {/* Left Column: App Details (Order 3 on mobile, Order 1 on desktop) */}
-            <Box order={{ base: 3, lg: 1 }}>
+            <div className="order-3 lg:order-1">
               <AppDetailsPane
                 selectedApp={selectedApp}
                 onNextApp={handleNextApp}
                 onPrevApp={handlePrevApp}
                 onHomeClick={() => setSelectedAppId(null)}
               />
-            </Box>
+            </div>
 
             {/* Center Column: 3D iPhone Stage (Order 1 on mobile, Order 2 on desktop) */}
-            <Box order={{ base: 1, lg: 2 }}>
+            <div className="order-1 lg:order-2">
               <IPhoneFrame
                 isLocked={isLocked}
                 isHomeScreen={selectedAppId === null}
@@ -108,20 +88,20 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                   onDoubleTapLock={() => setIsLocked(true)}
                 />
               </IPhoneFrame>
-            </Box>
+            </div>
 
             {/* Right Column: App Selector List (Order 2 on mobile, Order 3 on desktop) */}
-            <Box order={{ base: 2, lg: 3 }}>
+            <div className="order-2 lg:order-3">
               <AppListPane
                 apps={projects}
                 selectedAppId={selectedAppId}
                 onAppSelect={(id) => handleAppSelect(id)}
               />
-            </Box>
-          </Grid>
-        </Box>
+            </div>
+          </div>
+        </div>
       </motion.div>
-    </Box>
+    </div>
   );
 };
 

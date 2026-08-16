@@ -1,48 +1,29 @@
+"use client";
+
 import React, { useState } from "react";
-import {
-  Stack,
-  Heading,
-  Image,
-  useColorMode,
-  Box,
-  IconButton,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalBody,
-  ModalCloseButton,
-  Text,
-  useDisclosure,
-  useBreakpointValue,
-  HStack,
-  VStack,
-} from "@chakra-ui/react";
-import { DownloadIcon } from "@chakra-ui/icons";
+import Image from "next/image";
 import {
   FaTelegram,
   FaInstagram,
   FaGithub,
   FaLinkedin,
   FaExpandAlt,
+  FaDownload,
 } from "react-icons/fa";
-import { FaShareNodes, FaXTwitter } from "react-icons/fa6";
+import { FaShareNodes, FaXTwitter, FaXmark } from "react-icons/fa6";
+import { useColorMode } from "@/context/ThemeContext";
 
 const NavLogoSection: React.FC = () => {
   const { colorMode } = useColorMode();
   const isDark = colorMode === "dark";
-  const { isOpen, onOpen, onClose } = useDisclosure(); // original modal
-  const {
-    isOpen: isShareOpen,
-    onOpen: onShareOpen,
-    onClose: onShareClose,
-  } = useDisclosure(); // share modal
 
+  const [isOpen, setIsOpen] = useState(false);
+  const [isShareOpen, setIsShareOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const isMobile = useBreakpointValue({ base: true, md: false });
 
   const imageSrc = isDark
-    ? "images/LogoDarkMood.png"
-    : "images/LogoLightMood.png";
+    ? "/images/LogoDarkMood.png"
+    : "/images/LogoLightMood.png";
 
   const downloadImage = () => {
     const link = document.createElement("a");
@@ -57,17 +38,17 @@ const NavLogoSection: React.FC = () => {
 
   const shareOptions = [
     {
-      icon: <FaXTwitter />,
+      icon: FaXTwitter,
       label: "Twitter",
       url: `https://twitter.com/intent/tweet?text=${shareText}&url=https://yihun.netlify.app/`,
     },
     {
-      icon: <FaLinkedin />,
+      icon: FaLinkedin,
       label: "LinkedIn",
       url: `https://www.linkedin.com/sharing/share-offsite/?url=https://yihun.netlify.app/`,
     },
     {
-      icon: <FaTelegram />,
+      icon: FaTelegram,
       label: "Telegram",
       url: `https://t.me/share/url?url=https://yihun.netlify.app/&text=${shareText}`,
     },
@@ -75,225 +56,202 @@ const NavLogoSection: React.FC = () => {
 
   const ConnectOptions = [
     {
-      icon: <FaGithub />,
+      icon: FaGithub,
       url: "https://github.com/Hailemichael121",
       label: "GitHub",
     },
     {
-      icon: <FaInstagram />,
+      icon: FaInstagram,
       url: "https://instagram.com/haile_michael_121",
       label: "Instagram",
     },
     {
-      icon: <FaLinkedin />,
+      icon: FaLinkedin,
       url: "https://linkedin.com/in/hailemichael121/",
       label: "LinkedIn",
     },
-    { icon: <FaTelegram />, url: "https://t.me/Sholet1234", label: "Telegram" },
     {
-      icon: <FaXTwitter />,
+      icon: FaTelegram,
+      url: "https://t.me/Sholet1234",
+      label: "Telegram",
+    },
+    {
+      icon: FaXTwitter,
       url: "https://www.x.com/hailemichael121",
       label: "X / Twitter",
     },
   ];
 
-  const radius = 50; // orbit radius
+  const radius = 50;
 
   return (
     <>
-      <Stack direction="row" align="center" spacing={4} cursor="pointer">
-        <Box
-          position="relative"
-          width="80px"
-          height="80px"
-          borderRadius={isDark ? "35px" : "15px 20px 15px 30px"}
-          overflow="visible"
-          onMouseEnter={() => !isMobile && setHovered(true)}
-          onMouseLeave={() => !isMobile && setHovered(false)}
-          onClick={() => isMobile && onOpen()}
+      <div className="flex items-center gap-4 cursor-pointer select-none">
+        <div
+          className={`relative w-20 h-20 transition-all duration-300 ${
+            isDark ? "rounded-[35px]" : "rounded-[15px_20px_15px_30px]"
+          }`}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onClick={() => setIsOpen(true)}
         >
-          <Image
-            src={imageSrc}
-            alt="Logo"
-            objectFit="contain"
-            width="100%"
-            height="100%"
-            borderRadius="inherit"
-            transition="all 0.3s ease-in-out"
-            _hover={{ transform: !isMobile ? "scale(1.05)" : "none" }}
-          />
+          <div className="relative w-full h-full">
+            <Image
+              src={imageSrc}
+              alt="Yihun Shekuri Logo"
+              fill
+              className="object-contain rounded-inherit transition-transform duration-300 hover:scale-105"
+            />
+          </div>
 
-          {/* Desktop circular buttons */}
-          {!isMobile &&
-            hovered &&
-            (() => {
-              const center = 40;
-              const angleStep = (2 * Math.PI) / (ConnectOptions.length + 3);
-              const buttons = [
-                { icon: <FaExpandAlt />, onClick: onOpen },
-                { icon: <FaShareNodes />, onClick: onShareOpen },
-                { icon: <DownloadIcon />, onClick: downloadImage },
-                ...ConnectOptions.map((opt) => ({
-                  icon: opt.icon,
-                  onClick: () => window.open(opt.url, "_blank"),
-                })),
-              ];
+          {/* Desktop orbital action buttons on hover */}
+          {hovered && (
+            <div className="hidden md:block">
+              {(() => {
+                const center = 40;
+                const totalBtns = ConnectOptions.length + 3;
+                const angleStep = (2 * Math.PI) / totalBtns;
+                const buttons = [
+                  { icon: FaExpandAlt, onClick: () => setIsOpen(true) },
+                  { icon: FaShareNodes, onClick: () => setIsShareOpen(true) },
+                  { icon: FaDownload, onClick: downloadImage },
+                  ...ConnectOptions.map((opt) => ({
+                    icon: opt.icon,
+                    onClick: () => window.open(opt.url, "_blank"),
+                  })),
+                ];
 
-              return buttons.map((btn, i) => {
-                const angle = i * angleStep - Math.PI / 2;
-                const x = center + radius * Math.cos(angle);
-                const y = center + radius * Math.sin(angle);
-                return (
-                  <IconButton
-                    key={i}
-                    aria-label={`button-${i}`}
-                    icon={btn.icon}
-                    position="absolute"
-                    left={`${x}px`}
-                    top={`${y}px`}
-                    transform="translate(-50%, -50%)"
-                    variant="ghost"
-                    color={isDark ? "white" : "black"}
-                    onClick={btn.onClick}
-                  />
-                );
-              });
-            })()}
-        </Box>
-
-        <Heading
-          color={isDark ? "#fff" : "#000"}
-          _hover={{ textDecoration: "underline", textUnderlineOffset: 4 }}
-          fontSize={{ base: "lg", md: "xl", lg: "2xl" }}
-          whiteSpace="nowrap"
-        >
-          Yihun Shekuri
-        </Heading>
-      </Stack>
-
-      {/* Original Logo Modal (mobile) */}
-      <Modal isOpen={isOpen} onClose={onClose} isCentered>
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(5px)" />
-        <ModalContent bg="transparent" boxShadow="none">
-          <ModalCloseButton color="white" />
-          <ModalBody
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            gap={4}
-          >
-            <Image src={imageSrc} alt="Logo Enlarged" maxH="200px" mb={2} />
-            <Text color="white" textAlign="center">
-              Yihun Shekuri - Software Engineer - (BSc)
-            </Text>
-            <HStack spacing={3} mt={3}>
-              <IconButton
-                icon={<FaExpandAlt />}
-                aria-label="Enlarge"
-                variant="ghost"
-                color="white"
-                onClick={() => {}}
-              />
-              <IconButton
-                icon={<DownloadIcon />}
-                aria-label="Download"
-                variant="ghost"
-                color="white"
-                onClick={downloadImage}
-              />
-              {ConnectOptions.map((opt, i) => (
-                <IconButton
-                  key={i}
-                  icon={opt.icon}
-                  aria-label={opt.label}
-                  variant="ghost"
-                  color="white"
-                  onClick={() => window.open(opt.url, "_blank")}
-                />
-              ))}
-              {/* Share button inside modal */}
-              <IconButton
-                icon={<FaShareNodes />}
-                aria-label="Share"
-                variant="ghost"
-                color="white"
-                onClick={onShareOpen}
-              />
-            </HStack>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
-
-      {/* NEW Share Modal */}
-      <Modal
-        isOpen={isShareOpen}
-        onClose={onShareClose}
-        isCentered
-        motionPreset="slideInBottom"
-      >
-        <ModalOverlay bg="blackAlpha.600" backdropFilter="blur(6px)" />
-        <ModalContent
-          bg={isDark ? "gray.900" : "white"}
-          borderRadius="2xl"
-          p={5}
-          maxW="xs"
-        >
-          <ModalCloseButton color={isDark ? "white" : "gray.800"} />
-
-          <ModalBody
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-            gap={5}
-            py={4}
-          >
-            <Text
-              fontWeight="bold"
-              fontSize="2xl"
-              color={isDark ? "white" : "gray.800"}
-            >
-              Share To
-            </Text>
-
-            <VStack spacing={4} w="100%">
-              {shareOptions.map((opt, i) => (
-                <Box
-                  key={i}
-                  width="100%"
-                  border="1px solid"
-                  borderColor={isDark ? "whiteAlpha.300" : "gray.300"}
-                  borderRadius="lg"
-                  _hover={{
-                    bg: isDark ? "whiteAlpha.200" : "gray.50",
-                    transform: "translateX(3px)",
-                    transition: "all 0.2s ease-in-out",
-                  }}
-                  cursor="pointer"
-                >
-                  <HStack
-                    w="100%"
-                    spacing={4}
-                    px={4}
-                    py={3}
-                    onClick={() => window.open(opt.url, "_blank")}
-                  >
-                    <Box color={isDark ? "white" : "gray.800"} fontSize="20px">
-                      {opt.icon}
-                    </Box>
-                    <Text
-                      fontWeight="medium"
-                      color={isDark ? "white" : "gray.800"}
-                      fontSize="md"
+                return buttons.map((btn, i) => {
+                  const angle = i * angleStep - Math.PI / 2;
+                  const x = center + radius * Math.cos(angle);
+                  const y = center + radius * Math.sin(angle);
+                  const Icon = btn.icon;
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-label={`orbit-btn-${i}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        btn.onClick();
+                      }}
+                      style={{ left: `${x}px`, top: `${y}px` }}
+                      className="absolute -translate-x-1/2 -translate-y-1/2 p-1.5 rounded-full bg-white/90 dark:bg-black/90 text-black dark:text-white hover:scale-125 shadow-md transition-transform"
                     >
-                      {opt.label}
-                    </Text>
-                  </HStack>
-                </Box>
-              ))}
-            </VStack>
-          </ModalBody>
-        </ModalContent>
-      </Modal>
+                      <Icon className="w-3.5 h-3.5" />
+                    </button>
+                  );
+                });
+              })()}
+            </div>
+          )}
+        </div>
+
+        <h1 className="font-bold text-lg md:text-xl lg:text-2xl whitespace-nowrap text-black dark:text-white hover:underline underline-offset-4 tracking-tight">
+          Yihun Shekuri
+        </h1>
+      </div>
+
+      {/* Enlarged Logo Modal */}
+      {isOpen && (
+        <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setIsOpen(false)}
+          />
+          <div className="relative bg-white/10 dark:bg-black/60 border border-white/20 backdrop-blur-md rounded-2xl p-6 flex flex-col items-center gap-4 max-w-sm w-full z-10 animate-in zoom-in-95 duration-200">
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="absolute top-3 right-3 text-white hover:opacity-80 p-1"
+            >
+              <FaXmark className="w-5 h-5" />
+            </button>
+            <div className="relative w-40 h-40">
+              <Image
+                src={imageSrc}
+                alt="Logo Enlarged"
+                fill
+                className="object-contain"
+              />
+            </div>
+            <p className="text-white text-center font-medium text-sm">
+              Yihun Shekuri — Full-Stack Engineer (B.Sc.)
+            </p>
+            <div className="flex items-center gap-2 mt-2">
+              <button
+                type="button"
+                onClick={downloadImage}
+                className="p-2 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
+                title="Download Logo"
+              >
+                <FaDownload className="w-4 h-4" />
+              </button>
+              {ConnectOptions.map((opt, i) => {
+                const Icon = opt.icon;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => window.open(opt.url, "_blank")}
+                    className="p-2 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
+                    title={opt.label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  setIsShareOpen(true);
+                }}
+                className="p-2 rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
+                title="Share"
+              >
+                <FaShareNodes className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Share Modal */}
+      {isShareOpen && (
+        <div className="fixed inset-0 z-[100001] flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            onClick={() => setIsShareOpen(false)}
+          />
+          <div className="relative bg-white dark:bg-[#1A1A1A] text-black dark:text-white rounded-2xl p-6 flex flex-col items-center gap-5 max-w-xs w-full z-10 shadow-2xl border border-gray-200 dark:border-gray-800 animate-in zoom-in-95 duration-200">
+            <button
+              type="button"
+              onClick={() => setIsShareOpen(false)}
+              className="absolute top-3 right-3 text-gray-500 hover:text-black dark:hover:text-white p-1"
+            >
+              <FaXmark className="w-5 h-5" />
+            </button>
+            <h3 className="font-bold text-base mt-2">Share Portfolio</h3>
+            <div className="flex gap-4">
+              {shareOptions.map((opt, i) => {
+                const Icon = opt.icon;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => window.open(opt.url, "_blank")}
+                    className="p-3 rounded-full bg-gray-100 dark:bg-gray-800 hover:scale-110 transition-transform shadow-sm"
+                    title={opt.label}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 };

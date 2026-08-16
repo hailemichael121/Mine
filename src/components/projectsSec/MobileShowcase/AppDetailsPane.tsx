@@ -1,21 +1,17 @@
+"use client";
+
 import React from "react";
+import Image from "next/image";
 import {
-  Box,
-  Heading,
-  Text,
-  HStack,
-  VStack,
-  Tag,
-  Button,
-  Image,
-  Badge,
-  useColorMode,
-  Icon,
-  Flex,
-} from "@chakra-ui/react";
-import { FiDownload, FiCheckCircle, FiChevronLeft, FiChevronRight, FiGrid } from "react-icons/fi";
+  FiDownload,
+  FiCheckCircle,
+  FiChevronLeft,
+  FiChevronRight,
+  FiGrid,
+} from "react-icons/fi";
 import { BsGithub } from "react-icons/bs";
 import { MobileProjectData } from "./ScreenContent";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface Props {
   selectedApp: MobileProjectData | null;
@@ -31,190 +27,145 @@ export const AppDetailsPane: React.FC<Props> = ({
   onHomeClick,
 }) => {
   const { colorMode } = useColorMode();
-  const baseColor = colorMode === "dark" ? "#FFFFFF" : "#262626";
-  const subtleBg =
-    colorMode === "dark" ? "rgba(255, 255, 255, 0.05)" : "rgba(38, 38, 38, 0.05)";
+  const isLight = colorMode === "light";
 
   if (!selectedApp) {
     return null;
   }
 
   return (
-    <VStack align="start" spacing={5} w="100%">
+    <div className="flex flex-col gap-5 w-full">
       {/* App Header & Icon */}
-      <HStack spacing={4} align="center" w="100%">
-        <Box
-          w="64px"
-          h="64px"
-          borderRadius="20px"
-          overflow="hidden"
-          border="1px solid"
-          borderColor={baseColor}
-          boxShadow={`0 12px 24px -12px ${baseColor}`}
-          flexShrink={0}
+      <div className="flex items-center gap-4 w-full">
+        <div
+          className={`relative w-16 h-16 rounded-[20px] overflow-hidden border shadow-lg flex-shrink-0 ${
+            isLight ? "border-black/20" : "border-white/20"
+          }`}
         >
           <Image
             src={selectedApp.icon}
             alt={selectedApp.title}
-            w="100%"
-            h="100%"
-            objectFit="cover"
+            fill
+            className="object-cover"
           />
-        </Box>
-        <Box flex={1}>
-          <HStack spacing={2} mb={1}>
-            <Badge
-              borderRadius="full"
-              px={2.5}
-              py={0.5}
-              fontSize="xs"
-              bg={selectedApp.status === "wip" ? "#F59E0B" : "#10B981"}
-              color="white"
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="mb-1">
+            <span
+              className={`px-2.5 py-0.5 text-xs font-bold rounded-full text-white ${
+                selectedApp.status === "wip" ? "bg-amber-500" : "bg-emerald-500"
+              }`}
             >
               {selectedApp.status === "wip" ? "In Progress" : "Live Release"}
-            </Badge>
-          </HStack>
-          <Heading size="md" color={baseColor} noOfLines={1}>
-            {selectedApp.title}
-          </Heading>
-        </Box>
-      </HStack>
+            </span>
+          </div>
+          <h3 className="text-xl font-bold truncate">{selectedApp.title}</h3>
+        </div>
+      </div>
 
       {/* Tech Tags */}
-      <HStack spacing={2} flexWrap="wrap">
+      <div className="flex flex-wrap gap-1.5">
         {selectedApp.tags.map((tag, idx) => (
-          <Tag
+          <span
             key={idx}
-            size="sm"
-            variant="outline"
-            borderColor={baseColor}
-            color={baseColor}
-            borderRadius="full"
+            className="px-2.5 py-0.5 text-xs font-medium rounded-full border border-current opacity-80"
           >
             {tag}
-          </Tag>
+          </span>
         ))}
-      </HStack>
+      </div>
 
       {/* Description */}
-      <Text color={baseColor} opacity={0.8} fontSize="sm" lineHeight="relaxed">
+      <p className="text-sm opacity-80 leading-relaxed">
         {selectedApp.description}
-      </Text>
+      </p>
 
-      {/* Key Features */}
+      {/* Key Highlights */}
       {selectedApp.features.length > 0 && (
-        <Box w="100%">
-          <Text
-            fontSize="xs"
-            fontWeight="700"
-            color={baseColor}
-            textTransform="uppercase"
-            letterSpacing="0.06em"
-            mb={2}
-          >
+        <div className="w-full">
+          <h4 className="text-xs font-bold uppercase tracking-wider opacity-70 mb-2">
             Key Highlights
-          </Text>
-          <VStack align="start" spacing={1.5}>
+          </h4>
+          <div className="flex flex-col gap-1.5">
             {selectedApp.features.map((feature, idx) => (
-              <HStack key={idx} spacing={2} align="center">
-                <Icon as={FiCheckCircle} boxSize={3.5} color="#10B981" />
-                <Text fontSize="xs" color={baseColor} opacity={0.85}>
-                  {feature}
-                </Text>
-              </HStack>
+              <div key={idx} className="flex items-center gap-2">
+                <FiCheckCircle className="text-emerald-500 text-sm flex-shrink-0" />
+                <span className="text-xs opacity-85">{feature}</span>
+              </div>
             ))}
-          </VStack>
-        </Box>
+          </div>
+        </div>
       )}
 
-      {/* Action Buttons (Download APK, GitHub, PlayStore) */}
-      <VStack spacing={2.5} w="100%" pt={2}>
+      {/* Action Buttons (APK, GitHub, PlayStore) */}
+      <div className="flex flex-col gap-2.5 w-full pt-2">
         {selectedApp.apkLink && (
-          <Button
-            as="a"
+          <a
             href={selectedApp.apkLink}
             target="_blank"
             rel="noopener noreferrer"
-            w="100%"
-            leftIcon={<FiDownload />}
-            borderRadius="full"
-            bg={baseColor}
-            color={colorMode === "dark" ? "#262626" : "#FFFFFF"}
-            _hover={{ opacity: 0.9 }}
-            size="md"
+            className={`w-full py-2.5 px-4 rounded-full flex items-center justify-center gap-2 text-sm font-semibold shadow-md transition-opacity hover:opacity-90 ${
+              isLight ? "bg-black text-white" : "bg-white text-black"
+            }`}
           >
-            Download APK Release
-          </Button>
+            <FiDownload />
+            <span>Download APK Release</span>
+          </a>
         )}
 
-        <HStack spacing={2} w="100%">
+        <div className="flex items-center gap-2 w-full">
           {selectedApp.sourceLink && (
-            <Button
-              as="a"
+            <a
               href={selectedApp.sourceLink}
               target="_blank"
               rel="noopener noreferrer"
-              flex={1}
-              leftIcon={<BsGithub />}
-              variant="outline"
-              borderColor={baseColor}
-              color={baseColor}
-              borderRadius="full"
-              size="sm"
+              className="flex-1 py-2 px-3 rounded-full border border-current text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-80 transition-opacity"
             >
-              GitHub Code
-            </Button>
+              <BsGithub />
+              <span>GitHub Code</span>
+            </a>
           )}
 
           {selectedApp.playStoreLink && (
-            <Button
-              as="a"
+            <a
               href={selectedApp.playStoreLink}
               target="_blank"
               rel="noopener noreferrer"
-              flex={1}
-              variant="outline"
-              borderColor={baseColor}
-              color={baseColor}
-              borderRadius="full"
-              size="sm"
+              className="flex-1 py-2 px-3 rounded-full border border-current text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-80 transition-opacity"
             >
-              Play Store
-            </Button>
+              <span>Play Store</span>
+            </a>
           )}
-        </HStack>
-      </VStack>
+        </div>
+      </div>
 
       {/* Controls Bar (Prev/Next/Home) */}
-      <Flex justify="space-between" align="center" w="100%" pt={3} borderTop="1px solid" borderColor={subtleBg}>
-        <Button
-          size="xs"
-          variant="ghost"
-          leftIcon={<FiChevronLeft />}
+      <div className="flex items-center justify-between w-full pt-3 border-t border-current/10">
+        <button
+          type="button"
           onClick={onPrevApp}
-          color={baseColor}
+          className="flex items-center gap-1 text-xs opacity-75 hover:opacity-100 transition-opacity py-1 px-2 rounded hover:bg-current/5"
         >
-          Previous
-        </Button>
-        <Button
-          size="xs"
-          variant="ghost"
-          leftIcon={<FiGrid />}
+          <FiChevronLeft />
+          <span>Previous</span>
+        </button>
+        <button
+          type="button"
           onClick={onHomeClick}
-          color={baseColor}
+          className="flex items-center gap-1 text-xs opacity-75 hover:opacity-100 transition-opacity py-1 px-2 rounded hover:bg-current/5"
         >
-          Home Screen
-        </Button>
-        <Button
-          size="xs"
-          variant="ghost"
-          rightIcon={<FiChevronRight />}
+          <FiGrid />
+          <span>Home Screen</span>
+        </button>
+        <button
+          type="button"
           onClick={onNextApp}
-          color={baseColor}
+          className="flex items-center gap-1 text-xs opacity-75 hover:opacity-100 transition-opacity py-1 px-2 rounded hover:bg-current/5"
         >
-          Next
-        </Button>
-      </Flex>
-    </VStack>
+          <span>Next</span>
+          <FiChevronRight />
+        </button>
+      </div>
+    </div>
   );
 };

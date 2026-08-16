@@ -1,5 +1,8 @@
-import { Button, HStack, Text, useColorMode } from "@chakra-ui/react";
+"use client";
+
+import React from "react";
 import { IconType } from "react-icons";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface MenuItemProps {
   isActive: boolean;
@@ -9,46 +12,33 @@ interface MenuItemProps {
   onClick: (sectionId: string) => void;
 }
 
-const MenuItem = ({
+const MenuItem: React.FC<MenuItemProps> = ({
   isActive,
   label,
   sectionId,
   icon: Icon,
   onClick,
-}: MenuItemProps) => {
+}) => {
   const { colorMode } = useColorMode();
-
-  // Thematic color: Black for light mode, White for dark mode
-  const baseColor = colorMode === "light" ? "#000000" : "#FFFFFF";
+  const isLight = colorMode === "light";
 
   return (
-    <Button
-      border={"none"}
-      bgColor={"transparent"}
-      _hover={{ backgroundColor: "transparent" }}
-      fontSize={{
-        base: isActive ? "14px" : "20px",
-        md: isActive ? "16px" : "24px",
-      }}
+    <button
+      type="button"
       onClick={() => onClick(sectionId)}
-      color={baseColor}
-      opacity={isActive ? 1 : 0.6}
-      ml={"10px"}
+      className={`border-none bg-transparent hover:bg-transparent transition-all duration-200 ml-2.5 flex items-center relative cursor-pointer ${
+        isActive ? "opacity-100 scale-110" : "opacity-60 hover:opacity-100"
+      } ${isLight ? "text-black" : "text-white"}`}
     >
-      <HStack align={"center"} position="relative">
+      <div className="flex items-center relative">
         {isActive && (
-          <Text
-            position="absolute"
-            left={{ base: "-40px", md: "-50px" }}
-            fontSize="10px"
-            color={baseColor}
-          >
+          <span className="absolute -left-10 md:-left-12 text-[10px] font-semibold whitespace-nowrap">
             {label}
-          </Text>
+          </span>
         )}
-        <Icon />
-      </HStack>
-    </Button>
+        <Icon className={`${isActive ? "text-[16px] md:text-[20px]" : "text-[18px] md:text-[22px]"}`} />
+      </div>
+    </button>
   );
 };
 

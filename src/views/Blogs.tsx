@@ -1,77 +1,47 @@
 "use client";
 
-import {
-  Box,
-  Heading,
-  Text,
-  SimpleGrid,
-  useColorMode,
-  Button,
-  Icon,
-} from "@chakra-ui/react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import { FaArrowLeft } from "react-icons/fa";
 import BlogCard from "../components/blogsSec/BlogCard";
 import { blogPosts } from "../components/blogsSec/blogsData";
 
-const Blogs = () => {
-  const { colorMode } = useColorMode();
+const Blogs: React.FC = () => {
   const router = useRouter();
 
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const pageBg = colorMode === "light" ? "#FFFFFF" : "#262626";
-
   return (
-    <Box
-      px={{ base: 4, md: 8, lg: 16 }}
-      py={{ base: 8, md: 16 }}
-      bg={pageBg}
-      minH="100vh"
-    >
-      <Box maxW="1200px" mx="auto">
-        <Button
-          leftIcon={<Icon as={FaArrowLeft} />}
-          variant="ghost"
-          color={baseColor}
-          mb={6}
-          onClick={() => router.push("/")}
-          _hover={{ bg: colorMode === "light" ? "gray.100" : "whiteAlpha.200" }}
-          borderRadius="full"
-          fontSize="sm"
-        >
-          Back to Home
-        </Button>
+    <main className="w-full px-4 sm:px-8 lg:px-16 py-8 md:py-16 min-h-screen max-w-7xl mx-auto">
+      <button
+        type="button"
+        onClick={() => router.push("/")}
+        className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-full border border-current opacity-80 hover:opacity-100 hover:bg-current/5 transition-all mb-8 cursor-pointer"
+      >
+        <FaArrowLeft />
+        <span>Back to Home</span>
+      </button>
 
-        <Heading size="xl" color={baseColor} mb={2}>
+      <div className="mb-10">
+        <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-2">
           My Tech Writings
-        </Heading>
-        <Text color={baseColor} opacity={0.75} mb={10}>
+        </h1>
+        <p className="text-base md:text-lg opacity-75">
           Thoughts, tutorials and case studies
-        </Text>
+        </p>
+      </div>
 
-        <Box
-          border="1px solid"
-          borderColor={baseColor}
-          borderRadius="2xl"
-          p={{ base: 4, md: 6 }}
-          mb={10}
-          boxShadow={`0 22px 40px -30px ${baseColor}`}
-        >
-          <Heading size="md" color={baseColor} mb={2}>
-            All Articles
-          </Heading>
-          <Text color={baseColor} opacity={0.75}>
-            Browse every post here, then open a card to read the full story.
-          </Text>
-        </Box>
+      <div className="rounded-2xl border border-current/20 p-6 mb-10 shadow-sm">
+        <h2 className="text-xl font-bold mb-1">All Articles</h2>
+        <p className="text-sm opacity-75">
+          Browse every post here, then open a card to read the full story.
+        </p>
+      </div>
 
-        <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={8}>
-          {blogPosts.map((post) => (
-            <BlogCard key={post.id} post={post} />
-          ))}
-        </SimpleGrid>
-      </Box>
-    </Box>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {blogPosts.map((post) => (
+          <BlogCard key={post.id} post={post} />
+        ))}
+      </div>
+    </main>
   );
 };
 

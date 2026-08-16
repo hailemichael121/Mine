@@ -1,22 +1,41 @@
-:root {
-  --chakra-colors-primary: #FFFFFF;
-  --chakra-colors-secondary: #222222;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-black dark:bg-[#222222] dark:text-white transition-colors duration-200 antialiased;
+    margin: 0;
+    padding: 0;
+  }
 }
 
-html, body {
-  background-color: #FFFFFF;
-  color: #000000;
-  margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
-}
-
-[data-theme="dark"] html,
-[data-theme="dark"] body {
-  background-color: #222222;
-  color: #FFFFFF;
-}
-
+/* Custom minimal scrollbar */
 ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(150, 150, 150, 0.5);
+}
+
+.no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

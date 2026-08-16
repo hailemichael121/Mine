@@ -1,26 +1,13 @@
-import {
-  Box,
-  Flex,
-  useBreakpointValue,
-  useColorMode,
-  usePrefersReducedMotion,
-  keyframes,
-} from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import AboutSecSkillItem from "./AboutSecSkillItem";
 import { skillData } from "./skillData";
+import { useColorMode } from "@/context/ThemeContext";
 
 const AboutSecSkills: React.FC = () => {
   const { colorMode } = useColorMode();
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const isMobile = useBreakpointValue({ base: true, md: false });
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const pageBg = colorMode === "light" ? "#FFFFFF" : "#262626";
-
-  const marquee = keyframes`
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  `;
+  const isLight = colorMode === "light";
 
   const handleSkillClick = (category?: string) => {
     if (!category) return;
@@ -30,78 +17,46 @@ const AboutSecSkills: React.FC = () => {
   };
 
   return (
-    <Box position="relative" py={{ base: 4, md: 8 }} overflow="hidden">
-      <Box
-        position="relative"
-        maxW={{ base: "100vw", lg: "800px" }}
-        mx="auto"
-        px={{ base: 4, md: 0 }}
-      >
-        {/* Gradient Overlays (Fades) */}
-        <Box
-          position="absolute"
-          inset="0"
-          pointerEvents="none"
-          zIndex={2}
-          _before={{
-            content: '""',
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 0,
-            width: { base: "30px", md: "60px" },
-            bgGradient: `linear(to-r, ${pageBg}, transparent)`,
-          }}
-          _after={{
-            content: '""',
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            right: 0,
-            width: { base: "30px", md: "60px" },
-            bgGradient: `linear(to-l, ${pageBg}, transparent)`,
-          }}
+    <div className="relative py-4 md:py-8 overflow-hidden w-full">
+      <div className="relative max-w-5xl mx-auto px-4 md:px-0">
+        {/* Gradient Fade Edges */}
+        <div
+          className={`absolute left-0 top-0 bottom-0 w-12 md:w-20 pointer-events-none z-10 bg-gradient-to-r ${
+            isLight ? "from-white to-transparent" : "from-[#222222] to-transparent"
+          }`}
+        />
+        <div
+          className={`absolute right-0 top-0 bottom-0 w-12 md:w-20 pointer-events-none z-10 bg-gradient-to-l ${
+            isLight ? "from-white to-transparent" : "from-[#222222] to-transparent"
+          }`}
         />
 
-        {/* Marquee Wrapper */}
-        <Box overflow="hidden">
-          <Flex
-            display="inline-flex"
-            gap={{ base: 3, md: 5 }}
-            align="center"
-            minW="max-content"
-            animation={
-              prefersReducedMotion
-                ? undefined
-                : `${marquee} 30s linear infinite`
-            }
-          >
-            {/* Double the data for seamless looping */}
+        {/* Marquee Scroller */}
+        <div className="overflow-hidden w-full py-2">
+          <div className="inline-flex gap-3 md:gap-5 items-center animate-[marquee_30s_linear_infinite] hover:[animation-play-state:paused] whitespace-nowrap min-w-max">
             {[...skillData, ...skillData].map((skill, index) => (
               <AboutSecSkillItem
                 key={`${skill.label}-${index}`}
                 imgSrc={skill.imgSrc}
                 altText={skill.altText}
                 label={skill.label}
-                imgWidth={isMobile ? "24px" : "30px"}
                 onClick={() => handleSkillClick(skill.projectCategory)}
               />
             ))}
-          </Flex>
-        </Box>
-      </Box>
+          </div>
+        </div>
+      </div>
 
       {/* Decorative Bottom Line */}
-      <Box
-        mt={10}
-        height="1px"
-        width="100%"
-        maxW={{ base: "90%", lg: "800px" }}
-        mx="auto"
-        bg={baseColor}
-        opacity={0.1}
-      />
-    </Box>
+      <div className="mt-8 h-[1px] w-full max-w-4xl mx-auto bg-current opacity-10" />
+
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+      `}</style>
+    </div>
   );
 };
 

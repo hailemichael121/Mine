@@ -1,11 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Box } from "@chakra-ui/react";
 
 const LandingPage = dynamic(() => import("@/views/LandingPage"), {
   ssr: false,
-  loading: () => <Box minH="100vh" bg="bg" />,
+  loading: () => <div className="min-h-screen bg-white dark:bg-[#222222]" />,
 });
 
 export default function LandingPageClient() {

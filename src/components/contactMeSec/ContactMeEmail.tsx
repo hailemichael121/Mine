@@ -1,25 +1,21 @@
-import { Flex, Box, Link } from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import { TfiEmail } from "react-icons/tfi";
 
 const ContactMeEmail: React.FC = () => {
   return (
-    <Box width={"100%"}>
-      <Flex align={"center"}>
-        <TfiEmail />
-        <Link
-          color={"#0F68F6"}
-          target="_blank"
-          rel="noopener noreferrer"
-          href={"mailto:yihunaashe@gmail.com"}
-          pl={8}
-          as={"p"}
-          fontSize={"large"}
-        >
-          Yihunaashe@gmail.com
-        </Link>
-      </Flex>
-    </Box>
+    <div className="w-full flex items-center gap-4 py-2">
+      <TfiEmail className="text-xl text-teal-400 flex-shrink-0" />
+      <a
+        href="mailto:yihunaashe@gmail.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-base md:text-lg text-blue-500 hover:text-blue-400 hover:underline transition-colors font-medium break-all"
+      >
+        yihunaashe@gmail.com
+      </a>
+    </div>
   );
 };
 

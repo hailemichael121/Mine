@@ -1,5 +1,6 @@
-import { Box } from "@chakra-ui/react";
-import { RefObject } from "react";
+"use client";
+
+import React, { RefObject } from "react";
 
 interface Props {
   borderRadius: string;
@@ -18,60 +19,44 @@ interface Props {
   Tmb?: string;
   id?: string;
   ref?: RefObject<HTMLDivElement>;
-
   opacity?: string;
   rotate?: string;
   Trotate?: string;
 }
-const ElipseMold = ({
+
+const ElipseMold: React.FC<Props> = ({
   id,
-  ref,
   borderRadius,
   w,
-  Tw,
   h,
   backgroundColor,
   m,
   mt,
   mr,
-  Tmr,
   ml,
   mb,
-  Tmt,
-  Tml,
-  Tmb,
   opacity,
   rotate,
-  Trotate,
-}: Props) => {
+}) => {
   return (
-    <>
-      <Box
-        ref={ref}
-        borderRadius={borderRadius}
-        w={w}
-        h={h}
-        backgroundColor={backgroundColor}
-        m={m}
-        mt={mt}
-        ml={ml}
-        mr={mr}
-        mb={mb}
-        id={id}
-        opacity={opacity}
-        position="absolute"
-        transform={`rotate(${rotate})`}
-        _hover={{
-          transform: `rotate(${Trotate})`,
-          transition: "1.4s",
-          mt: `${Tmt}`,
-          ml: `${Tml}`,
-          mr: `${Tmr}`,
-          mb: `${Tmb}`,
-          w: `${Tw}`,
-        }}
-      ></Box>
-    </>
+    <div
+      id={id}
+      style={{
+        borderRadius,
+        width: w,
+        height: h,
+        backgroundColor,
+        margin: m,
+        marginTop: mt,
+        marginLeft: ml,
+        marginRight: mr,
+        marginBottom: mb,
+        opacity: opacity || "1",
+        transform: rotate ? `rotate(${rotate})` : undefined,
+        position: "absolute",
+        transition: "all 1.4s ease",
+      }}
+    />
   );
 };
 

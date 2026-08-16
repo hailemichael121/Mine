@@ -1,4 +1,5 @@
-import { Box, SimpleGrid, VStack } from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import ResumeSecEducation from "../components/resumeSec/ResumeSecEducation";
 import ResumeSecHeader from "../components/resumeSec/ResumeSecHeader";
@@ -6,29 +7,18 @@ import ResumeSecSkills from "../components/resumeSec/ResumeSecSkills";
 
 const Resume: React.FC = () => {
   return (
-    <Box
-      maxW="1200px"
-      mx="auto"
-      px={{ base: 4, sm: 5, md: 8 }}
-      py={{ base: 8, md: 10 }}
-      w="100%"
-      overflow="visible"
-    >
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 w-full overflow-visible">
       <ResumeSecHeader />
 
-      <SimpleGrid
-        columns={{ base: 1, lg: 2 }}
-        spacing={{ base: 6, md: 10, lg: 16 }}
-        alignItems={{ base: "stretch", lg: "stretch" }}
-      >
-        <VStack spacing={{ base: 4, md: 6 }} align="stretch" w="100%" minW={0}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 lg:gap-16 items-stretch">
+        <div className="flex flex-col gap-4 md:gap-6 w-full min-w-0">
           <ResumeSecEducation />
-        </VStack>
-        <Box w="100%" minW={0} h={{ base: "auto", lg: "100%" }}>
+        </div>
+        <div className="w-full min-w-0 h-auto lg:h-full">
           <ResumeSecSkills />
-        </Box>
-      </SimpleGrid>
-    </Box>
+        </div>
+      </div>
+    </section>
   );
 };
 

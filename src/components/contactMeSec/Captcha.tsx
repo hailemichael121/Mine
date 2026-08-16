@@ -1,7 +1,6 @@
 "use client";
 
-import { Box } from "@chakra-ui/react";
-import { useState } from "react";
+import React, { useState } from "react";
 import dynamic from "next/dynamic";
 
 const ReCAPTCHA = dynamic(() => import("react-google-recaptcha"), {
@@ -10,10 +9,10 @@ const ReCAPTCHA = dynamic(() => import("react-google-recaptcha"), {
 
 interface CaptchaProps {
   onVerify: (isVerified: boolean) => void;
-  isDisabled: boolean;
+  isDisabled?: boolean;
 }
 
-const Captcha = ({ onVerify }: CaptchaProps) => {
+const Captcha: React.FC<CaptchaProps> = ({ onVerify }) => {
   const [isVerified, setIsVerified] = useState(false);
 
   const handleCaptchaChange = (token: string | null) => {
@@ -27,13 +26,17 @@ const Captcha = ({ onVerify }: CaptchaProps) => {
   };
 
   return (
-    <Box>
+    <div className="w-full flex flex-col items-center gap-2 my-2">
       <ReCAPTCHA
         sitekey="6LePgrkqAAAAAArc6ZeYcz-u6rws1jPz8-Bqbe0J"
         onChange={handleCaptchaChange}
       />
-      {!isVerified && <p>Please complete the CAPTCHA to proceed.</p>}
-    </Box>
+      {!isVerified && (
+        <p className="text-xs text-amber-500 font-medium">
+          Please complete the CAPTCHA to proceed.
+        </p>
+      )}
+    </div>
   );
 };
 

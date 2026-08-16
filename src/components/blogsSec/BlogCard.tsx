@@ -1,16 +1,10 @@
 "use client";
 
-import {
-  Box,
-  Heading,
-  Text,
-  Flex,
-  Tag,
-  Image,
-  useColorMode,
-  chakra,
-} from "@chakra-ui/react";
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { BlogPost } from "./blogsData";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -18,88 +12,55 @@ interface BlogCardProps {
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
   const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const cardBg = colorMode === "light" ? "#FFFFFF" : "#262626";
+  const isLight = colorMode === "light";
 
   return (
-    <Box
-      as="a"
+    <Link
       href={`/blog/${post.slug}/`}
-      display="block"
-      bg={cardBg}
-      borderRadius="2xl"
-      overflow="hidden"
-      boxShadow={`0 22px 40px -30px ${baseColor}`}
-      _hover={{
-        boxShadow: `0 26px 50px -32px ${baseColor}`,
-        transform: "translateY(-5px)",
-        textDecoration: "none",
-      }}
-      transition="all 0.3s ease"
-      h="100%"
-      position="relative"
-      border="1px solid"
-      borderColor={baseColor}
+      className={`block rounded-2xl overflow-hidden border transition-all duration-300 hover:-translate-y-1.5 h-full ${
+        isLight
+          ? "bg-white text-black border-black/15 shadow-[0_22px_40px_-30px_rgba(0,0,0,0.3)] hover:border-black hover:shadow-xl"
+          : "bg-[#262626] text-white border-white/15 shadow-[0_22px_40px_-30px_rgba(255,255,255,0.2)] hover:border-white hover:shadow-xl"
+      }`}
     >
-      <Box position="relative" h="200px" w="100%" overflow="hidden" bg={cardBg}>
+      <div className="relative h-48 w-full overflow-hidden bg-gray-100 dark:bg-black/30">
         <Image
           src={post.image}
           alt={post.title}
-          h="100%"
-          w="100%"
-          objectFit="cover"
+          fill
+          className="object-cover"
         />
-      </Box>
+      </div>
 
-      <Box height="1px" width="100%" bg={baseColor} opacity={0.2} my={4} />
+      <div className="p-5 md:p-6 flex flex-col justify-between flex-1">
+        <div>
+          <div className="flex flex-wrap gap-2 mb-3">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-2.5 py-0.5 text-xs font-semibold rounded-full border border-current opacity-85"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
-      <Box p={{ base: 5, md: 6 }}>
-        <Flex mb={3} gap={2} flexWrap="wrap">
-          {post.tags.map((tag) => (
-            <Tag
-              key={tag}
-              variant="outline"
-              size="sm"
-              borderRadius="full"
-              px={3}
-              borderColor={baseColor}
-              color={baseColor}
-              opacity={0.85}
-            >
-              {tag}
-            </Tag>
-          ))}
-        </Flex>
-        <Heading size="lg" mb={3} lineHeight="tall" color={baseColor}>
-          {post.title}
-        </Heading>
-        <Text color={baseColor} mb={4} opacity={0.75}>
-          {post.excerpt}
-        </Text>
-        <Flex justify="space-between" color={baseColor} fontSize="sm" mt={6}>
-          <chakra.span
-            px={3}
-            py={1}
-            borderRadius="full"
-            border="1px solid"
-            borderColor={baseColor}
-            opacity={0.85}
-          >
+          <h3 className="text-xl font-bold mb-2 leading-snug">{post.title}</h3>
+          <p className="text-sm opacity-75 line-clamp-3 leading-relaxed mb-4">
+            {post.excerpt}
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between text-xs opacity-75 font-mono pt-4 border-t border-current/10">
+          <span className="px-2.5 py-0.5 rounded-full border border-current">
             {post.date}
-          </chakra.span>
-          <chakra.span
-            px={3}
-            py={1}
-            borderRadius="full"
-            border="1px solid"
-            borderColor={baseColor}
-            opacity={0.85}
-          >
+          </span>
+          <span className="px-2.5 py-0.5 rounded-full border border-current">
             {post.readTime}
-          </chakra.span>
-        </Flex>
-      </Box>
-    </Box>
+          </span>
+        </div>
+      </div>
+    </Link>
   );
 };
 

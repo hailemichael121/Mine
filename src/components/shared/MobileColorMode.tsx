@@ -1,28 +1,23 @@
-import { HStack, IconButton, useColorMode } from "@chakra-ui/react";
-import { IoIosSwitch } from "react-icons/io";
+"use client";
 
-const MobileColorModeSwitch = () => {
+import React from "react";
+import { IoIosSwitch } from "react-icons/io";
+import { useColorMode } from "@/context/ThemeContext";
+
+const MobileColorModeSwitch: React.FC = () => {
   const { toggleColorMode } = useColorMode();
 
   return (
-    <HStack
-      display="flex"
-      justifyContent="center"
-      alignItems="center"
-      position="fixed"
-      top={10}
-      right={20}
-      zIndex={1000}
-      pr={"10px"}
-    >
-      <IconButton
+    <div className="fixed top-10 right-20 z-[1000] pr-[10px] flex items-center justify-center">
+      <button
+        type="button"
         aria-label="Toggle color mode"
-        icon={<IoIosSwitch size={30} />}
         onClick={toggleColorMode}
-        _hover={{ bg: "gray.100" }}
-        _focus={{ outline: "none" }}
-      />
-    </HStack>
+        className="p-2 rounded-lg bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none"
+      >
+        <IoIosSwitch size={30} className="text-black dark:text-white" />
+      </button>
+    </div>
   );
 };
 

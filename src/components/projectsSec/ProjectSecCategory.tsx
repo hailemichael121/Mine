@@ -1,20 +1,9 @@
-// components/projectsSec/ProjectSecCategory.tsx
-import React from "react";
-import {
-  Box,
-  HStack,
-  Tag,
-  useColorMode,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  Badge,
-  useBreakpointValue,
-  Button,
-} from "@chakra-ui/react";
+"use client";
+
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FiFilter, FiChevronDown } from "react-icons/fi";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface Props {
   onCategoryChange: (category: string) => void;
@@ -33,13 +22,8 @@ const ProjectSecCategory: React.FC<Props> = ({
   projectCounts,
 }) => {
   const { colorMode } = useColorMode();
-  const isMobile = useBreakpointValue({ base: true, md: false });
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const surfaceColor = colorMode === "light" ? "#FFFFFF" : "#262626";
-  const subtleBg =
-    colorMode === "light"
-      ? "rgba(38, 38, 38, 0.08)"
-      : "rgba(255, 255, 255, 0.08)";
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const isLight = colorMode === "light";
 
   const categories = [
     { name: "Web", count: projectCounts.web },
@@ -47,137 +31,118 @@ const ProjectSecCategory: React.FC<Props> = ({
     { name: "Others", count: projectCounts.others },
   ].filter((category) => category.count > 0);
 
-  // Mobile view - dropdown menu
-  if (isMobile) {
-    return (
-      <Box mb={8} textAlign="center">
-        <Menu>
-          <MenuButton
-            as={Button}
-            aria-label="Filter projects"
-            rightIcon={<FiChevronDown />}
-            leftIcon={<FiFilter />}
-            variant="outline"
-            size="lg"
-            borderRadius="full"
-            bg={surfaceColor}
-            borderColor={baseColor}
-            color={baseColor}
-            boxShadow={`0 18px 30px -24px ${baseColor}`}
+  return (
+    <div className="w-full mb-8">
+      {/* Mobile Dropdown */}
+      <div className="md:hidden flex justify-center relative">
+        <button
+          type="button"
+          onClick={() => setDropdownOpen(!dropdownOpen)}
+          className={`flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold shadow-md transition-colors ${
+            isLight
+              ? "bg-white text-black border-black/20"
+              : "bg-[#222222] text-white border-white/20"
+          }`}
+        >
+          <FiFilter className="text-base" />
+          <span>{activeCategory}</span>
+          <span className="ml-1.5 px-2 py-0.5 text-xs rounded-full border border-current">
+            {categories.find((cat) => cat.name === activeCategory)?.count || 0}
+          </span>
+          <FiChevronDown
+            className={`text-base transition-transform ${
+              dropdownOpen ? "rotate-180" : "rotate-0"
+            }`}
+          />
+        </button>
+
+        {dropdownOpen && (
+          <div
+            className={`absolute top-12 z-50 min-w-[200px] rounded-2xl border p-2 shadow-2xl animate-in zoom-in-95 duration-150 ${
+              isLight
+                ? "bg-white border-gray-200 text-black"
+                : "bg-[#1A1A1A] border-gray-800 text-white"
+            }`}
           >
-            {activeCategory}
-            <Badge
-              ml={2}
-              borderRadius="full"
-              px={2}
-              py={1}
-              border="1px solid"
-              borderColor={baseColor}
-              color={baseColor}
-              bg="transparent"
-            >
-              {categories.find((cat) => cat.name === activeCategory)?.count ||
-                0}
-            </Badge>
-          </MenuButton>
-          <MenuList minWidth="200px" bg={surfaceColor} borderColor={baseColor}>
             {categories.map((category) => (
-              <MenuItem
+              <button
                 key={category.name}
-                onClick={() => onCategoryChange(category.name)}
-                display="flex"
-                justifyContent="space-between"
-                bg={activeCategory === category.name ? subtleBg : "transparent"}
-                color={baseColor}
+                type="button"
+                onClick={() => {
+                  onCategoryChange(category.name);
+                  setDropdownOpen(false);
+                }}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeCategory === category.name
+                    ? "bg-gray-100 dark:bg-gray-800 font-bold"
+                    : "hover:bg-gray-50 dark:hover:bg-gray-900"
+                }`}
               >
-                {category.name}
-                <Badge
-                  borderRadius="full"
-                  px={2}
-                  border="1px solid"
-                  borderColor={baseColor}
-                  bg={
-                    activeCategory === category.name ? baseColor : "transparent"
-                  }
-                  color={
-                    activeCategory === category.name ? surfaceColor : baseColor
-                  }
+                <span>{category.name}</span>
+                <span
+                  className={`px-2 py-0.5 text-xs rounded-full border ${
+                    activeCategory === category.name
+                      ? "bg-black text-white dark:bg-white dark:text-black border-transparent"
+                      : "border-current"
+                  }`}
                 >
                   {category.count}
-                </Badge>
-              </MenuItem>
+                </span>
+              </button>
             ))}
-          </MenuList>
-        </Menu>
-      </Box>
-    );
-  }
+          </div>
+        )}
+      </div>
 
-  // Desktop view - horizontal tags
-  return (
-    <Box bg="transparent" mb={8} px={4}>
-      <HStack spacing={3} flexWrap="wrap" justifyContent="center">
-        {categories.map((category) => (
-          <motion.div
-            key={category.name}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400 }}
-          >
-            <Tag
-              size="lg"
-              cursor="pointer"
-              onClick={() => onCategoryChange(category.name)}
-              bg={activeCategory === category.name ? baseColor : "transparent"}
-              color={
-                activeCategory === category.name ? surfaceColor : baseColor
-              }
-              border="1px solid"
-              borderColor={baseColor}
-              borderRadius="full"
-              boxShadow={`0 18px 30px -24px ${baseColor}`}
-              px={4}
-              py={2}
-              position="relative"
-              _hover={{
-                transform: "translateY(-2px)",
-                boxShadow: `0 22px 36px -28px ${baseColor}`,
-              }}
-              transition="all 0.2s ease"
+      {/* Desktop Horizontal Pills */}
+      <div className="hidden md:flex flex-wrap items-center justify-center gap-3 px-4">
+        {categories.map((category) => {
+          const isActive = activeCategory === category.name;
+          return (
+            <motion.div
+              key={category.name}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
             >
-              {category.name}
-              <Badge
-                ml={2}
-                borderRadius="full"
-                px={2}
-                border="1px solid"
-                borderColor={baseColor}
-                bg={
-                  activeCategory === category.name
-                    ? surfaceColor
-                    : "transparent"
-                }
-                color={activeCategory === category.name ? baseColor : baseColor}
+              <button
+                type="button"
+                onClick={() => onCategoryChange(category.name)}
+                className={`relative px-5 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                  isActive
+                    ? isLight
+                      ? "bg-black text-white border-black shadow-md"
+                      : "bg-white text-black border-white shadow-md"
+                    : isLight
+                    ? "bg-transparent text-black border-black/30 hover:border-black"
+                    : "bg-transparent text-white border-white/30 hover:border-white"
+                }`}
               >
-                {category.count}
-              </Badge>
-              {activeCategory === category.name && (
-                <Box
-                  position="absolute"
-                  bottom="-5px"
-                  left="50%"
-                  transform="translateX(-50%)"
-                  width="60%"
-                  height="3px"
-                  bg={baseColor}
-                  borderRadius="full"
-                />
-              )}
-            </Tag>
-          </motion.div>
-        ))}
-      </HStack>
-    </Box>
+                <span>{category.name}</span>
+                <span
+                  className={`px-2 py-0.5 text-xs rounded-full border font-mono ${
+                    isActive
+                      ? isLight
+                        ? "bg-white text-black border-transparent"
+                        : "bg-[#222222] text-white border-transparent"
+                      : "border-current"
+                  }`}
+                >
+                  {category.count}
+                </span>
+
+                {isActive && (
+                  <span
+                    className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3/5 h-[3px] rounded-full ${
+                      isLight ? "bg-black" : "bg-white"
+                    }`}
+                  />
+                )}
+              </button>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
   );
 };
 

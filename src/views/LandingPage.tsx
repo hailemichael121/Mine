@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, useColorMode } from "@chakra-ui/react";
+import React from "react";
 import NavigationBar from "./NavigationBar";
 import Home from "./Home";
 import About from "./About";
@@ -12,20 +12,11 @@ import SideMenu from "../components/shared/SideMenu";
 import Footer from "../components/shared/Footer";
 
 const LandingPage = () => {
-  const { colorMode } = useColorMode();
-
   return (
-    <Box
-      bg={
-        colorMode === "light"
-          ? "#FFFFFF"
-          : "#222222"
-      }
-      minH="100vh"
-    >
+    <div className="min-h-screen bg-white text-black dark:bg-[#222222] dark:text-white transition-colors duration-200">
       <NavigationBar />
       <SideMenu />
-      <Box>
+      <div>
         <div id="home">
           <Home />
         </div>
@@ -45,8 +36,8 @@ const LandingPage = () => {
           <ContactMe />
         </div>
         <Footer />
-      </Box>
-    </Box>
+      </div>
+    </div>
   );
 };
 

@@ -1,45 +1,61 @@
-import { Button, useColorMode, Flex } from "@chakra-ui/react";
+"use client";
+
+import React from "react";
 import { useRouter } from "next/navigation";
 import ThemeToggle from "../shared/ThemeToggleBtn";
+import { useColorMode } from "@/context/ThemeContext";
 
 const NavMenu: React.FC<{ floatingToggle: boolean }> = ({ floatingToggle }) => {
   const { colorMode } = useColorMode();
   const router = useRouter();
+  const isDark = colorMode === "dark";
 
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const navBtnProps = {
-    width: "150px",
-    fontSize: "15px",
-    variant: "ghost" as const,
-    color: colorMode === "dark" ? "#D5D5D5" : "black",
-    _hover: { color: "#30F2F2" },
-  };
+  const navBtnClasses = `w-[130px] text-[15px] font-medium py-2 px-3 rounded-lg bg-transparent hover:text-teal-400 transition-colors duration-200 text-center cursor-pointer ${
+    isDark ? "text-[#D5D5D5]" : "text-black"
+  }`;
 
   return (
-    <Flex pl={20} align="center" gap={3}>
-      <Button {...navBtnProps} onClick={() => scrollToSection("about")}>
+    <div className="flex items-center gap-3 pl-8 lg:pl-16">
+      <button
+        type="button"
+        className={navBtnClasses}
+        onClick={() => scrollToSection("about")}
+      >
         About
-      </Button>
+      </button>
 
-      <Button {...navBtnProps} onClick={() => scrollToSection("projects")}>
+      <button
+        type="button"
+        className={navBtnClasses}
+        onClick={() => scrollToSection("projects")}
+      >
         Projects
-      </Button>
+      </button>
 
-      <Button {...navBtnProps} onClick={() => router.push("/blogs/")}>
+      <button
+        type="button"
+        className={navBtnClasses}
+        onClick={() => router.push("/blogs/")}
+      >
         Featured Writings
-      </Button>
+      </button>
 
-      <Flex align="center" gap={2}>
-        <Button {...navBtnProps} onClick={() => scrollToSection("contacts")}>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          className={navBtnClasses}
+          onClick={() => scrollToSection("contacts")}
+        >
           Contact
-        </Button>
+        </button>
 
         <ThemeToggle floating={floatingToggle} />
-      </Flex>
-    </Flex>
+      </div>
+    </div>
   );
 };
 
