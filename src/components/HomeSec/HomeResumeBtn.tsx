@@ -28,16 +28,16 @@ const HomeResumeBtn: React.FC = () => {
       type="button"
       onClick={handleDownloadResume}
       disabled={isGenerating}
-      className={`w-full md:w-auto px-6 py-3 rounded-full md:rounded-[30%_50px_10px] font-semibold text-base md:text-lg relative overflow-hidden transition-all duration-300 border border-[#F5C542] shadow-[0px_5px_10px_rgba(245,197,66,0.6)] hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(245,197,66,0.7)] active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group ${
+      className={`px-5 py-2 rounded-full font-semibold text-xs md:text-sm relative overflow-hidden transition-all duration-300 border border-[#F5C542] shadow-[0px_3px_8px_rgba(245,197,66,0.35)] hover:-translate-y-0.5 hover:shadow-[0_0_14px_rgba(245,197,66,0.6)] active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap ${
         isLight
-          ? "bg-white text-[#0B0F1A] hover:bg-gradient-to-r hover:from-[#F5C542] hover:to-[#FFD966]"
-          : "bg-[#222222] text-white hover:bg-gradient-to-r hover:from-[#FFD966] hover:to-[#E0B93F] hover:text-[#0B0F1A]"
+          ? "bg-black text-white hover:bg-[#F5C542] hover:text-black"
+          : "bg-[#1A1A1A] text-white hover:bg-[#F5C542] hover:text-black"
       }`}
     >
       {isGenerating ? (
-        <FaCheck className="text-base" />
+        <FaCheck className="text-xs" />
       ) : (
-        <FaDownload className="text-base transition-transform group-hover:-translate-y-0.5 group-hover:-rotate-12" />
+        <FaDownload className="text-xs transition-transform group-hover:-translate-y-0.5" />
       )}
       <span>{isGenerating ? "Downloaded!" : "Download Resume"}</span>
     </button>

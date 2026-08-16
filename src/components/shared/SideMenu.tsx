@@ -44,8 +44,8 @@ const SideMenu: React.FC = () => {
 
   return (
     <>
-      {/* Desktop Fixed Side Navigation with generous spacing */}
-      <div className="hidden md:flex flex-col gap-4 fixed top-[210px] left-[30px] z-[9999] pb-[100px]">
+      {/* Desktop Fixed Side Navigation with generous spacing centered from left edge */}
+      <div className="hidden md:flex flex-col gap-4 fixed top-[210px] left-[48px] lg:left-[56px] z-[9999] pb-[100px]">
         {menuItems.map((item) => (
           <MenuItem
             key={item.id}
