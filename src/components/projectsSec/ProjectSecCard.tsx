@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import { motion } from "framer-motion";
 import { BsGithub } from "react-icons/bs";
 import { GrLink } from "react-icons/gr";
 import { FiChevronRight } from "react-icons/fi";
@@ -35,20 +35,18 @@ const ProjectSecCard: React.FC<Props> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const isLight = colorMode === "light";
 
-  const primaryImage = images?.[0];
-
   const links = (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-3">
       {sourceLink && (
         <a
           href={sourceLink}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`p-2 rounded-full border transition-all hover:scale-110 ${
+          className={`px-3 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all hover:opacity-80 ${
             isLight
-              ? "border-black/20 text-black hover:border-black"
-              : "border-white/20 text-white hover:border-white"
+              ? "border-black text-black"
+              : "border-white text-white"
           }`}
           title="GitHub Repository"
         >
@@ -61,10 +59,10 @@ const ProjectSecCard: React.FC<Props> = ({
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`p-2 rounded-full border transition-all hover:scale-110 ${
+          className={`px-3 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all hover:opacity-80 ${
             isLight
-              ? "border-black/20 text-black hover:border-black"
-              : "border-white/20 text-white hover:border-white"
+              ? "border-black text-black"
+              : "border-white text-white"
           }`}
           title="Live Site"
         >
@@ -80,77 +78,111 @@ const ProjectSecCard: React.FC<Props> = ({
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className={`w-full text-left p-4 rounded-xl border transition-all duration-300 flex items-center justify-between cursor-pointer group ${
+          className={`w-full text-left p-4 rounded-xl border transition-all duration-300 flex flex-col gap-3 cursor-pointer ${
             isLight
-              ? "bg-white text-black border-black/20 hover:border-black shadow-[0_18px_36px_-30px_rgba(0,0,0,0.3)]"
-              : "bg-[#262626] text-white border-white/20 hover:border-white shadow-[0_18px_36px_-30px_rgba(255,255,255,0.2)]"
+              ? "bg-white text-black border-black shadow-[0_18px_36px_-30px_rgba(0,0,0,0.3)]"
+              : "bg-[#262626] text-white border-white shadow-[0_18px_36px_-30px_rgba(255,255,255,0.2)]"
           }`}
         >
-          <div className="min-w-0 pr-3">
-            <h4 className="font-bold text-base truncate">{title}</h4>
-            <p className="text-xs opacity-70 truncate mt-0.5">{description}</p>
-          </div>
-          <FiChevronRight className="text-lg opacity-60 group-hover:translate-x-1 transition-transform flex-shrink-0" />
-        </button>
-      ) : (
-        <div
-          onClick={() => setIsModalOpen(true)}
-          className={`w-full rounded-2xl border overflow-hidden transition-all duration-300 flex flex-col cursor-pointer group ${
-            isLight
-              ? "bg-white text-black border-black/15 shadow-sm hover:border-black hover:-translate-y-1.5 hover:shadow-xl"
-              : "bg-[#262626] text-white border-white/15 shadow-sm hover:border-white hover:-translate-y-1.5 hover:shadow-xl"
-          }`}
-        >
-          {/* Card Image Thumbnail */}
-          <div className="relative w-full aspect-video bg-gray-100 dark:bg-black/30 overflow-hidden">
-            {primaryImage ? (
-              <Image
-                src={primaryImage.startsWith("/") ? primaryImage : `/${primaryImage}`}
-                alt={title}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-sm opacity-60 font-mono">
-                {category || "Project"}
-              </div>
-            )}
+          <div>
             {category && (
-              <span className="absolute top-3 right-3 px-2.5 py-1 text-[11px] font-semibold rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20">
+              <span className="text-xs opacity-60 font-semibold uppercase tracking-wider block mb-1">
                 {category}
               </span>
             )}
-          </div>
-
-          {/* Card Body */}
-          <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <div className="flex items-start justify-between gap-2 mb-2">
-                <h3 className="text-lg font-bold tracking-tight group-hover:text-teal-400 transition-colors">
-                  {title}
-                </h3>
-                {links}
-              </div>
-              <p className="text-sm opacity-75 line-clamp-3 leading-relaxed">
-                {description}
-              </p>
-            </div>
-
-            {/* Tags */}
+            <h4 className="font-bold text-base truncate mb-1">{title}</h4>
+            <p className="text-xs opacity-75 line-clamp-2 mb-3">{description}</p>
             {tags && tags.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-current/10">
-                {tags.slice(0, 4).map((tag) => (
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2.5 py-0.5 text-[11px] font-medium rounded-full border border-current opacity-70"
+                    className="px-2 py-0.5 text-[10px] font-medium rounded-full border border-current opacity-80"
                   >
                     {tag}
                   </span>
                 ))}
+                {tags.length > 3 && (
+                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-full border border-current opacity-80">
+                    +{tags.length - 3}
+                  </span>
+                )}
               </div>
             )}
           </div>
-        </div>
+
+          <div className="flex items-center justify-end gap-2 pt-1">
+            {sourceLink && (
+              <a
+                href={sourceLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-1.5 rounded-full border border-current inline-flex hover:opacity-80"
+              >
+                <BsGithub className="text-sm" />
+              </a>
+            )}
+            {siteLink && (
+              <a
+                href={siteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-1.5 rounded-full border border-current inline-flex hover:opacity-80"
+              >
+                <GrLink className="text-sm" />
+              </a>
+            )}
+            <span className="p-1.5 rounded-full border border-current inline-flex">
+              <FiChevronRight className="text-sm" />
+            </span>
+          </div>
+        </button>
+      ) : (
+        <motion.div
+          initial={{ scale: 0.94, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          viewport={{ once: true }}
+          whileHover={{ scale: 1.015, translateY: -5 }}
+          className="h-full"
+        >
+          <div
+            onClick={() => setIsModalOpen(true)}
+            className={`relative w-full h-full rounded-3xl border p-5 pt-7 cursor-pointer transition-all duration-350 flex flex-col justify-between ${
+              isLight
+                ? "bg-white text-black border-black shadow-[0_40px_70px_-52px_rgba(0,0,0,0.4)] hover:shadow-[0_48px_80px_-60px_rgba(0,0,0,0.5)]"
+                : "bg-[#262626] text-white border-white shadow-[0_40px_70px_-52px_rgba(255,255,255,0.25)] hover:shadow-[0_48px_80px_-60px_rgba(255,255,255,0.35)]"
+            } before:content-[''] before:absolute before:-top-3.5 before:left-9 before:w-28 before:h-4 before:rounded-full before:border before:border-current before:bg-inherit before:shadow-sm after:content-[''] after:absolute after:inset-3.5 after:rounded-2xl after:border after:border-dashed after:border-current after:opacity-15 after:pointer-events-none`}
+          >
+            <div className="relative z-10">
+              <h3 className="text-lg md:text-xl font-bold tracking-tight mb-2">
+                {title}
+              </h3>
+              <p className="text-sm opacity-75 line-clamp-3 leading-relaxed mb-4">
+                {description}
+              </p>
+
+              {/* Tags */}
+              {tags && tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 text-xs font-medium rounded-full border border-current opacity-85"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Links at bottom */}
+            <div className="relative z-10 pt-2">{links}</div>
+          </div>
+        </motion.div>
       )}
 
       {/* Detail Modal */}

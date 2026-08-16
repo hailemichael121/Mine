@@ -7,7 +7,7 @@ import ResumeSecSkills from "../components/resumeSec/ResumeSecSkills";
 
 const Resume: React.FC = () => {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8 md:py-12 w-full overflow-visible">
+    <section className="w-full px-4 sm:px-6 md:px-8 md:pl-28 py-8 md:py-12 max-w-7xl mx-auto overflow-visible">
       <ResumeSecHeader />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 lg:gap-16 items-stretch">

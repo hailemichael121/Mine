@@ -8,7 +8,7 @@ import HomeSocialMediaBtn from "../components/HomeSec/HomeSocialMEdiaBtn";
 
 const ContactMe: React.FC = () => {
   return (
-    <section className="w-full py-12 px-4 md:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-center gap-12 lg:gap-16">
+    <section className="w-full py-12 px-4 sm:px-6 md:px-8 md:pl-28 max-w-7xl mx-auto flex flex-col md:flex-row items-center md:items-start justify-center gap-12 lg:gap-16">
       {/* Direct Contact Info & Map */}
       <div className="w-full md:w-[45%] lg:w-[40%] flex flex-col items-center md:items-start text-center md:text-left gap-6">
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight">

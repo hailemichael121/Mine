@@ -14,12 +14,12 @@ const NavMenu: React.FC<{ floatingToggle: boolean }> = ({ floatingToggle }) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const navBtnClasses = `w-[130px] text-[15px] font-medium py-2 px-3 rounded-lg bg-transparent hover:text-teal-400 transition-colors duration-200 text-center cursor-pointer ${
+  const navBtnClasses = `whitespace-nowrap px-3.5 py-1.5 text-[15px] font-medium rounded-lg bg-transparent hover:text-teal-400 dark:hover:text-teal-300 transition-colors duration-200 cursor-pointer ${
     isDark ? "text-[#D5D5D5]" : "text-black"
   }`;
 
   return (
-    <div className="flex items-center gap-3 pl-8 lg:pl-16">
+    <nav className="flex items-center flex-nowrap gap-1 md:gap-3 pl-4 lg:pl-10">
       <button
         type="button"
         className={navBtnClasses}
@@ -44,18 +44,18 @@ const NavMenu: React.FC<{ floatingToggle: boolean }> = ({ floatingToggle }) => {
         Featured Writings
       </button>
 
-      <div className="flex items-center gap-2">
-        <button
-          type="button"
-          className={navBtnClasses}
-          onClick={() => scrollToSection("contacts")}
-        >
-          Contact
-        </button>
+      <button
+        type="button"
+        className={navBtnClasses}
+        onClick={() => scrollToSection("contacts")}
+      >
+        Contact
+      </button>
 
+      <div className="flex-shrink-0 ml-1">
         <ThemeToggle floating={floatingToggle} />
       </div>
-    </div>
+    </nav>
   );
 };
 

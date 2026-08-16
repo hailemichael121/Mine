@@ -31,8 +31,11 @@ const SideMenu: React.FC = () => {
       { threshold: 0.5 },
     );
 
+    // Observe only specific sections
     const sections = document.querySelectorAll("div[id]");
-    sections.forEach((section) => observer.observe(section));
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
 
     return () => {
       sections.forEach((section) => observer.unobserve(section));
@@ -41,8 +44,8 @@ const SideMenu: React.FC = () => {
 
   return (
     <>
-      {/* Desktop Fixed Side Navigation */}
-      <div className="hidden md:flex flex-col gap-2.5 fixed top-[210px] left-[30px] z-[9999] pb-[100px]">
+      {/* Desktop Fixed Side Navigation with generous spacing */}
+      <div className="hidden md:flex flex-col gap-4 fixed top-[210px] left-[30px] z-[9999] pb-[100px]">
         {menuItems.map((item) => (
           <MenuItem
             key={item.id}

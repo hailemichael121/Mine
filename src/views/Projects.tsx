@@ -70,7 +70,7 @@ const Projects: React.FC = () => {
   };
 
   return (
-    <section className="w-full px-4 sm:px-6 md:px-8 md:pl-32 lg:pl-48 py-8 md:py-12 max-w-7xl mx-auto">
+    <section className="w-full px-4 sm:px-6 md:px-8 md:pl-28 py-8 md:py-12 max-w-7xl mx-auto">
       <ProjectSecHeader />
 
       <ProjectSecCategory

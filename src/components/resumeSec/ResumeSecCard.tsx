@@ -80,12 +80,25 @@ const ResumeSecCard: React.FC<ResumeSecCardProps> = ({
       variants={cardVariants}
       className={`relative w-full p-4 sm:p-5 md:p-6 rounded-2xl border transition-all duration-300 ${
         isLight
-          ? "bg-white text-black border-black/20 shadow-[0_20px_40px_-32px_rgba(0,0,0,0.3)] hover:border-black hover:-translate-y-1"
-          : "bg-[#222222] text-white border-white/20 shadow-[0_20px_40px_-32px_rgba(255,255,255,0.2)] hover:border-white hover:-translate-y-1"
+          ? "bg-white text-black border-black/30 shadow-[0_20px_40px_-32px_rgba(0,0,0,0.3)] hover:border-black hover:-translate-y-1"
+          : "bg-[#222222] text-white border-white/30 shadow-[0_20px_40px_-32px_rgba(255,255,255,0.2)] hover:border-white hover:-translate-y-1"
       } ${variant === "skills" ? "h-full flex flex-col" : ""}`}
     >
       {/* Top subtle highlight line */}
       <div className="absolute top-2.5 md:top-3.5 left-2.5 md:left-3.5 right-2.5 md:right-3.5 h-[1px] bg-current opacity-20" />
+
+      {/* Embedded Circular Badge on Top-Right Border */}
+      {icon && (
+        <div
+          className={`absolute -top-3 md:-top-3.5 right-4 md:right-6 w-8 h-8 md:w-9 md:h-9 rounded-full border flex items-center justify-center text-sm md:text-base z-20 shadow-md ${
+            isLight
+              ? "bg-white text-black border-black shadow-[0_8px_16px_-12px_rgba(0,0,0,0.4)]"
+              : "bg-[#222222] text-white border-white shadow-[0_8px_16px_-12px_rgba(255,255,255,0.3)]"
+          }`}
+        >
+          {icon}
+        </div>
+      )}
 
       {/* Watermark Logo Background */}
       {logoSrc && (
@@ -105,26 +118,23 @@ const ResumeSecCard: React.FC<ResumeSecCardProps> = ({
       )}
 
       {/* Content */}
-      <div className="relative z-10">
-        <div className="flex items-center gap-3 mb-2">
-          {icon && <span className="text-xl text-teal-400">{icon}</span>}
-          {title && <h3 className="text-lg md:text-xl font-bold">{title}</h3>}
-        </div>
+      <div className={`relative z-10 ${logoSrc ? "max-w-[78%] sm:max-w-[82%] md:max-w-[72%]" : "w-full"}`}>
+        {title && <h3 className="text-lg md:text-xl font-bold mb-2 pr-4">{title}</h3>}
 
         {subtitle && (
-          <div className="font-semibold text-sm md:text-base opacity-90 mb-1">
+          <div className="font-semibold text-sm md:text-base opacity-90 mb-2 leading-snug">
             {subtitle}
           </div>
         )}
 
         {dateRange && (
-          <div className="text-xs md:text-sm opacity-60 font-mono mb-3">
+          <div className="inline-block px-2.5 py-0.5 mb-3 text-xs md:text-sm font-mono rounded-full border border-current opacity-85">
             {dateRange}
           </div>
         )}
 
         {description && (
-          <div className="text-sm opacity-85 leading-relaxed">{description}</div>
+          <div className="text-sm opacity-90 leading-relaxed">{description}</div>
         )}
       </div>
     </motion.div>

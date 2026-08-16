@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Serif:wght@400;600;700&family=Ruslan+Display&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,31 +7,21 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-family: 'Noto Sans', sans-serif;
   }
   body {
-    @apply bg-white text-black dark:bg-[#222222] dark:text-white transition-colors duration-200 antialiased;
+    @apply bg-white text-black dark:bg-[#222222] dark:text-white transition-colors duration-200 antialiased font-sans;
     margin: 0;
     padding: 0;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Noto Sans', sans-serif;
   }
 }
 
 /* Custom minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(150, 150, 150, 0.5);
+  display: none;
 }
 
 .no-scrollbar::-webkit-scrollbar {

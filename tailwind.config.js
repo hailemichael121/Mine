@@ -18,8 +18,11 @@ module.exports = {
         },
       },
       fontFamily: {
-        heading: ['"Mova"', '"Arenq"', '"Ruslan Display"', "system-ui", "sans-serif"],
-        body: ['"Mova"', "system-ui", "sans-serif"],
+        sans: ['"Noto Sans"', 'system-ui', 'sans-serif'],
+        heading: ['"Noto Sans"', '"Ruslan Display"', 'system-ui', 'sans-serif'],
+        body: ['"Noto Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"Space Mono"', 'monospace'],
+        display: ['"Ruslan Display"', 'cursive'],
       },
       animation: {
         "spin-slow": "spin 8s linear infinite",

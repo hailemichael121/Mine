@@ -26,17 +26,17 @@ const MenuItem: React.FC<MenuItemProps> = ({
     <button
       type="button"
       onClick={() => onClick(sectionId)}
-      className={`border-none bg-transparent hover:bg-transparent transition-all duration-200 ml-2.5 flex items-center relative cursor-pointer ${
+      className={`group h-10 w-10 flex items-center justify-center bg-transparent border-none transition-all duration-200 relative cursor-pointer ${
         isActive ? "opacity-100 scale-110" : "opacity-60 hover:opacity-100"
       } ${isLight ? "text-black" : "text-white"}`}
     >
-      <div className="flex items-center relative">
+      <div className="flex items-center justify-center relative w-full h-full">
         {isActive && (
-          <span className="absolute -left-10 md:-left-12 text-[10px] font-semibold whitespace-nowrap">
+          <span className="absolute -left-12 text-[11px] font-bold tracking-wider uppercase whitespace-nowrap drop-shadow-sm">
             {label}
           </span>
         )}
-        <Icon className={`${isActive ? "text-[16px] md:text-[20px]" : "text-[18px] md:text-[22px]"}`} />
+        <Icon className={`${isActive ? "text-[22px]" : "text-[24px]"} transition-transform group-hover:scale-115`} />
       </div>
     </button>
   );
