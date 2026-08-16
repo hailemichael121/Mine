@@ -23,22 +23,29 @@ const MenuItem: React.FC<MenuItemProps> = ({
   const isLight = colorMode === "light";
 
   return (
-    <button
-      type="button"
-      onClick={() => onClick(sectionId)}
-      className={`group h-10 w-10 flex items-center justify-center bg-transparent border-none transition-all duration-200 relative cursor-pointer ${
-        isActive ? "opacity-100 scale-110" : "opacity-60 hover:opacity-100"
-      } ${isLight ? "text-black" : "text-white"}`}
-    >
-      <div className="flex items-center justify-center relative w-full h-full">
-        {isActive && (
-          <span className="absolute -left-12 text-[11px] font-bold tracking-wider uppercase whitespace-nowrap drop-shadow-sm">
-            {label}
-          </span>
-        )}
-        <Icon className={`${isActive ? "text-[22px]" : "text-[24px]"} transition-transform group-hover:scale-115`} />
-      </div>
-    </button>
+    <div className="relative flex items-center group">
+      <button
+        type="button"
+        aria-label={`Scroll to ${label}`}
+        onClick={() => onClick(sectionId)}
+        className={`h-10 w-10 flex items-center justify-center bg-transparent border-none transition-all duration-200 cursor-pointer ${
+          isActive ? "opacity-100 scale-110" : "opacity-50 hover:opacity-100 hover:scale-105"
+        } ${isLight ? "text-black" : "text-white"}`}
+      >
+        <Icon className={`${isActive ? "text-[22px]" : "text-[22px]"}`} />
+      </button>
+
+      {/* Active and Hover Label badge on the RIGHT of the icon - 100% visible and uncluttered */}
+      <span
+        className={`absolute left-full ml-3 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wider uppercase whitespace-nowrap pointer-events-none transition-all duration-200 shadow-md ${
+          isActive
+            ? "opacity-100 translate-x-0 bg-black text-white dark:bg-white dark:text-black"
+            : "opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 bg-gray-900 text-white dark:bg-gray-100 dark:text-black"
+        }`}
+      >
+        {label}
+      </span>
+    </div>
   );
 };
 
