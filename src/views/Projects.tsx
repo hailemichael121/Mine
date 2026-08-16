@@ -1,17 +1,12 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import ProjectSecCard from "../components/projectsSec/ProjectSecCard";
 import ProjectSecCategory from "../components/projectsSec/ProjectSecCategory";
 import ProjectSecHeader from "../components/projectsSec/ProjectSecHeader";
 import { projects } from "../components/projectsSec/dummyData";
-
-const MobileShowcase = dynamic(
-  () => import("../components/projectsSec/MobileShowcase/MobileShowcase"),
-  { ssr: false },
-);
+import MobileShowcase from "../components/projectsSec/MobileShowcase/MobileShowcase";
 
 const INITIAL_VISIBLE_MOBILE = 4;
 
