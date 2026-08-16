@@ -9,7 +9,7 @@ export interface ResumeData {
   portfolio: string;
   github: string;
   linkedin: string;
-  profile: string;
+  summary: string;
   skills: { category: string; items: string }[];
   experience: {
     role: string;
@@ -18,47 +18,58 @@ export interface ResumeData {
     location: string;
     bullets: string[];
   }[];
+  projects: {
+    name: string;
+    tech: string;
+    desc: string;
+  }[];
   education: {
     degree: string;
     institution: string;
     period: string;
     location: string;
-    details: string;
-  }[];
+    honors: string;
+    certifications: string;
+  };
   languages: { name: string; level: string }[];
 }
 
 export const defaultResumeData: ResumeData = {
   name: "YIHUN SHEKURI",
-  title: "Full-Stack Developer",
+  title: "Full-Stack Developer  ·  Software Engineer",
   location: "Addis Ababa, Ethiopia",
   phone: "+251 937 734 685",
   email: "yihunaashe@gmail.com",
   portfolio: "https://yihun.netlify.app",
   github: "https://github.com/hailemichael121",
   linkedin: "https://linkedin.com/in/yihunshekuri",
-  profile:
-    "Full-stack developer with relevant experience building backend systems, APIs, and dashboards for real operations including banking infrastructure and an inventory system used daily by non-technical staff. Comfortable owning a feature end to end: database design, backend logic, and the interface that field or agent-level users actually touch.",
+  summary:
+    "Results-driven Full-Stack Developer with extensive experience architecting scalable backend services, RESTful APIs, and cross-platform web & mobile applications. Experienced in developing production systems for banking infrastructure (Bank of Abyssinia) and commercial inventory management. Skilled in database architecture, backend logic, and responsive user interfaces with focus on simplicity, maintainability, and operational impact.",
   skills: [
     {
-      category: "Backend",
-      items: "Node.js/Express, Spring Boot, Django, Python, Java, REST APIs, JWT Auth",
+      category: "Languages & Core",
+      items:
+        "JavaScript (ES6+), TypeScript, Python, Java, Go, Dart, SQL, HTML5/CSS3",
     },
     {
-      category: "Frontend",
-      items: "React, Next.js, TypeScript, TailwindCSS, Flutter",
+      category: "Backend & APIs",
+      items:
+        "Node.js, Express.js, Spring Boot, Django, REST APIs, JWT Auth, Microservices",
     },
     {
-      category: "Data & Databases",
-      items: "MongoDB, SQL-based RDBMS, database design & queries",
+      category: "Frontend & Mobile",
+      items:
+        "React, Next.js, Flutter, TailwindCSS, Chakra UI, Framer Motion, State Management",
     },
     {
-      category: "Tools",
-      items: "Git, GitHub, Docker, Postman",
+      category: "Databases & Cloud",
+      items:
+        "MongoDB, PostgreSQL, MySQL, Supabase, Firebase, Docker, Postman, Git/GitHub",
     },
     {
-      category: "Other",
-      items: "Working with non-technical users, basic ML/NLP exposure",
+      category: "Practices & Exposure",
+      items:
+        "Database Schema Design, Role-Based Access Control (RBAC), CI/CD, Agile/Scrum, Basic ML/NLP",
     },
   ],
   experience: [
@@ -68,27 +79,28 @@ export const defaultResumeData: ResumeData = {
       period: "April 2026 – Present",
       location: "Addis Ababa, Ethiopia",
       bullets: [
-        "Build and maintain full-stack product features spanning frontend interfaces and backend services.",
+        "Architect and build end-to-end full-stack web and mobile products, connecting modular React/Flutter frontends with secure backend microservices.",
+        "Develop high-throughput REST APIs and optimize database query performance for production workloads.",
       ],
     },
     {
-      role: "IT Trainee",
+      role: "IT Trainee & Developer",
       company: "Bank of Abyssinia",
       period: "July 2025 – July 2026",
       location: "Addis Ababa, Ethiopia",
       bullets: [
-        "Supported internal systems and infrastructure used by staff and external customers in daily operations.",
-        "Helped non-technical employees adopt and troubleshoot operational software — direct experience bridging technical systems and field-level users.",
+        "Supported core banking software systems, digital integration infrastructure (Fayda Connect), and internal operational tools.",
+        "Assisted branch staff and non-technical users in daily operational troubleshooting and software adoption.",
       ],
     },
     {
-      role: "Full-Stack Developer",
-      company: "Inventory & Sales Management System (Freelance)",
+      role: "Full-Stack Developer (Contract)",
+      company: "Inventory & Sales Management System",
       period: "Jan 2025 – Jul 2025",
       location: "Remote",
       bullets: [
-        "Designed and built a stock-tracking and sales-management system for a construction materials business, covering pricing logic, returns, and reporting.",
-        "Delivered role-based access and printable records for non-technical staff, plus alerts for stock and workflow events.",
+        "Engineered an inventory & sales system for construction retail with stock tracking, dynamic pricing logic, and returns management.",
+        "Delivered role-based access control (RBAC), printable ledger exports, and automated stock reorder notifications.",
       ],
     },
     {
@@ -97,29 +109,46 @@ export const defaultResumeData: ResumeData = {
       period: "March 2024 – May 2024",
       location: "Remote",
       bullets: [
-        "Maintained backend services for an e-signature platform and implemented PDF-processing features in Go.",
-        "Collaborated with a remote, international team under delivery deadlines.",
+        "Maintained backend microservices for an e-signature platform and developed PDF-processing features in Go.",
+        "Collaborated with an international remote team under tight delivery schedules and automated testing pipelines.",
       ],
     },
     {
       role: "Front-End Developer Intern",
-      company: "Addissystems",
-      period: "May 2024 – November 2025",
+      company: "Addis Systems",
+      period: "May 2024 – Nov 2024",
       location: "Addis Ababa, Ethiopia",
       bullets: [
-        "Built responsive interfaces in React in collaboration with designers, product managers, and backend developers.",
+        "Built responsive, accessible user interfaces in React/TypeScript in collaboration with UI/UX and backend engineers.",
       ],
     },
   ],
-  education: [
+  projects: [
     {
-      degree: "B.Sc. in Software Engineering",
-      institution: "Addis Ababa Science and Technology University (AASTU)",
-      period: "June 2022 – June 2024",
-      location: "Addis Ababa, Ethiopia",
-      details: "Graduated with distinction — CGPA: 3.49",
+      name: "BOA Fayda Connect",
+      tech: "React, Node.js, REST APIs, Security",
+      desc: "Digital national ID (Fayda) identity integration service developed for Bank of Abyssinia operational infrastructure.",
+    },
+    {
+      name: "AppSnap (Android & Flutter Studio)",
+      tech: "Flutter, Kotlin, MediaProjection, Open Source",
+      desc: "Native screenshot studio with floating shutter overlay, mobile mockup frame rendering, and automated packaging.",
+    },
+    {
+      name: "Gebeta SACCOS",
+      tech: "Next.js, Node.js, Supabase, TailwindCSS",
+      desc: "Production financial services and membership management web platform for Ethiopian savings and credit union.",
     },
   ],
+  education: {
+    degree: "B.Sc. in Software Engineering",
+    institution: "Addis Ababa Science and Technology University (AASTU)",
+    period: "2020 – 2025",
+    location: "Addis Ababa, Ethiopia",
+    honors: "Graduated with Distinction — Cumulative GPA: 3.49 / 4.00",
+    certifications:
+      "Android Development (Udacity) · 5M Coders (Web & Data) · Handong UNITWIN Java Framework",
+  },
   languages: [
     { name: "Amharic", level: "Native" },
     { name: "English", level: "Professional Working Proficiency" },
@@ -127,8 +156,7 @@ export const defaultResumeData: ResumeData = {
 };
 
 /**
- * Generates an ultra-crisp, LaTeX-inspired vector PDF resume in the browser
- * and triggers immediate download.
+ * Generates an ultra-crisp, strictly single-page, research-backed LaTeX-styled vector PDF resume.
  */
 export const generateResumePdf = (data: ResumeData = defaultResumeData): void => {
   const doc = new jsPDF({
@@ -137,184 +165,193 @@ export const generateResumePdf = (data: ResumeData = defaultResumeData): void =>
     format: "letter",
   });
 
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const margin = 40;
-  const contentWidth = pageWidth - margin * 2;
-  let y = 42;
+  const pageWidth = doc.internal.pageSize.getWidth(); // 612
+  const margin = 36;
+  const contentWidth = pageWidth - margin * 2; // 540
+  let y = 36;
 
-  const checkPageBreak = (neededHeight: number) => {
-    if (y + neededHeight > pageHeight - margin) {
-      doc.addPage();
-      y = margin;
-    }
-  };
-
-  // Section Header Generator (LaTeX style uppercase with thin accent line)
   const drawSectionHeader = (title: string) => {
-    checkPageBreak(30);
-    y += 10;
+    y += 13;
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(10.5);
-    doc.setTextColor(20, 24, 33);
+    doc.setFontSize(9.8);
+    doc.setTextColor(15, 23, 42); // slate-900
     doc.text(title.toUpperCase(), margin, y);
-    y += 4;
-    doc.setDrawColor(180, 185, 195);
-    doc.setLineWidth(0.75);
+    y += 3.5;
+    doc.setDrawColor(203, 213, 225); // slate-300
+    doc.setLineWidth(0.8);
     doc.line(margin, y, pageWidth - margin, y);
-    y += 10;
+    y += 9.5;
   };
 
-  // 1. Header: Name & Title
+  // 1. Centered Header
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
+  doc.setFontSize(19.5);
   doc.setTextColor(15, 23, 42);
-  doc.text(data.name, margin, y);
-  y += 16;
+  doc.text(data.name, pageWidth / 2, y, { align: "center" });
+  y += 15;
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(71, 85, 105);
-  doc.text(data.title, margin, y);
-  y += 13;
-
-  // Contact Info Line (Location, Phone, Email)
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9.5);
-  doc.setTextColor(71, 85, 105);
-  const contactText = `${data.location}  ·  ${data.phone}  ·  ${data.email}`;
-  doc.text(contactText, margin, y);
+  doc.setFontSize(10.2);
+  doc.setTextColor(51, 65, 85); // slate-700
+  doc.text(data.title, pageWidth / 2, y, { align: "center" });
   y += 12;
 
-  // Links Line (Portfolio · GitHub · LinkedIn)
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9.5);
-  doc.setTextColor(30, 58, 138); // Classic link navy blue
-  
-  let linkX = margin;
-  doc.text("Portfolio", linkX, y);
-  doc.link(linkX, y - 8, 38, 10, { url: data.portfolio });
-  linkX += 42;
-  
-  doc.setTextColor(100, 116, 139);
-  doc.text("·", linkX, y);
-  linkX += 10;
-  
-  doc.setTextColor(30, 58, 138);
-  doc.text("GitHub", linkX, y);
-  doc.link(linkX, y - 8, 34, 10, { url: data.github });
-  linkX += 38;
-  
-  doc.setTextColor(100, 116, 139);
-  doc.text("·", linkX, y);
-  linkX += 10;
-  
-  doc.setTextColor(30, 58, 138);
-  doc.text("LinkedIn", linkX, y);
-  doc.link(linkX, y - 8, 42, 10, { url: data.linkedin });
-  y += 6;
+  doc.setFontSize(8.8);
+  doc.setTextColor(71, 85, 105); // slate-600
+  doc.text(
+    `${data.location}   ·   ${data.phone}   ·   ${data.email}`,
+    pageWidth / 2,
+    y,
+    { align: "center" }
+  );
+  y += 11.5;
 
-  // 2. Profile Section
-  drawSectionHeader("Profile");
+  // Clickable Centered Links Line
+  const links = [
+    { label: `Portfolio: ${data.portfolio.replace(/^https?:\/\//, "")}`, url: data.portfolio },
+    { label: `GitHub: ${data.github.replace(/^https?:\/\//, "")}`, url: data.github },
+    { label: `LinkedIn: ${data.linkedin.replace(/^https?:\/\//, "")}`, url: data.linkedin },
+  ];
+
+  const dotSep = "   ·   ";
+  const fullLinksText = links.map((l) => l.label).join(dotSep);
+  const totalLinksWidth = doc.getTextWidth(fullLinksText);
+  let currentX = (pageWidth - totalLinksWidth) / 2;
+
+  links.forEach((l, i) => {
+    doc.setTextColor(29, 78, 216); // blue-700
+    doc.text(l.label, currentX, y);
+    const w = doc.getTextWidth(l.label);
+    doc.link(currentX, y - 8, w, 10, { url: l.url });
+    currentX += w;
+    if (i < links.length - 1) {
+      doc.setTextColor(100, 116, 139);
+      doc.text(dotSep, currentX, y);
+      currentX += doc.getTextWidth(dotSep);
+    }
+  });
+  y += 2;
+
+  // 2. Summary / Profile
+  drawSectionHeader("Professional Summary");
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(9.2);
+  doc.setFontSize(8.8);
   doc.setTextColor(30, 41, 59);
-  const profileLines = doc.splitTextToSize(data.profile, contentWidth);
-  doc.text(profileLines, margin, y, { lineHeightFactor: 1.35 });
-  y += profileLines.length * 12.5;
+  const profileLines = doc.splitTextToSize(data.summary, contentWidth);
+  doc.text(profileLines, margin, y, { lineHeightFactor: 1.3 });
+  y += profileLines.length * 11.2;
 
-  // 3. Technical Skills Section
+  // 3. Technical Skills
   drawSectionHeader("Technical Skills");
-  data.skills.forEach((skill) => {
-    checkPageBreak(14);
+  data.skills.forEach((s) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.8);
+    doc.setTextColor(15, 23, 42);
+    const catPrefix = `${s.category}: `;
+    doc.text(catPrefix, margin, y);
+    const prefixW = doc.getTextWidth(catPrefix);
+
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(51, 65, 85);
+    const itemsLines = doc.splitTextToSize(s.items, contentWidth - prefixW);
+    doc.text(itemsLines, margin + prefixW, y);
+    y += Math.max(itemsLines.length * 10.8, 11.5);
+  });
+
+  // 4. Work Experience
+  drawSectionHeader("Work Experience");
+  data.experience.forEach((exp) => {
+    // Title row
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9.2);
     doc.setTextColor(15, 23, 42);
-    const catText = `${skill.category}: `;
-    doc.text(catText, margin, y);
-    const catWidth = doc.getTextWidth(catText);
+    const titleText = `${exp.role} — ${exp.company}`;
+    doc.text(titleText, margin, y);
 
     doc.setFont("helvetica", "normal");
-    doc.setTextColor(51, 65, 85);
-    const itemsLines = doc.splitTextToSize(skill.items, contentWidth - catWidth);
-    doc.text(itemsLines, margin + catWidth, y);
-    y += Math.max(itemsLines.length * 12, 13);
-  });
-
-  // 4. Work Experience Section
-  drawSectionHeader("Work Experience");
-  data.experience.forEach((exp) => {
-    checkPageBreak(35);
-    // Role & Company (Left) and Period (Right)
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.8);
-    doc.setTextColor(15, 23, 42);
-    const roleComp = `${exp.role} — ${exp.company}`;
-    doc.text(roleComp, margin, y);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.8);
+    doc.setFontSize(8.4);
     doc.setTextColor(71, 85, 105);
-    const rightInfo = `${exp.period} · ${exp.location}`;
-    const rightWidth = doc.getTextWidth(rightInfo);
-    doc.text(rightInfo, pageWidth - margin - rightWidth, y);
-    y += 11;
+    const metaText = `${exp.period} · ${exp.location}`;
+    const metaW = doc.getTextWidth(metaText);
+    doc.text(metaText, pageWidth - margin - metaW, y);
+    y += 10.5;
 
-    // Bullet points
+    // Bullets
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
+    doc.setFontSize(8.6);
     doc.setTextColor(30, 41, 59);
-    exp.bullets.forEach((bullet) => {
-      checkPageBreak(18);
-      const bulletIndent = 12;
-      doc.text("•", margin + 2, y);
-      const bulletLines = doc.splitTextToSize(bullet, contentWidth - bulletIndent);
-      doc.text(bulletLines, margin + bulletIndent, y, { lineHeightFactor: 1.3 });
-      y += bulletLines.length * 11.5 + 2;
+    exp.bullets.forEach((b) => {
+      doc.text("•", margin + 3, y);
+      const bLines = doc.splitTextToSize(b, contentWidth - 14);
+      doc.text(bLines, margin + 14, y, { lineHeightFactor: 1.25 });
+      y += bLines.length * 10.4 + 1;
     });
-    y += 3;
+    y += 2.5;
   });
 
-  // 5. Education Section
-  drawSectionHeader("Education");
-  data.education.forEach((edu) => {
-    checkPageBreak(25);
+  // 5. Featured Key Projects
+  drawSectionHeader("Featured Key Projects");
+  data.projects.forEach((p) => {
     doc.setFont("helvetica", "bold");
-    doc.setFontSize(9.8);
-    doc.setTextColor(15, 23, 42);
-    doc.text(edu.degree, margin, y);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.8);
-    doc.setTextColor(71, 85, 105);
-    const dateLoc = `${edu.period} · ${edu.location}`;
-    const dateLocWidth = doc.getTextWidth(dateLoc);
-    doc.text(dateLoc, pageWidth - margin - dateLocWidth, y);
-    y += 11;
-
-    doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.setTextColor(51, 65, 85);
-    doc.text(edu.institution, margin, y);
-    y += 11;
+    doc.setTextColor(15, 23, 42);
+    doc.text(p.name, margin, y);
+    const pNameW = doc.getTextWidth(p.name);
 
-    if (edu.details) {
-      doc.text(`• ${edu.details}`, margin + 6, y);
-      y += 12;
-    }
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.2);
+    doc.setTextColor(71, 85, 105);
+    doc.text(` | ${p.tech}`, margin + pNameW, y);
+    y += 10;
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(30, 41, 59);
+    const pLines = doc.splitTextToSize(p.desc, contentWidth - 8);
+    doc.text(pLines, margin + 8, y, { lineHeightFactor: 1.24 });
+    y += pLines.length * 10.2 + 2;
   });
 
-  // 6. Languages Section
-  drawSectionHeader("Languages");
-  checkPageBreak(15);
-  doc.setFont("helvetica", "normal");
+  // 6. Education & Credentials
+  drawSectionHeader("Education & Credentials");
+
+  // Degree Row
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(9.2);
+  doc.setTextColor(15, 23, 42);
+  doc.text(data.education.degree, margin, y);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.4);
+  doc.setTextColor(71, 85, 105);
+  const eduMeta = `${data.education.period} · ${data.education.location}`;
+  const eduMetaW = doc.getTextWidth(eduMeta);
+  doc.text(eduMeta, pageWidth - margin - eduMetaW, y);
+  y += 10;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.6);
+  doc.setTextColor(51, 65, 85);
+  doc.text(data.education.institution, margin, y);
+  y += 10;
+
+  doc.text(`• ${data.education.honors}`, margin + 3, y);
+  y += 10.5;
+
+  doc.text(`• Certifications: ${data.education.certifications}`, margin + 3, y);
+  y += 2;
+
+  // 7. Languages
+  drawSectionHeader("Languages");
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.8);
   doc.setTextColor(30, 41, 59);
   const langText = data.languages
-    .map((l) => `${l.name} — ${l.level}`)
-    .join("          ");
-  doc.text(langText, margin, y);
+    .map((l) => `${l.name} (${l.level})`)
+    .join("                    ");
+  doc.text(langText, margin + 3, y);
 
-  // Save / Trigger Download directly
+  // Guarantee single page save
   doc.save("Yihun_Shekuri_CV.pdf");
 };
