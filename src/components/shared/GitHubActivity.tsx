@@ -44,18 +44,19 @@ const GitHubActivity: React.FC = () => {
   return (
     <div className="w-full bg-transparent text-black dark:text-white p-2 md:p-4 transition-colors duration-200">
       <div className="flex flex-col items-center">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row items-center justify-between w-full mb-6 gap-4">
+        {/* Header - responsive single-row with irregular stars pill */}
+        <div className="flex flex-row items-center justify-between w-full mb-6 gap-2">
           <div className="flex items-center gap-2">
-            <FaGithub className="w-6 h-6 text-black dark:text-white" />
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight">
+            <FaGithub className="w-5 h-5 md:w-6 md:h-6 text-black dark:text-white" />
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight">
               GitHub Activity
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-current opacity-70">
-            <FaStar className="w-4 h-4 text-amber-500" />
-            <span className="text-sm font-semibold">Stars: {starCount}</span>
+          {/* Irregular shaped pill holding GitHub Stars */}
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-[20px] md:rounded-[30%_12px_45px] border border-[#F5C542] shadow-[0px_2px_8px_rgba(245,197,66,0.3)] bg-amber-500/10 dark:bg-amber-400/10 whitespace-nowrap">
+            <FaStar className="w-3.5 h-3.5 text-amber-500" />
+            <span className="text-xs md:text-sm font-semibold">Stars: {starCount}</span>
           </div>
         </div>
 
@@ -67,7 +68,7 @@ const GitHubActivity: React.FC = () => {
                 key={year}
                 type="button"
                 onClick={() => handleYearChange(year)}
-                className={`px-3 py-1 text-xs md:text-sm font-medium rounded-md transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 text-xs md:text-sm font-medium rounded-md transition-all cursor-pointer ${
                   selectedYear === year
                     ? "bg-black text-white dark:bg-white dark:text-black font-semibold"
                     : "text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white"
