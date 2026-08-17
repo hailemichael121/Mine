@@ -64,7 +64,7 @@ const HomeProfilePhoto: React.FC = () => {
   return (
     <>
       <div
-        className="relative w-[90%] md:w-[380px] h-[340px] mx-auto select-none overflow-visible"
+        className="relative w-[260px] sm:w-[320px] md:w-[380px] h-[260px] sm:h-[320px] md:h-[340px] mx-auto select-none overflow-visible"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onClick={() => setIsExpandOpen(true)}

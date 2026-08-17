@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { FiFilter, FiChevronDown } from "react-icons/fi";
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiChevronDown } from "react-icons/fi";
 import { useColorMode } from "@/context/ThemeContext";
 
 interface Props {
@@ -23,124 +23,164 @@ const ProjectSecCategory: React.FC<Props> = ({
 }) => {
   const { colorMode } = useColorMode();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const isLight = colorMode === "light";
 
-  const categories = [
-    { name: "Web", count: projectCounts.web },
-    { name: "Mobile", count: projectCounts.mobile },
+  const isOthersActive = activeCategory === "Others" || activeCategory === "Machine Learning" || activeCategory === "ML";
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const otherOptions = [
     { name: "Others", count: projectCounts.others },
-  ].filter((category) => category.count > 0);
+  ];
 
   return (
-    <div className="w-full mb-8">
-      {/* Mobile Dropdown */}
-      <div className="md:hidden flex justify-center relative">
-        <button
+    <div className="w-full mb-8 flex justify-center px-2">
+      {/* Side-by-side tabs: Web, Mobile, and Others dropdown with chevron */}
+      <div className="inline-flex items-center gap-2 sm:gap-3 p-1.5 rounded-full border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-[#1A1A1A]/70 backdrop-blur-sm shadow-sm relative">
+        {/* 1. Web Pill */}
+        <motion.button
           type="button"
-          onClick={() => setDropdownOpen(!dropdownOpen)}
-          className={`flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-semibold shadow-md transition-colors ${
-            isLight
-              ? "bg-white text-black border-black/20"
-              : "bg-[#222222] text-white border-white/20"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => {
+            onCategoryChange("Web");
+            setDropdownOpen(false);
+          }}
+          className={`relative px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+            activeCategory === "Web"
+              ? isLight
+                ? "bg-black text-white shadow-sm"
+                : "bg-white text-black shadow-sm"
+              : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
           }`}
         >
-          <FiFilter className="text-base" />
-          <span>{activeCategory}</span>
-          <span className="ml-1.5 px-2 py-0.5 text-xs rounded-full border border-current">
-            {categories.find((cat) => cat.name === activeCategory)?.count || 0}
-          </span>
-          <FiChevronDown
-            className={`text-base transition-transform ${
-              dropdownOpen ? "rotate-180" : "rotate-0"
-            }`}
-          />
-        </button>
-
-        {dropdownOpen && (
-          <div
-            className={`absolute top-12 z-50 min-w-[200px] rounded-2xl border p-2 shadow-2xl animate-in zoom-in-95 duration-150 ${
-              isLight
-                ? "bg-white border-gray-200 text-black"
-                : "bg-[#1A1A1A] border-gray-800 text-white"
+          <span>Web</span>
+          <span
+            className={`px-1.5 py-0.2 text-[10px] sm:text-xs rounded-full font-mono ${
+              activeCategory === "Web"
+                ? isLight
+                  ? "bg-white text-black"
+                  : "bg-black text-white"
+                : "bg-current/10"
             }`}
           >
-            {categories.map((category) => (
-              <button
-                key={category.name}
-                type="button"
-                onClick={() => {
-                  onCategoryChange(category.name);
-                  setDropdownOpen(false);
-                }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
-                  activeCategory === category.name
-                    ? "bg-gray-100 dark:bg-gray-800 font-bold"
-                    : "hover:bg-gray-50 dark:hover:bg-gray-900"
-                }`}
-              >
-                <span>{category.name}</span>
-                <span
-                  className={`px-2 py-0.5 text-xs rounded-full border ${
-                    activeCategory === category.name
-                      ? "bg-black text-white dark:bg-white dark:text-black border-transparent"
-                      : "border-current"
-                  }`}
-                >
-                  {category.count}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+            {projectCounts.web}
+          </span>
+        </motion.button>
 
-      {/* Desktop Horizontal Pills */}
-      <div className="hidden md:flex flex-wrap items-center justify-center gap-3 px-4">
-        {categories.map((category) => {
-          const isActive = activeCategory === category.name;
-          return (
-            <motion.div
-              key={category.name}
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+        {/* 2. Mobile Pill */}
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => {
+            onCategoryChange("Mobile");
+            setDropdownOpen(false);
+          }}
+          className={`relative px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+            activeCategory === "Mobile"
+              ? isLight
+                ? "bg-black text-white shadow-sm"
+                : "bg-white text-black shadow-sm"
+              : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
+          }`}
+        >
+          <span>Mobile</span>
+          <span
+            className={`px-1.5 py-0.2 text-[10px] sm:text-xs rounded-full font-mono ${
+              activeCategory === "Mobile"
+                ? isLight
+                  ? "bg-white text-black"
+                  : "bg-black text-white"
+                : "bg-current/10"
+            }`}
+          >
+            {projectCounts.mobile}
+          </span>
+        </motion.button>
+
+        {/* 3. Others with Chevron Dropdown */}
+        <div ref={dropdownRef} className="relative">
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className={`relative px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+              isOthersActive
+                ? isLight
+                  ? "bg-black text-white shadow-sm"
+                  : "bg-white text-black shadow-sm"
+                : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
+            }`}
+          >
+            <span>Others</span>
+            <span
+              className={`px-1.5 py-0.2 text-[10px] sm:text-xs rounded-full font-mono ${
+                isOthersActive
+                  ? isLight
+                    ? "bg-white text-black"
+                    : "bg-black text-white"
+                  : "bg-current/10"
+              }`}
             >
-              <button
-                type="button"
-                onClick={() => onCategoryChange(category.name)}
-                className={`relative px-5 py-2 rounded-full border text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer ${
-                  isActive
-                    ? isLight
-                      ? "bg-black text-white border-black shadow-md"
-                      : "bg-white text-black border-white shadow-md"
-                    : isLight
-                    ? "bg-transparent text-black border-black/30 hover:border-black"
-                    : "bg-transparent text-white border-white/30 hover:border-white"
+              {projectCounts.others}
+            </span>
+            <FiChevronDown
+              className={`text-xs sm:text-sm transition-transform duration-200 ${
+                dropdownOpen ? "rotate-180" : "rotate-0"
+              }`}
+            />
+          </motion.button>
+
+          {/* Dropdown Menu */}
+          <AnimatePresence>
+            {dropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                transition={{ duration: 0.15 }}
+                className={`absolute right-0 top-full mt-2 z-50 min-w-[160px] rounded-2xl border p-1.5 shadow-xl ${
+                  isLight
+                    ? "bg-white border-gray-200 text-black shadow-gray-200/50"
+                    : "bg-[#1A1A1A] border-gray-800 text-white shadow-black/50"
                 }`}
               >
-                <span>{category.name}</span>
-                <span
-                  className={`px-2 py-0.5 text-xs rounded-full border font-mono ${
-                    isActive
-                      ? isLight
-                        ? "bg-white text-black border-transparent"
-                        : "bg-[#222222] text-white border-transparent"
-                      : "border-current"
-                  }`}
-                >
-                  {category.count}
-                </span>
-
-                {isActive && (
-                  <span
-                    className={`absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3/5 h-[3px] rounded-full ${
-                      isLight ? "bg-black" : "bg-white"
+                {otherOptions.map((opt) => (
+                  <button
+                    key={opt.name}
+                    type="button"
+                    onClick={() => {
+                      onCategoryChange(opt.name);
+                      setDropdownOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                      activeCategory === opt.name
+                        ? isLight
+                          ? "bg-black text-white font-bold"
+                          : "bg-white text-black font-bold"
+                        : "hover:bg-gray-100 dark:hover:bg-gray-800"
                     }`}
-                  />
-                )}
-              </button>
-            </motion.div>
-          );
-        })}
+                  >
+                    <span>{opt.name}</span>
+                    <span className="text-xs opacity-75 font-mono">{opt.count}</span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
