@@ -1,25 +1,15 @@
-import {
-  Box,
-  Button,
-  HStack,
-  useColorMode,
-  chakra,
-  shouldForwardProp,
-  useBreakpointValue,
-} from "@chakra-ui/react";
-import { FaRegLightbulb, FaLightbulb } from "react-icons/fa";
-import { motion, isValidMotionProp } from "framer-motion";
+"use client";
 
-const MotionBox = chakra(motion.div, {
-  shouldForwardProp: (prop) =>
-    isValidMotionProp(prop) || shouldForwardProp(prop),
-});
+import React from "react";
+import { FaRegLightbulb, FaLightbulb } from "react-icons/fa";
+import { motion } from "framer-motion";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface ColorModeSwitchProps {
   isFloating: boolean;
 }
 
-const ColorModeSwitch = ({ isFloating }: ColorModeSwitchProps) => {
+const ColorModeSwitch: React.FC<ColorModeSwitchProps> = ({ isFloating }) => {
   const { toggleColorMode, colorMode } = useColorMode();
   const isDark = colorMode === "dark";
 
@@ -27,107 +17,82 @@ const ColorModeSwitch = ({ isFloating }: ColorModeSwitchProps) => {
   const warmGlow = "rgba(241, 192, 8, 0.7)";
   const inactiveColor = "#262626";
 
-  const responsiveLeft = useBreakpointValue({
-    base: "20px",
-    md: isFloating ? "20px" : "32%",
-    lg: isFloating ? "20px" : "38%",
-    xl: isFloating ? "20px" : "40%",
-  });
-
   return (
-    <HStack
-      position="fixed"
-      top="0"
-      left={responsiveLeft}
-      zIndex={10000}
-      alignItems="flex-start"
-      transition="left 0.8s cubic-bezier(0.4, 0, 0.2, 1)"
+    <div
+      className={`fixed top-0 z-[10000] flex items-start transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        isFloating
+          ? "left-5"
+          : "left-5 md:left-[32%] lg:left-[38%] xl:left-[40%]"
+      }`}
     >
-      <Button
+      <button
+        type="button"
         onClick={toggleColorMode}
-        variant="unstyled"
-        display="flex"
-        flexDirection="column"
-        alignItems="center"
-        justifyContent="flex-start"
-        transition="0.4s ease"
-        minH="240px"
-        width="120px"
-        _focus={{ outline: "none" }}
+        className="flex flex-col items-center justify-start min-h-[240px] w-[120px] bg-transparent border-0 outline-none cursor-pointer group"
       >
-        {/* Wire, Socket, and Bulb code remains same... */}
-        <Box display="flex" flexDirection="column" alignItems="center">
-          <Box
-            w="1.5px"
-            h="70px"
-            bg={isDark ? activeColor : inactiveColor}
-            opacity={0.6}
+        {/* Wire & Socket */}
+        <div className="flex flex-col items-center">
+          <div
+            className="w-[1.5px] h-[70px] transition-colors duration-300"
+            style={{
+              backgroundColor: isDark ? activeColor : inactiveColor,
+              opacity: 0.6,
+            }}
           />
-          <Box
-            w="30px"
-            h="14px"
-            borderRadius="4px 4px 10px 10px"
-            border="1px solid"
-            borderColor={isDark ? activeColor : inactiveColor}
-            bg={isDark ? "#1A1608" : "#F7F7F7"}
-            mt="-1px"
+          <div
+            className="w-[30px] h-[14px] rounded-b-[10px] rounded-t-[4px] border -mt-[1px] transition-colors duration-300"
+            style={{
+              borderColor: isDark ? activeColor : inactiveColor,
+              backgroundColor: isDark ? "#1A1608" : "#F7F7F7",
+            }}
           />
-        </Box>
+        </div>
 
-        <Box position="relative" mt="-2px">
+        {/* Bulb */}
+        <div className="relative -mt-[2px]">
           {isDark ? (
-            <MotionBox
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-            >
-              <Box
-                position="absolute"
-                w="70px"
-                h="70px"
-                sx={{
+            <motion.div className="flex items-center justify-center relative">
+              <div
+                className="absolute w-[70px] h-[70px] rounded-full blur-[10px]"
+                style={{
                   background: `radial-gradient(circle, ${warmGlow} 0%, transparent 70%)`,
                 }}
-                filter="blur(10px)"
               />
               <FaLightbulb
+                className="rotate-180"
                 style={{
-                  transform: "rotate(-180deg)",
                   filter: `drop-shadow(0 0 15px ${warmGlow})`,
+                  color: activeColor,
                 }}
-                color={activeColor}
                 size={48}
               />
-            </MotionBox>
+            </motion.div>
           ) : (
             <FaRegLightbulb
-              style={{ transform: "rotate(180deg)" }}
-              color={inactiveColor}
+              className="rotate-180"
+              style={{ color: inactiveColor }}
               size={48}
             />
           )}
-        </Box>
+        </div>
 
         {/* Ambient Light Cone */}
-        <MotionBox
-          position="absolute"
-          top="95px"
-          left="50%"
+        <motion.div
+          className="absolute top-[95px] left-1/2 -translate-x-1/2 pointer-events-none blur-[20px]"
+          style={{
+            clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+            background: `linear-gradient(to bottom, ${activeColor}99, transparent)`,
+          }}
           initial={false}
           animate={{
-            opacity: isDark ? (!isFloating ? 0 : 0.6) : 0,
+            opacity: isDark ? (isFloating ? 0.6 : 0) : 0,
             width: isFloating ? "180px" : "480px",
             height: isFloating ? "160px" : "200px",
           }}
-          transition={{ duration: 0.8, ease: "easeInOut" } as any}
-          style={{ x: "-50%" }}
-          pointerEvents="none"
-          filter="blur(20px)"
-          clipPath="polygon(50% 0%, 0% 100%, 100% 100%)"
-          bgGradient={`linear(to-b, ${activeColor}99, transparent)`}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
         />
-      </Button>
-    </HStack>
+      </button>
+    </div>
   );
 };
 

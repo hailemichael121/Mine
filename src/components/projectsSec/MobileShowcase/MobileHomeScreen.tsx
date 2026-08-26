@@ -1,7 +1,9 @@
+"use client";
+
 import React, { useMemo, useState } from "react";
-import { Box, Flex, Grid, Image, Text, VStack } from "@chakra-ui/react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiExternalLink, FiGrid } from "react-icons/fi";
+import { FiExternalLink } from "react-icons/fi";
 
 export interface MobileAppItem {
   id: number;
@@ -25,63 +27,32 @@ interface Props {
   onDoubleTapLock?: () => void;
 }
 
-const ICON_RADIUS = "22%"; // iOS "squircle" proportion for a rounded-square icon
-
-/** Single app-icon tile: image, continuous-corner mask, subtle depth, WIP badge. */
 const AppIcon: React.FC<{
   icon: string;
   title: string;
   status?: "live" | "wip";
   onClick?: () => void;
   size?: string;
-}> = ({ icon, title, status, onClick, size = "56px" }) => (
-  <VStack spacing={1.5} w="100%">
-    <Box
-      as={onClick ? "button" : "div"}
+}> = ({ icon, title, status, onClick }) => (
+  <div className="flex flex-col items-center gap-1.5 w-full">
+    <div
       onClick={(e) => {
-        e.stopPropagation(); // prevent triggering wallpaper background double tap
+        e.stopPropagation();
         onClick?.();
       }}
-      position="relative"
-      w={size}
-      h={size}
-      borderRadius={ICON_RADIUS}
-      overflow="hidden"
-      boxShadow="0 3px 8px rgba(0,0,0,0.35), inset 0 0 0 0.5px rgba(255,255,255,0.15)"
-      flexShrink={0}
+      className="relative w-14 h-14 rounded-[22%] overflow-hidden shadow-lg border border-white/15 cursor-pointer flex-shrink-0 active:scale-95 transition-transform"
     >
-      <Image src={icon} alt={title} w="100%" h="100%" objectFit="cover" draggable={false} />
+      <Image src={icon} alt={title} fill className="object-cover" />
       {status === "wip" && (
-        <Flex
-          position="absolute"
-          top="-3px"
-          right="-3px"
-          w="16px"
-          h="16px"
-          borderRadius="full"
-          bg="#F59E0B"
-          border="1.5px solid #050505"
-          align="center"
-          justify="center"
-        >
-          <Text fontSize="9px" fontWeight="800" color="white" lineHeight="1">
-            !
-          </Text>
-        </Flex>
+        <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-amber-500 border-2 border-black text-white text-[9px] font-extrabold flex items-center justify-center">
+          !
+        </span>
       )}
-    </Box>
-    <Text
-      fontSize="11px"
-      fontWeight="500"
-      color="white"
-      textShadow="0 1px 3px rgba(0,0,0,0.6)"
-      noOfLines={1}
-      textAlign="center"
-      w="100%"
-    >
+    </div>
+    <span className="text-[11px] font-medium text-white drop-shadow truncate text-center w-full">
       {title}
-    </Text>
-  </VStack>
+    </span>
+  </div>
 );
 
 export const MobileHomeScreen: React.FC<Props> = ({
@@ -91,253 +62,131 @@ export const MobileHomeScreen: React.FC<Props> = ({
   onDoubleTapLock,
 }) => {
   const [folderOpen, setFolderOpen] = useState(false);
-  const lastTapRef = useState(() => ({ current: 0 }))[0];
+  const [lastTap, setLastTap] = useState(0);
 
   const handleWallpaperClick = () => {
     const now = Date.now();
-    const DOUBLE_TAP_DELAY = 300;
-
-    if (now - lastTapRef.current < DOUBLE_TAP_DELAY) {
-      // Double tap on Home Screen wallpaper -> lock phone!
+    if (now - lastTap < 300) {
       onDoubleTapLock?.();
-      lastTapRef.current = 0;
+      setLastTap(0);
     } else {
-      lastTapRef.current = now;
+      setLastTap(now);
     }
   };
 
-  // Group the "in progress" apps into a folder, like iOS groups related apps.
-  const { folderApps, gridApps } = useMemo(() => {
-    const wip = apps.filter((a) => a.status === "wip");
-    const rest = apps.filter((a) => a.status !== "wip");
-    // Only actually fold into a folder if there's more than one — a folder of one is pointless.
-    if (wip.length > 1) return { folderApps: wip, gridApps: rest };
-    return { folderApps: [] as MobileAppItem[], gridApps: apps };
-  }, [apps]);
-
-  const dockApps = gridApps.slice(0, 3);
-  const dockExtra = extras[0];
+  const primaryApps = useMemo(() => apps.slice(0, 6), [apps]);
+  const folderApps = useMemo(() => apps.slice(6), [apps]);
+  const dockApps = useMemo(() => apps.slice(0, 4), [apps]);
 
   return (
-    <Box
-      w="100%"
-      h="100%"
-      position="relative"
-      overflow="hidden"
+    <div
       onClick={handleWallpaperClick}
-      cursor="pointer"
+      className="w-full h-full relative flex flex-col justify-between pt-10 pb-6 px-4 select-none"
     >
-      {/* Scrollable icon surface */}
-      <Box w="100%" h="100%" overflowY="auto" px="18px" pt="6px" pb="118px" sx={{ "&::-webkit-scrollbar": { display: "none" } }}>
-        {/* Featured widget — the "iOS widget" touch: a 2-wide card summarizing the portfolio */}
-        <Box
-          w="100%"
-          borderRadius="24px"
-          bg="rgba(255,255,255,0.10)"
-          backdropFilter="blur(20px)"
-          border="0.5px solid rgba(255,255,255,0.15)"
-          p={4}
-          mb={5}
-          boxShadow="0 8px 24px rgba(0,0,0,0.3)"
-        >
-          <Flex justify="space-between" align="center" mb={2}>
-            <Text fontSize="11px" fontWeight="700" color="whiteAlpha.700" textTransform="uppercase" letterSpacing="0.06em">
-              Portfolio
-            </Text>
-            <FiGrid size={12} color="rgba(255,255,255,0.6)" />
-          </Flex>
-          <Flex justify="space-between" align="flex-end">
-            <Box>
-              <Text fontSize="28px" fontWeight="700" color="white" lineHeight="1">
-                {apps.length}
-              </Text>
-              <Text fontSize="11px" color="whiteAlpha.700" mt={1}>
-                Apps shipped
-              </Text>
-            </Box>
-            <Flex gap={-2}>
-              {apps.slice(0, 4).map((a, idx) => (
-                <Box
-                  key={a.id}
-                  w="26px"
-                  h="26px"
-                  borderRadius="30%"
-                  overflow="hidden"
-                  border="2px solid rgba(0,0,0,0.3)"
-                  ml={idx === 0 ? 0 : "-8px"}
-                  boxShadow="0 2px 6px rgba(0,0,0,0.4)"
-                >
-                  <Image src={a.icon} alt={a.title} w="100%" h="100%" objectFit="cover" />
-                </Box>
-              ))}
-            </Flex>
-          </Flex>
-        </Box>
-
-        {/* App grid — 4 columns, iOS spacing */}
-        <Grid templateColumns="repeat(4, 1fr)" columnGap="14px" rowGap="18px">
-          {/* Grouped folder tile (only rendered if there's something to group) */}
-          {folderApps.length > 0 && (
-            <VStack spacing={1.5} w="100%">
-              <Box
-                as="button"
-                onClick={() => setFolderOpen(true)}
-                w="56px"
-                h="56px"
-                borderRadius={ICON_RADIUS}
-                bg="rgba(255,255,255,0.14)"
-                backdropFilter="blur(6px)"
-                p="6px"
-                display="grid"
-                gridTemplateColumns="1fr 1fr"
-                gap="4px"
-                boxShadow="inset 0 0 0 0.5px rgba(255,255,255,0.2)"
-              >
-                {folderApps.slice(0, 4).map((a) => (
-                  <Box key={a.id} borderRadius="30%" overflow="hidden">
-                    <Image src={a.icon} alt={a.title} w="100%" h="100%" objectFit="cover" />
-                  </Box>
-                ))}
-                {/* pad empty cells so the mini-grid always looks like 2x2 */}
-                {Array.from({ length: Math.max(0, 4 - folderApps.length) }).map((_, i) => (
-                  <Box key={`pad-${i}`} borderRadius="30%" bg="rgba(255,255,255,0.06)" />
-                ))}
-              </Box>
-              <Text fontSize="11px" fontWeight="500" color="white" textShadow="0 1px 3px rgba(0,0,0,0.6)">
-                In Progress
-              </Text>
-            </VStack>
-          )}
-
-          {gridApps.map((app) => (
-            <AppIcon
-              key={app.id}
-              icon={app.icon}
-              title={app.title}
-              status={app.status}
-              onClick={() => onAppSelect(app.id)}
-            />
-          ))}
-        </Grid>
-
-        {/* Page indicator dots — decorative, matches multi-page iOS home screens */}
-        <Flex justify="center" gap="6px" mt={6}>
-          <Box w="6px" h="6px" borderRadius="full" bg="white" />
-          <Box w="6px" h="6px" borderRadius="full" bg="whiteAlpha.400" />
-        </Flex>
-      </Box>
-
-      {/* Dock — frosted glass bar pinned above the home indicator */}
-      <Flex
-        position="absolute"
-        bottom="14px"
-        left="16px"
-        right="16px"
-        h="84px"
-        borderRadius="30px"
-        bg="rgba(255,255,255,0.16)"
-        backdropFilter="blur(24px)"
-        border="0.5px solid rgba(255,255,255,0.18)"
-        align="center"
-        justify="space-evenly"
-        px={3}
-        boxShadow="0 10px 30px rgba(0,0,0,0.35)"
-        zIndex={5}
-      >
-        {dockApps.map((app) => (
-          <Box key={app.id} as="button" onClick={() => onAppSelect(app.id)}>
-            <Box
-              w="56px"
-              h="56px"
-              borderRadius={ICON_RADIUS}
-              overflow="hidden"
-              boxShadow="0 3px 8px rgba(0,0,0,0.35)"
-            >
-              <Image src={app.icon} alt={app.title} w="100%" h="100%" objectFit="cover" />
-            </Box>
-          </Box>
+      {/* Top App Grid */}
+      <div className="grid grid-cols-4 gap-y-5 gap-x-2 w-full z-10">
+        {primaryApps.map((app) => (
+          <AppIcon
+            key={app.id}
+            icon={app.icon}
+            title={app.title}
+            status={app.status}
+            onClick={() => onAppSelect(app.id)}
+          />
         ))}
-        {dockExtra && (
-          <Box
-            as="a"
-            href={dockExtra.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            w="56px"
-            h="56px"
-            borderRadius={ICON_RADIUS}
-            overflow="hidden"
-            bg="#1F2937"
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            boxShadow="0 3px 8px rgba(0,0,0,0.35)"
-          >
-            {dockExtra.icon ? (
-              <Image src={dockExtra.icon} alt={dockExtra.label} w="60%" h="60%" objectFit="contain" />
-            ) : (
-              <FiExternalLink color="white" size={20} />
-            )}
-          </Box>
-        )}
-      </Flex>
 
-      {/* Folder overlay — tapping the grouped tile expands it like real iOS */}
+        {/* More Apps Folder */}
+        {folderApps.length > 0 && (
+          <div className="flex flex-col items-center gap-1.5 w-full">
+            <div
+              onClick={(e) => {
+                e.stopPropagation();
+                setFolderOpen(true);
+              }}
+              className="relative w-14 h-14 rounded-[22%] bg-white/20 backdrop-blur-md border border-white/20 p-1.5 grid grid-cols-2 gap-1 cursor-pointer shadow-lg active:scale-95 transition-transform"
+            >
+              {folderApps.slice(0, 4).map((fApp) => (
+                <div
+                  key={fApp.id}
+                  className="relative w-full h-full rounded-[22%] overflow-hidden"
+                >
+                  <Image src={fApp.icon} alt={fApp.title} fill className="object-cover" />
+                </div>
+              ))}
+            </div>
+            <span className="text-[11px] font-medium text-white drop-shadow truncate">
+              More Apps
+            </span>
+          </div>
+        )}
+
+        {/* Extra Action Icons (e.g. Releases) */}
+        {extras.map((extra) => (
+          <div key={extra.id} className="flex flex-col items-center gap-1.5 w-full">
+            <a
+              href={extra.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-14 h-14 rounded-[22%] overflow-hidden bg-white/20 backdrop-blur-md border border-white/20 p-2.5 flex items-center justify-center cursor-pointer shadow-lg active:scale-95 transition-transform"
+            >
+              <Image src={extra.icon} alt={extra.label} fill className="object-contain p-2" />
+            </a>
+            <span className="text-[11px] font-medium text-white drop-shadow truncate flex items-center gap-0.5">
+              <span>{extra.label}</span>
+              <FiExternalLink className="text-[9px]" />
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* iOS Bottom Dock */}
+      <div className="w-full bg-white/20 backdrop-blur-xl border border-white/20 rounded-[30px] p-2.5 grid grid-cols-4 gap-2 shadow-2xl z-10">
+        {dockApps.map((dApp) => (
+          <div
+            key={`dock-${dApp.id}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onAppSelect(dApp.id);
+            }}
+            className="relative aspect-square w-full rounded-[22%] overflow-hidden shadow-md active:scale-90 transition-transform cursor-pointer"
+          >
+            <Image src={dApp.icon} alt={dApp.title} fill className="object-cover" />
+          </div>
+        ))}
+      </div>
+
+      {/* Expanded Folder Modal Overlay */}
       <AnimatePresence>
         {folderOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: "rgba(0,0,0,0.55)",
-              backdropFilter: "blur(6px)",
-              zIndex: 50,
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            onClick={(e) => {
+              e.stopPropagation();
+              setFolderOpen(false);
             }}
-            onClick={() => setFolderOpen(false)}
+            className="absolute inset-0 z-50 bg-black/70 backdrop-blur-xl flex flex-col items-center justify-center p-6"
           >
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.85, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 280, damping: 24 }}
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                position: "absolute",
-                top: "18%",
-                left: "8%",
-                right: "8%",
-                borderRadius: "28px",
-                background: "rgba(50,50,54,0.55)",
-                backdropFilter: "blur(30px)",
-                padding: "22px 16px",
-              }}
-            >
-              <Text fontSize="13px" fontWeight="600" color="white" textAlign="center" mb={4}>
-                In Progress
-              </Text>
-              <Grid templateColumns="repeat(3, 1fr)" gap="16px">
-                {folderApps.map((app) => (
-                  <AppIcon
-                    key={app.id}
-                    icon={app.icon}
-                    title={app.title}
-                    status={app.status}
-                    onClick={() => {
-                      setFolderOpen(false);
-                      onAppSelect(app.id);
-                    }}
-                  />
-                ))}
-              </Grid>
-            </motion.div>
+            <h4 className="text-white font-bold text-lg mb-6">More Applications</h4>
+            <div className="grid grid-cols-3 gap-6 bg-white/10 border border-white/20 rounded-3xl p-6 shadow-2xl max-w-xs">
+              {folderApps.map((app) => (
+                <AppIcon
+                  key={`folder-${app.id}`}
+                  icon={app.icon}
+                  title={app.title}
+                  status={app.status}
+                  onClick={() => {
+                    setFolderOpen(false);
+                    onAppSelect(app.id);
+                  }}
+                />
+              ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </Box>
+    </div>
   );
 };
-
-export default MobileHomeScreen;

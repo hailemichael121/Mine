@@ -1,15 +1,14 @@
-import { Heading, HStack } from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import { GiPapers } from "react-icons/gi";
 
 const ServicesSecHeader: React.FC = () => {
   return (
-    <HStack justifyContent={"flex-start"} ml={"180px"} spacing={3}>
-      <Heading fontSize={{ base: "30px", md: "50px" }} pb={4}>
-        My Services
-      </Heading>
-      <GiPapers fontSize={"25px"} />
-    </HStack>
+    <div className="flex items-center gap-3 mb-6">
+      <h2 className="text-3xl md:text-5xl font-bold tracking-tight">My Services</h2>
+      <GiPapers className="text-2xl text-teal-400" />
+    </div>
   );
 };
 

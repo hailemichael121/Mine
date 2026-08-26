@@ -1,7 +1,9 @@
+"use client";
+
 import React, { useState } from "react";
-import { Box, Image, Flex, Text, HStack } from "@chakra-ui/react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiPlay, FiImage, FiArrowLeft } from "react-icons/fi";
+import { FiPlay, FiImage } from "react-icons/fi";
 import { MobileHomeScreen, MobileAppItem, ExtraItem } from "./MobileHomeScreen";
 
 export interface MobileProjectData extends MobileAppItem {
@@ -50,7 +52,6 @@ export const ScreenContent: React.FC<Props> = ({
   };
 
   const handleScreenAreaClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Left 35% click -> previous, Right 65% click -> next
     const rect = e.currentTarget.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const width = rect.width;
@@ -73,255 +74,103 @@ export const ScreenContent: React.FC<Props> = ({
     );
   }
 
+  const currentImg = images[currentImageIndex];
+
   return (
-    <Box w="100%" h="100%" position="relative" bg="#050508" overflow="hidden">
-      {/* Top Segmented Story Indicators (iOS Story style) */}
+    <div className="w-full h-full relative bg-[#050508] overflow-hidden select-none">
+      {/* Top Segmented Story Indicators */}
       {images.length > 1 && (
-        <HStack
-          position="absolute"
-          top="6px"
-          left="12px"
-          right="12px"
-          spacing="3px"
-          zIndex={30}
-          pointerEvents="none"
-        >
+        <div className="absolute top-1.5 left-3 right-3 flex gap-1 z-30 pointer-events-none">
           {images.map((_, idx) => (
-            <Box
+            <div
               key={idx}
-              flex={1}
-              h="2.5px"
-              borderRadius="full"
-              bg={
+              className={`flex-1 h-[2.5px] rounded-full transition-all duration-200 ${
                 idx === currentImageIndex
-                  ? "white"
+                  ? "bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
                   : idx < currentImageIndex
-                  ? "rgba(255, 255, 255, 0.75)"
-                  : "rgba(255, 255, 255, 0.2)"
-              }
-              boxShadow={
-                idx === currentImageIndex
-                  ? "0 0 8px rgba(255, 255, 255, 0.8)"
-                  : "none"
-              }
-              transition="all 0.25s ease"
+                  ? "bg-white/75"
+                  : "bg-white/20"
+              }`}
             />
           ))}
-        </HStack>
+        </div>
       )}
 
       {/* Top Floating App Header Bar */}
-      <Flex
-        position="absolute"
-        top={images.length > 1 ? "13px" : "6px"}
-        left="0"
-        right="0"
-        h="34px"
-        px={2.5}
-        bg="rgba(10, 10, 15, 0.75)"
-        backdropFilter="blur(16px)"
-        borderBottom="1px solid rgba(255, 255, 255, 0.08)"
-        align="center"
-        justify="space-between"
-        zIndex={25}
+      <div
+        className={`absolute left-0 right-0 h-9 px-3 flex items-center justify-between z-30 pointer-events-auto ${
+          images.length > 1 ? "top-3.5" : "top-1.5"
+        }`}
       >
-        <Flex
-          align="center"
-          gap={1.5}
-          cursor="pointer"
-          onClick={() => onAppSelect(0)}
-          bg="rgba(255, 255, 255, 0.12)"
-          px={2}
-          py={0.5}
-          borderRadius="full"
-          color="#38BDF8"
-          _hover={{ bg: "rgba(255, 255, 255, 0.2)", transform: "scale(1.02)" }}
-          transition="all 0.15s ease"
-        >
-          <FiArrowLeft size={12} />
-          <Text fontSize="10.5px" fontWeight="600">
-            Apps
-          </Text>
-        </Flex>
+        <div className="flex items-center gap-2 bg-black/60 backdrop-blur-md py-1 px-2.5 rounded-full border border-white/15">
+          <div className="relative w-4 h-4 rounded-md overflow-hidden">
+            <Image
+              src={selectedApp.icon}
+              alt={selectedApp.title}
+              fill
+              className="object-cover"
+            />
+          </div>
+          <span className="text-[11px] font-bold text-white truncate max-w-[120px]">
+            {selectedApp.title}
+          </span>
+        </div>
 
-        <Text
-          fontSize="xs"
-          fontWeight="600"
-          color="white"
-          noOfLines={1}
-          maxW="135px"
-          textShadow="0 1px 4px rgba(0,0,0,0.8)"
-        >
-          {selectedApp.title}
-        </Text>
-
-        <Box
-          px={1.5}
-          py={0.5}
-          borderRadius="full"
-          bg="rgba(255, 255, 255, 0.08)"
-          border="1px solid rgba(255, 255, 255, 0.12)"
-        >
-          <Text fontSize="9.5px" color="rgba(255, 255, 255, 0.85)" fontWeight="700" fontFamily="monospace">
-            {images.length > 0 ? `${currentImageIndex + 1}/${images.length}` : ""}
-          </Text>
-        </Box>
-      </Flex>
-
-      {/* Main Image Viewport — Clean & Clipped */}
-      <Box
-        position="absolute"
-        inset={0}
-        pt={images.length > 1 ? "47px" : "40px"}
-        pb="26px"
-        overflow="hidden"
-        cursor="pointer"
-        onClick={handleScreenAreaClick}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          {showVideo && hasVideo ? (
-            <motion.div
-              key="video-view"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              style={{ width: "100%", height: "100%" }}
-            >
-              <video
-                src={selectedApp.video}
-                autoPlay
-                loop
-                muted
-                playsInline
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </motion.div>
-          ) : (
-            <motion.div
-              key={`img-${currentImageIndex}`}
-              initial={{
-                opacity: 0,
-                x: swipeDirection > 0 ? 25 : -25,
-                scale: 0.98,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                x: swipeDirection > 0 ? -25 : 25,
-                scale: 0.98,
-              }}
-              transition={{ duration: 0.2, ease: [0.25, 1, 0.5, 1] }}
-              style={{ width: "100%", height: "100%" }}
-            >
-              <Image
-                src={images[currentImageIndex] || selectedApp.icon}
-                alt={`${selectedApp.title} screenshot`}
-                w="100%"
-                h="100%"
-                objectFit="cover"
-                objectPosition="top center"
-                bg="#050508"
-                draggable={false}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Video / Screenshot Toggle Pill */}
         {hasVideo && (
-          <Flex
-            position="absolute"
-            top="10px"
-            left="50%"
-            transform="translateX(-50%)"
-            zIndex={20}
-            bg="rgba(0, 0, 0, 0.75)"
-            backdropFilter="blur(10px)"
-            px={2.5}
-            py={0.8}
-            borderRadius="full"
-            border="1px solid rgba(255, 255, 255, 0.2)"
-            align="center"
-            gap={1.5}
-            cursor="pointer"
+          <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
-              setShowVideo((prev) => !prev);
+              setShowVideo(!showVideo);
             }}
-            _hover={{ bg: "rgba(0, 0, 0, 0.9)" }}
+            className="flex items-center gap-1 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 text-white text-[10px] font-semibold hover:bg-black/80"
           >
-            {showVideo ? (
-              <>
-                <FiImage color="white" size={11} />
-                <Text fontSize="9.5px" color="white" fontWeight="600">
-                  Screenshots
-                </Text>
-              </>
-            ) : (
-              <>
-                <FiPlay color="#38BDF8" size={11} />
-                <Text fontSize="9.5px" color="white" fontWeight="600">
-                  Watch Demo
-                </Text>
-              </>
-            )}
-          </Flex>
+            {showVideo ? <FiImage /> : <FiPlay />}
+            <span>{showVideo ? "Screens" : "Demo"}</span>
+          </button>
         )}
-      </Box>
+      </div>
 
-      {/* Ultra-Minimal Bottom Dot Indicator Capsule */}
-      {!showVideo && images.length > 1 && (
-        <Flex
-          position="absolute"
-          bottom="8px"
-          left="50%"
-          transform="translateX(-50%)"
-          zIndex={25}
-          bg="rgba(15, 15, 20, 0.75)"
-          backdropFilter="blur(16px)"
-          border="1px solid rgba(255, 255, 255, 0.12)"
-          boxShadow="0 4px 14px rgba(0, 0, 0, 0.4)"
-          px={2.5}
-          py={1}
-          borderRadius="full"
-          align="center"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <HStack spacing={1.5}>
-            {images.map((_, idx) => (
-              <Box
-                key={idx}
-                as="button"
-                aria-label={`Go to screenshot ${idx + 1}`}
-                w={idx === currentImageIndex ? "14px" : "5px"}
-                h="5px"
-                borderRadius="full"
-                bg={
-                  idx === currentImageIndex
-                    ? "#38BDF8"
-                    : "rgba(255, 255, 255, 0.35)"
-                }
-                boxShadow={
-                  idx === currentImageIndex
-                    ? "0 0 6px rgba(56, 189, 248, 0.8)"
-                    : "none"
-                }
-                cursor="pointer"
-                onClick={() => {
-                  setSwipeDirection(idx > currentImageIndex ? 1 : -1);
-                  setCurrentImageIndex(idx);
-                }}
-                _hover={{ bg: "white" }}
-                transition="all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
-              />
-            ))}
-          </HStack>
-        </Flex>
-      )}
-    </Box>
+      {/* Main Screen Content View */}
+      <div
+        onClick={handleScreenAreaClick}
+        className="w-full h-full relative flex items-center justify-center cursor-pointer"
+      >
+        {showVideo && selectedApp.video ? (
+          <video
+            controls
+            autoPlay
+            className="w-full h-full object-contain bg-black"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <source src={selectedApp.video} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        ) : currentImg ? (
+          <div className="relative w-full h-full">
+            <AnimatePresence initial={false} custom={swipeDirection}>
+              <motion.div
+                key={currentImageIndex}
+                custom={swipeDirection}
+                initial={{ opacity: 0, x: swipeDirection * 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -swipeDirection * 40 }}
+                transition={{ duration: 0.2 }}
+                className="absolute inset-0"
+              >
+                <Image
+                  src={currentImg.startsWith("/") ? currentImg : `/${currentImg}`}
+                  alt={`${selectedApp.title} screenshot`}
+                  fill
+                  className="object-cover"
+                />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        ) : (
+          <div className="text-white text-xs opacity-60">No Media Available</div>
+        )}
+      </div>
+    </div>
   );
 };

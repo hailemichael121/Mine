@@ -1,17 +1,9 @@
 "use client";
 
-import {
-  Box,
-  Flex,
-  Heading,
-  HStack,
-  Image,
-  Text,
-  VStack,
-  Link,
-  useColorMode,
-} from "@chakra-ui/react";
+import React from "react";
+import Image from "next/image";
 import { FaBriefcase } from "react-icons/fa";
+import { useColorMode } from "@/context/ThemeContext";
 
 type ExperienceItem = {
   title: string;
@@ -50,6 +42,7 @@ const experiences: ExperienceItem[] = [
     company: "TapToSign (via Upwork)",
     companyUrl: "https://taptosign.com",
     dateRange: "March 2024 – May 2024",
+    location: "Remote",
     description:
       "Maintained backend services for e-signature platform, implemented and optimized PDF processing features with Go, and collaborated with remote team on feature development.",
     logo: "/images/experience/tapToSignLogo.png",
@@ -68,124 +61,101 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-const Experience = () => {
+const Experience: React.FC = () => {
   const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const pageBg = colorMode === "light" ? "#FFFFFF" : "#222222";
-  const divider = colorMode === "light" ? "blackAlpha.200" : "whiteAlpha.200";
+  const isDark = colorMode === "dark";
 
   return (
-    <Box
+    <section
       id="experience-section"
-      bg={pageBg}
-      color={baseColor}
-      px={{ base: 5, md: 8, lg: 16 }}
-      py={{ base: 10, md: 16 }}
+      className="w-full px-5 md:px-8 lg:px-16 py-10 md:py-16 max-w-7xl mx-auto"
     >
-      <Box maxW="1200px" mx="auto" pl={{ base: 0, md: "120px" }}>
-        <HStack spacing={4} align="center" mb={10}>
-          <FaBriefcase size={28} color={baseColor} />
-          <Box>
-            <Heading as="h2" size="xl" fontWeight="700" color={baseColor}>
+      <div className="max-w-6xl mx-auto pl-0 md:pl-28">
+        {/* Header */}
+        <div className="flex items-center gap-4 mb-10">
+          <FaBriefcase className="text-2xl md:text-3xl text-teal-400 flex-shrink-0" />
+          <div>
+            <h2 className="text-2xl md:text-4xl font-bold tracking-tight">
               Work Experience
-            </Heading>
-            <Text fontSize="lg" color={baseColor} mt={1} opacity={0.75}>
+            </h2>
+            <p className="text-sm md:text-base opacity-75 mt-1">
               Roles and contributions across industry and freelance work
-            </Text>
-          </Box>
-        </HStack>
+            </p>
+          </div>
+        </div>
 
-        <VStack spacing={0} align="stretch">
-          {experiences.map((exp, index) => (
-            <Flex
-              key={`${exp.title}-${exp.company}`}
-              direction={{ base: "column", md: "row" }}
-              align={{ base: "flex-start", md: "center" }}
-              justify="space-between"
-              gap={{ base: 4, md: 8 }}
-              py={{ base: 6, md: 8 }}
-              borderBottom={
-                index < experiences.length - 1 ? "1px solid" : "none"
-              }
-              borderColor={divider}
-            >
-              <Box flex="1" minW={0}>
-                <Heading as="h3" size="md" color={baseColor} mb={1}>
-                  {exp.title}
-                </Heading>
-                <Text color={baseColor} fontWeight="600" mb={1}>
-                  {exp.companyUrl ? (
-                    <Link href={exp.companyUrl} isExternal color="inherit">
-                      {exp.company}
-                    </Link>
-                  ) : (
-                    exp.company
-                  )}
-                </Text>
-                <Text
-                  fontSize="sm"
-                  color={baseColor}
-                  opacity={0.7}
-                  mb={exp.description ? 3 : 0}
-                >
-                  {exp.dateRange}
-                  {exp.location ? ` · ${exp.location}` : ""}
-                </Text>
-                {exp.description && (
-                  <Text color={baseColor} opacity={0.85} lineHeight="tall" maxW="720px">
-                    {exp.description}
-                  </Text>
-                )}
-              </Box>
+        {/* Experience Cards List */}
+        <div className="flex flex-col divide-y divide-gray-200 dark:divide-gray-800">
+          {experiences.map((exp) => {
+            const logoSrc = isDark && exp.logoDark ? exp.logoDark : exp.logo;
 
-              <Box
-                flexShrink={0}
-                alignSelf={{ base: "flex-start", md: "center" }}
-                ml={{ base: 0, md: 4 }}
+            return (
+              <div
+                key={`${exp.title}-${exp.company}`}
+                className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-8 py-6 md:py-8"
               >
-                {exp.companyUrl ? (
-                  <Link
-                    href={exp.companyUrl}
-                    isExternal
-                    display="inline-block"
-                    _hover={{ opacity: 0.85 }}
-                    aria-label={`${exp.company} website`}
-                  >
-                    <Image
-                      src={
-                        colorMode === "dark" && exp.logoDark
-                          ? exp.logoDark
-                          : exp.logo
-                      }
-                      alt={exp.logoAlt}
-                      h={{ base: "36px", md: "48px" }}
-                      w="auto"
-                      maxW={{ base: "160px", md: "220px" }}
-                      objectFit="contain"
-                      objectPosition="right center"
-                    />
-                  </Link>
-                ) : (
-                  <Image
-                    src={
-                      colorMode === "dark" && exp.logoDark
-                        ? exp.logoDark
-                        : exp.logo
-                    }
-                    alt={exp.logoAlt}
-                    h={{ base: "36px", md: "48px" }}
-                    w="auto"
-                    maxW={{ base: "160px", md: "220px" }}
-                    objectFit="contain"
-                    objectPosition="right center"
-                  />
-                )}
-              </Box>
-            </Flex>
-          ))}
-        </VStack>
-      </Box>
-    </Box>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-lg md:text-xl font-bold mb-1">
+                    {exp.title}
+                  </h3>
+                  <div className="font-semibold text-sm md:text-base mb-1">
+                    {exp.companyUrl ? (
+                      <a
+                        href={exp.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline hover:text-teal-400 transition-colors"
+                      >
+                        {exp.company}
+                      </a>
+                    ) : (
+                      exp.company
+                    )}
+                  </div>
+                  <p className="text-xs md:text-sm opacity-70 mb-2">
+                    {exp.dateRange}
+                    {exp.location ? ` · ${exp.location}` : ""}
+                  </p>
+                  {exp.description && (
+                    <p className="text-sm opacity-85 leading-relaxed max-w-2xl mt-2">
+                      {exp.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex-shrink-0 self-start md:self-center ml-0 md:ml-4">
+                  {exp.companyUrl ? (
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${exp.company} website`}
+                      className="block relative h-10 md:h-12 w-36 md:w-48 hover:opacity-80 transition-opacity"
+                    >
+                      <Image
+                        src={logoSrc}
+                        alt={exp.logoAlt}
+                        fill
+                        className="object-contain object-left md:object-right"
+                      />
+                    </a>
+                  ) : (
+                    <div className="relative h-10 md:h-12 w-36 md:w-48">
+                      <Image
+                        src={logoSrc}
+                        alt={exp.logoAlt}
+                        fill
+                        className="object-contain object-left md:object-right"
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 

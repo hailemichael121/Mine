@@ -1,20 +1,9 @@
-import {
-  Button,
-  useColorMode,
-  HStack,
-  Text,
-  keyframes,
-} from "@chakra-ui/react";
+"use client";
+
 import React, { useState } from "react";
 import { FaDownload, FaCheck } from "react-icons/fa";
 import { generateResumePdf } from "../../utils/generateResumePdf";
-
-// subtle glowing animation for hover
-const glow = keyframes`
-  0% { box-shadow: 0 0 8px rgba(245,197,66,0.4); }
-  50% { box-shadow: 0 0 18px rgba(245,197,66,0.7); }
-  100% { box-shadow: 0 0 8px rgba(245,197,66,0.4); }
-`;
+import { useColorMode } from "@/context/ThemeContext";
 
 const HomeResumeBtn: React.FC = () => {
   const { colorMode } = useColorMode();
@@ -35,53 +24,23 @@ const HomeResumeBtn: React.FC = () => {
   };
 
   return (
-    <Button
+    <button
+      type="button"
       onClick={handleDownloadResume}
-      isLoading={isGenerating}
-      loadingText="Generating PDF..."
-      width={{ base: "full", md: "auto" }}
-      borderRadius={{ base: "60px", md: "30% 50px 10px" }}
-      backgroundColor={isLight ? "primary" : "secondary"}
-      color={!isLight ? "#FFFFFF" : "#0B0F1A"}
-      border="1px solid #F5C542"
-      fontWeight="semibold"
-      fontSize={{ base: "md", md: "lg" }}
-      position="relative"
-      overflow="hidden"
-      shadow="0px 5px 10px rgba(245, 197, 66, 0.6)"
-      transition="all 0.3s ease"
-      _hover={{
-        background: isLight
-          ? "linear-gradient(45deg, #F5C542, #FFD966)"
-          : "linear-gradient(45deg, #FFD966, #E0B93F)",
-        color: "#0B0F1A",
-        transform: "translateY(-2px)",
-        animation: `${glow} 1.5s infinite alternate`,
-      }}
-      _active={{
-        transform: "translateY(0)",
-        boxShadow: "0 0 10px rgba(245, 197, 66, 0.4)",
-      }}
+      disabled={isGenerating}
+      className={`px-5 py-2 rounded-[60px] md:rounded-[30%_50px_10px] font-semibold text-xs md:text-sm relative overflow-hidden transition-all duration-300 border border-[#F5C542] shadow-[0px_3px_8px_rgba(245,197,66,0.35)] hover:-translate-y-0.5 hover:shadow-[0_0_14px_rgba(245,197,66,0.6)] active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap ${
+        isLight
+          ? "bg-black text-white hover:bg-[#F5C542] hover:text-black"
+          : "bg-[#1A1A1A] text-white hover:bg-[#F5C542] hover:text-black"
+      }`}
     >
-      <HStack spacing={2}>
-        {isGenerating ? (
-          <FaCheck />
-        ) : (
-          <FaDownload
-            style={{
-              transition: "all 0.3s ease",
-            }}
-            className="icon-hover"
-          />
-        )}
-        <Text>{isGenerating ? "Downloaded!" : "Download Resume"}</Text>
-      </HStack>
-      <style>{`
-        .icon-hover:hover {
-          transform: translateY(-2px) rotate(-10deg);
-        }
-      `}</style>
-    </Button>
+      {isGenerating ? (
+        <FaCheck className="text-xs" />
+      ) : (
+        <FaDownload className="text-xs transition-transform group-hover:-translate-y-0.5" />
+      )}
+      <span>{isGenerating ? "Downloaded!" : "Download Resume"}</span>
+    </button>
   );
 };
 

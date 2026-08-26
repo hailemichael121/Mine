@@ -1,20 +1,9 @@
-// components/projectsSec/ProjectSecCategory.tsx
-import React from "react";
-import {
-  Box,
-  HStack,
-  Tag,
-  useColorMode,
-  Menu,
-  MenuButton,
-  MenuList,
-  MenuItem,
-  Badge,
-  useBreakpointValue,
-  Button,
-} from "@chakra-ui/react";
-import { motion } from "framer-motion";
-import { FiFilter, FiChevronDown } from "react-icons/fi";
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiChevronDown } from "react-icons/fi";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface Props {
   onCategoryChange: (category: string) => void;
@@ -33,151 +22,167 @@ const ProjectSecCategory: React.FC<Props> = ({
   projectCounts,
 }) => {
   const { colorMode } = useColorMode();
-  const isMobile = useBreakpointValue({ base: true, md: false });
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const surfaceColor = colorMode === "light" ? "#FFFFFF" : "#262626";
-  const subtleBg =
-    colorMode === "light"
-      ? "rgba(38, 38, 38, 0.08)"
-      : "rgba(255, 255, 255, 0.08)";
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const isLight = colorMode === "light";
 
-  const categories = [
-    { name: "Web", count: projectCounts.web },
-    { name: "Mobile", count: projectCounts.mobile },
+  const isOthersActive = activeCategory === "Others" || activeCategory === "Machine Learning" || activeCategory === "ML";
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const otherOptions = [
     { name: "Others", count: projectCounts.others },
-  ].filter((category) => category.count > 0);
+  ];
 
-  // Mobile view - dropdown menu
-  if (isMobile) {
-    return (
-      <Box mb={8} textAlign="center">
-        <Menu>
-          <MenuButton
-            as={Button}
-            aria-label="Filter projects"
-            rightIcon={<FiChevronDown />}
-            leftIcon={<FiFilter />}
-            variant="outline"
-            size="lg"
-            borderRadius="full"
-            bg={surfaceColor}
-            borderColor={baseColor}
-            color={baseColor}
-            boxShadow={`0 18px 30px -24px ${baseColor}`}
-          >
-            {activeCategory}
-            <Badge
-              ml={2}
-              borderRadius="full"
-              px={2}
-              py={1}
-              border="1px solid"
-              borderColor={baseColor}
-              color={baseColor}
-              bg="transparent"
-            >
-              {categories.find((cat) => cat.name === activeCategory)?.count ||
-                0}
-            </Badge>
-          </MenuButton>
-          <MenuList minWidth="200px" bg={surfaceColor} borderColor={baseColor}>
-            {categories.map((category) => (
-              <MenuItem
-                key={category.name}
-                onClick={() => onCategoryChange(category.name)}
-                display="flex"
-                justifyContent="space-between"
-                bg={activeCategory === category.name ? subtleBg : "transparent"}
-                color={baseColor}
-              >
-                {category.name}
-                <Badge
-                  borderRadius="full"
-                  px={2}
-                  border="1px solid"
-                  borderColor={baseColor}
-                  bg={
-                    activeCategory === category.name ? baseColor : "transparent"
-                  }
-                  color={
-                    activeCategory === category.name ? surfaceColor : baseColor
-                  }
-                >
-                  {category.count}
-                </Badge>
-              </MenuItem>
-            ))}
-          </MenuList>
-        </Menu>
-      </Box>
-    );
-  }
-
-  // Desktop view - horizontal tags
   return (
-    <Box bg="transparent" mb={8} px={4}>
-      <HStack spacing={3} flexWrap="wrap" justifyContent="center">
-        {categories.map((category) => (
-          <motion.div
-            key={category.name}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400 }}
+    <div className="w-full mb-8 flex justify-center px-2">
+      {/* Side-by-side tabs: Web, Mobile, and Others dropdown with chevron */}
+      <div className="inline-flex items-center gap-2 sm:gap-3 p-1.5 rounded-full border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-[#1A1A1A]/70 backdrop-blur-sm shadow-sm relative">
+        {/* 1. Web Pill */}
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => {
+            onCategoryChange("Web");
+            setDropdownOpen(false);
+          }}
+          className={`relative px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+            activeCategory === "Web"
+              ? isLight
+                ? "bg-black text-white shadow-sm"
+                : "bg-white text-black shadow-sm"
+              : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
+          }`}
+        >
+          <span>Web</span>
+          <span
+            className={`px-1.5 py-0.2 text-[10px] sm:text-xs rounded-full font-mono ${
+              activeCategory === "Web"
+                ? isLight
+                  ? "bg-white text-black"
+                  : "bg-black text-white"
+                : "bg-current/10"
+            }`}
           >
-            <Tag
-              size="lg"
-              cursor="pointer"
-              onClick={() => onCategoryChange(category.name)}
-              bg={activeCategory === category.name ? baseColor : "transparent"}
-              color={
-                activeCategory === category.name ? surfaceColor : baseColor
-              }
-              border="1px solid"
-              borderColor={baseColor}
-              borderRadius="full"
-              boxShadow={`0 18px 30px -24px ${baseColor}`}
-              px={4}
-              py={2}
-              position="relative"
-              _hover={{
-                transform: "translateY(-2px)",
-                boxShadow: `0 22px 36px -28px ${baseColor}`,
-              }}
-              transition="all 0.2s ease"
+            {projectCounts.web}
+          </span>
+        </motion.button>
+
+        {/* 2. Mobile Pill */}
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          onClick={() => {
+            onCategoryChange("Mobile");
+            setDropdownOpen(false);
+          }}
+          className={`relative px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+            activeCategory === "Mobile"
+              ? isLight
+                ? "bg-black text-white shadow-sm"
+                : "bg-white text-black shadow-sm"
+              : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
+          }`}
+        >
+          <span>Mobile</span>
+          <span
+            className={`px-1.5 py-0.2 text-[10px] sm:text-xs rounded-full font-mono ${
+              activeCategory === "Mobile"
+                ? isLight
+                  ? "bg-white text-black"
+                  : "bg-black text-white"
+                : "bg-current/10"
+            }`}
+          >
+            {projectCounts.mobile}
+          </span>
+        </motion.button>
+
+        {/* 3. Others with Chevron Dropdown */}
+        <div ref={dropdownRef} className="relative">
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className={`relative px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+              isOthersActive
+                ? isLight
+                  ? "bg-black text-white shadow-sm"
+                  : "bg-white text-black shadow-sm"
+                : "text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white"
+            }`}
+          >
+            <span>Others</span>
+            <span
+              className={`px-1.5 py-0.2 text-[10px] sm:text-xs rounded-full font-mono ${
+                isOthersActive
+                  ? isLight
+                    ? "bg-white text-black"
+                    : "bg-black text-white"
+                  : "bg-current/10"
+              }`}
             >
-              {category.name}
-              <Badge
-                ml={2}
-                borderRadius="full"
-                px={2}
-                border="1px solid"
-                borderColor={baseColor}
-                bg={
-                  activeCategory === category.name
-                    ? surfaceColor
-                    : "transparent"
-                }
-                color={activeCategory === category.name ? baseColor : baseColor}
+              {projectCounts.others}
+            </span>
+            <FiChevronDown
+              className={`text-xs sm:text-sm transition-transform duration-200 ${
+                dropdownOpen ? "rotate-180" : "rotate-0"
+              }`}
+            />
+          </motion.button>
+
+          {/* Dropdown Menu */}
+          <AnimatePresence>
+            {dropdownOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                transition={{ duration: 0.15 }}
+                className={`absolute right-0 top-full mt-2 z-50 min-w-[160px] rounded-2xl border p-1.5 shadow-xl ${
+                  isLight
+                    ? "bg-white border-gray-200 text-black shadow-gray-200/50"
+                    : "bg-[#1A1A1A] border-gray-800 text-white shadow-black/50"
+                }`}
               >
-                {category.count}
-              </Badge>
-              {activeCategory === category.name && (
-                <Box
-                  position="absolute"
-                  bottom="-5px"
-                  left="50%"
-                  transform="translateX(-50%)"
-                  width="60%"
-                  height="3px"
-                  bg={baseColor}
-                  borderRadius="full"
-                />
-              )}
-            </Tag>
-          </motion.div>
-        ))}
-      </HStack>
-    </Box>
+                {otherOptions.map((opt) => (
+                  <button
+                    key={opt.name}
+                    type="button"
+                    onClick={() => {
+                      onCategoryChange(opt.name);
+                      setDropdownOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                      activeCategory === opt.name
+                        ? isLight
+                          ? "bg-black text-white font-bold"
+                          : "bg-white text-black font-bold"
+                        : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                    }`}
+                  >
+                    <span>{opt.name}</span>
+                    <span className="text-xs opacity-75 font-mono">{opt.count}</span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
   );
 };
 

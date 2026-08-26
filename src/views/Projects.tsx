@@ -1,34 +1,18 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import dynamic from "next/dynamic";
-import {
-  Box,
-  Button,
-  SimpleGrid,
-  VStack,
-  useBreakpointValue,
-  useColorMode,
-} from "@chakra-ui/react";
 import { motion } from "framer-motion";
 import ProjectSecCard from "../components/projectsSec/ProjectSecCard";
 import ProjectSecCategory from "../components/projectsSec/ProjectSecCategory";
 import ProjectSecHeader from "../components/projectsSec/ProjectSecHeader";
 import { projects } from "../components/projectsSec/dummyData";
-
-const MobileShowcase = dynamic(
-  () => import("../components/projectsSec/MobileShowcase/MobileShowcase"),
-  { ssr: false },
-);
+import MobileShowcase from "../components/projectsSec/MobileShowcase/MobileShowcase";
 
 const INITIAL_VISIBLE_MOBILE = 4;
 
 const Projects: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState("Web");
   const [showAll, setShowAll] = useState(false);
-  const { colorMode } = useColorMode();
-  const isMobileViewport = useBreakpointValue({ base: true, md: false });
-  const baseColor = colorMode === "dark" ? "white" : "#262626";
 
   const isWebProject = (category: string) =>
     ["Web", "FrontEnd", "Backend", "Full Stack"].includes(category);
@@ -66,27 +50,19 @@ const Projects: React.FC = () => {
           id: p.id,
           title: p.title,
           category: "Mobile" as const,
-          status: (p as any).status || "live",
+          status: ((p as unknown) as Record<string, unknown>).status as "live" | "wip" || "live",
           description: p.description,
-          icon: (p as any).icon || "/images/mobile/mezgebe_sbhat.png",
-          apkLink: (p as any).apkLink,
-          playStoreLink: (p as any).playStoreLink,
+          icon: ((p as unknown) as Record<string, unknown>).icon as string || "/images/mobile/mezgebe_sbhat.png",
+          apkLink: ((p as unknown) as Record<string, unknown>).apkLink as string | undefined,
+          playStoreLink: ((p as unknown) as Record<string, unknown>).playStoreLink as string | undefined,
           images: p.images,
-          video: (p as any).video,
-          features: (p as any).features || [],
+          video: ((p as unknown) as Record<string, unknown>).video as string | undefined,
+          features: (((p as unknown) as Record<string, unknown>).features as string[]) || [],
           tags: p.tags,
-          sourceLink: (p as any).sourceLink,
+          sourceLink: ((p as unknown) as Record<string, unknown>).sourceLink as string | undefined,
         })),
     [],
   );
-
-  const visibleProjects =
-    isMobileViewport && !showAll
-      ? filteredProjects.slice(0, INITIAL_VISIBLE_MOBILE)
-      : filteredProjects;
-
-  const hasMoreMobile =
-    !!isMobileViewport && filteredProjects.length > INITIAL_VISIBLE_MOBILE;
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
@@ -94,108 +70,60 @@ const Projects: React.FC = () => {
   };
 
   return (
-    <Box
-      color={baseColor}
-      bgColor={colorMode === "dark" ? "#222222" : "#FFFFFF"}
-      pl={{ base: "16px", sm: "20px", md: "200px" }}
-      pr={{ base: "16px", sm: "20px", md: "100px" }}
-      pb={{ base: "24px", md: "50px" }}
-      pt={{ base: 6, md: 8 }}
-      overflow="hidden"
-    >
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-      >
-        <ProjectSecHeader />
-        <ProjectSecCategory
-          onCategoryChange={handleCategoryChange}
-          activeCategory={activeCategory}
-          projectCounts={projectCounts}
-        />
+    <section className="w-full px-4 sm:px-6 md:px-8 md:pl-28 py-8 md:py-12 max-w-7xl mx-auto">
+      <ProjectSecHeader />
 
-        {activeCategory === "Mobile" ? (
+      <ProjectSecCategory
+        onCategoryChange={handleCategoryChange}
+        activeCategory={activeCategory}
+        projectCounts={projectCounts}
+      />
+
+      {/* Category View */}
+      {activeCategory === "Mobile" ? (
+        <div className="w-full">
           <MobileShowcase projects={mobileShowcaseProjects} />
-        ) : isMobileViewport ? (
-          <>
-            <VStack spacing={3} align="stretch" mt={4}>
-              {visibleProjects.map((project, index) => (
-                <motion.div
-                  key={project.id}
-                  className="project-card"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, delay: index * 0.04 }}
-                  viewport={{ once: true }}
-                >
-                  <ProjectSecCard
-                    variant="compact"
-                    title={project.title}
-                    description={project.description}
-                    images={project.images}
-                    tags={project.tags}
-                    category={project.category}
-                    siteLink={
-                      "siteLink" in project ? project.siteLink : undefined
-                    }
-                    sourceLink={
-                      "sourceLink" in project ? project.sourceLink : undefined
-                    }
-                  />
-                </motion.div>
-              ))}
-            </VStack>
-
-            {hasMoreMobile && (
-              <Box textAlign="center" mt={6}>
-                <Button
-                  variant="outline"
-                  borderColor={baseColor}
-                  color={baseColor}
-                  borderRadius="full"
-                  px={6}
-                  onClick={() => setShowAll((prev) => !prev)}
-                  _hover={{ opacity: 0.85 }}
-                >
-                  {showAll
-                    ? "Show less"
-                    : `Show all ${filteredProjects.length} projects`}
-                </Button>
-              </Box>
-            )}
-          </>
-        ) : (
-          <SimpleGrid columns={{ base: 1, sm: 2, md: 3 }} spacing={6} mt={8}>
-            {filteredProjects.map((project) => (
+        </div>
+      ) : (
+        <div className="flex flex-col gap-8 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
-                className="project-card"
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: index * 0.05 }}
+                className="project-card h-full"
               >
                 <ProjectSecCard
-                  variant="card"
                   title={project.title}
                   description={project.description}
                   images={project.images}
+                  video={((project as unknown) as Record<string, unknown>).video as string | undefined}
                   tags={project.tags}
+                  siteLink={((project as unknown) as Record<string, unknown>).siteLink as string | undefined}
+                  sourceLink={((project as unknown) as Record<string, unknown>).sourceLink as string | undefined}
                   category={project.category}
-                  siteLink={
-                    "siteLink" in project ? project.siteLink : undefined
-                  }
-                  sourceLink={
-                    "sourceLink" in project ? project.sourceLink : undefined
-                  }
                 />
               </motion.div>
             ))}
-          </SimpleGrid>
-        )}
-      </motion.div>
-    </Box>
+          </div>
+
+          {/* Show More button if truncated */}
+          {!showAll && filteredProjects.length > INITIAL_VISIBLE_MOBILE && (
+            <div className="flex md:hidden justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="px-6 py-2.5 rounded-full border border-current text-sm font-semibold hover:bg-current/10"
+              >
+                View all {filteredProjects.length} projects
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
   );
 };
 

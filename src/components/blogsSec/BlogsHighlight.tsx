@@ -1,144 +1,82 @@
 "use client";
 
-import {
-  Box,
-  Heading,
-  HStack,
-  Text,
-  useColorMode,
-  VStack,
-  useBreakpointValue,
-} from "@chakra-ui/react";
-import NextLink from "next/link";
+import React from "react";
+import Link from "next/link";
 import { blogPosts } from "./blogsData";
+import { useColorMode } from "@/context/ThemeContext";
 
-const BlogsHighlight = () => {
+const BlogsHighlight: React.FC = () => {
   const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const surfaceColor = colorMode === "light" ? "#FFFFFF" : "#262626";
+  const isLight = colorMode === "light";
   const cards = blogPosts.slice(0, 3);
 
-  const rotations =
-    useBreakpointValue({
-      base: [-5, 0, 5],
-      md: [-10, 0, 10],
-    }) || [-5, 0, 5];
-  const offsets =
-    useBreakpointValue({
-      base: [-60, 0, 60],
-      md: [-120, 0, 120],
-    }) || [-60, 0, 60];
-  const cardWidth = useBreakpointValue({
-    base: "160px",
-    sm: "200px",
-    md: "260px",
-  });
-  const cardHeight = useBreakpointValue({
-    base: "220px",
-    sm: "260px",
-    md: "320px",
-  });
+  const rotations = [-8, 0, 8];
+  const offsets = [-100, 0, 100];
 
   return (
-    <Box
-      px={{ base: 4, md: 8, lg: 16 }}
-      py={{ base: 8, md: 14 }}
-      bg={surfaceColor}
-      overflow="hidden"
-    >
-      <VStack spacing={6} align="stretch" maxW="1200px" mx="auto">
-        <HStack justify="space-between" flexWrap="wrap" spacing={4}>
-          <Box maxW={{ base: "70%", md: "100%" }}>
-            <Heading color={baseColor} fontSize={{ base: "xl", md: "3xl" }}>
+    <section className="w-full px-4 md:px-8 lg:px-16 py-8 md:py-14 max-w-7xl mx-auto overflow-hidden">
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
               Featured Writings
-            </Heading>
-            <Text
-              color={baseColor}
-              opacity={0.7}
-              fontSize={{ base: "xs", md: "md" }}
-            >
+            </h2>
+            <p className="text-xs md:text-sm opacity-70 mt-1">
               Tap any card to explore.
-            </Text>
-          </Box>
-          <Box
-            as={NextLink}
+            </p>
+          </div>
+          <Link
             href="/blogs/"
-            border="1px solid"
-            borderColor={baseColor}
-            borderRadius="full"
-            px={{ base: 3, md: 4 }}
-            py={{ base: 1, md: 2 }}
-            fontSize={{ base: "xs", md: "sm" }}
-            color={baseColor}
-            _hover={{ textDecoration: "none", opacity: 0.85 }}
+            className="px-4 py-1.5 rounded-full border border-current text-xs md:text-sm font-semibold opacity-80 hover:opacity-100 transition-opacity"
           >
             View all →
-          </Box>
-        </HStack>
+          </Link>
+        </div>
 
-        <Box
-          position="relative"
-          height={{ base: "260px", sm: "300px", md: "360px" }}
-          mt={4}
-        >
+        <div className="relative h-72 sm:h-80 md:h-96 mt-4 flex items-center justify-center">
           {cards.map((post, index) => {
             const rotation = rotations[index];
             const offset = offsets[index];
 
             return (
-              <Box
+              <Link
                 key={post.id}
-                as={NextLink}
                 href="/blogs/"
-                position="absolute"
-                top="50%"
-                left="50%"
-                transform={`translate(-50%, -50%) rotate(${rotation}deg) translateX(${offset}px)`}
-                width={cardWidth}
-                height={cardHeight}
-                borderRadius="xl"
-                overflow="hidden"
-                border="1px solid"
-                borderColor={baseColor}
-                bgImage={`url(${post.image})`}
-                bgSize="cover"
-                bgPosition="center"
-                boxShadow={`0 20px 40px -20px ${baseColor}66`}
-                transition="all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)"
-                zIndex={index === 1 ? 2 : 1}
-                _hover={{
-                  zIndex: 10,
-                  transform: `translate(-50%, -50%) rotate(0deg) translateX(${offset}px) scale(1.1)`,
+                style={{
+                  transform: `translate(-50%, -50%) rotate(${rotation}deg) translateX(${offset}px)`,
                 }}
+                className={`absolute top-1/2 left-1/2 w-44 sm:w-56 md:w-64 h-60 sm:h-72 md:h-80 rounded-2xl overflow-hidden border shadow-xl transition-all duration-300 hover:z-20 hover:scale-105 hover:rotate-0 ${
+                  isLight
+                    ? "bg-white border-black/20 text-black shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)]"
+                    : "bg-[#262626] border-white/20 text-white shadow-[0_20px_40px_-20px_rgba(255,255,255,0.2)]"
+                }`}
               >
-                <Box
-                  position="absolute"
-                  inset="0"
-                  bgGradient={`linear(to-b, transparent 40%, ${surfaceColor}CC, ${surfaceColor})`}
-                />
-                <Box position="absolute" bottom="0" p={{ base: 2, md: 4 }}>
-                  <Text
-                    color={baseColor}
-                    fontSize={{ base: "10px", md: "xs" }}
-                    opacity={0.8}
-                  >
-                    {post.readTime}
-                  </Text>
-                  <Text
-                    color={baseColor}
-                    fontWeight="600"
-                    fontSize={{ base: "xs", md: "md" }}
-                    noOfLines={2}
-                  >
-                    {post.title}
-                  </Text>
-                </Box>
-              </Box>
+                <div
+                  className="w-full h-full bg-cover bg-center relative"
+                  style={{ backgroundImage: `url(${post.image})` }}
+                >
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-t ${
+                      isLight
+                        ? "from-white via-white/70 to-transparent"
+                        : "from-[#262626] via-[#262626]/70 to-transparent"
+                    }`}
+                  />
+                  <div className="absolute bottom-0 p-4 flex flex-col gap-1">
+                    <span className="text-[10px] md:text-xs opacity-80 font-mono">
+                      {post.readTime}
+                    </span>
+                    <h3 className="font-bold text-xs md:text-sm line-clamp-2 leading-snug">
+                      {post.title}
+                    </h3>
+                  </div>
+                </div>
+              </Link>
             );
           })}
-        </Box>
-      </VStack>
-    </Box>
+        </div>
+      </div>
+    </section>
   );
 };
 

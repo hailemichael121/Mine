@@ -1,18 +1,18 @@
-// components/projectsSec/ProjectsCurtain.tsx
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Box, Icon, Flex, useColorMode } from "@chakra-ui/react";
-import { ChevronDownIcon } from "@chakra-ui/icons";
+import React, { useState, useRef, useEffect } from "react";
+import { FiChevronDown } from "react-icons/fi";
 import { motion } from "framer-motion";
 import Projects from "../../views/Projects";
+import { useColorMode } from "@/context/ThemeContext";
 
-const ProjectsCurtain = () => {
+const ProjectsCurtain: React.FC = () => {
   const { colorMode } = useColorMode();
   const [isExpanded, setIsExpanded] = useState(false);
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [visibleHeight, setVisibleHeight] = useState(320);
+  const isDark = colorMode === "dark";
 
   useEffect(() => {
     setMounted(true);
@@ -28,14 +28,9 @@ const ProjectsCurtain = () => {
     }
   }, []);
 
-  const gradient =
-    colorMode === "dark"
-      ? "linear-gradient(to bottom, rgba(34,34,34,0) 0%, rgba(34,34,34,0.3) 30%, rgba(34,34,34,0.7) 70%, rgba(34,34,34,1) 100%)"
-      : "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 30%, rgba(255,255,255,0.7) 70%, rgba(255,255,255,1) 100%)";
-
   return (
-    <Box position="relative" overflow="hidden">
-      <Box
+    <div className="relative overflow-hidden w-full">
+      <div
         ref={containerRef}
         style={{
           height: isExpanded ? "auto" : `${visibleHeight}px`,
@@ -43,22 +38,19 @@ const ProjectsCurtain = () => {
         }}
       >
         <Projects />
-      </Box>
+      </div>
 
       {!isExpanded && (
-        <Box
-          position="absolute"
-          top="0"
-          left="0"
-          right="0"
-          bottom="0"
-          background={gradient}
-          pointerEvents="none"
-          opacity={0.9}
+        <div
+          className={`absolute inset-0 pointer-events-none opacity-90 bg-gradient-to-b ${
+            isDark
+              ? "from-transparent via-[#222222]/50 to-[#222222]"
+              : "from-transparent via-white/50 to-white"
+          }`}
         />
       )}
 
-      <Flex justify="center" mt={4}>
+      <div className="flex justify-center mt-4">
         {mounted ? (
           <motion.div
             animate={{ y: [0, 5, 0] }}
@@ -67,30 +59,31 @@ const ProjectsCurtain = () => {
               duration: 1.5,
               ease: "easeInOut",
             }}
-            style={{ cursor: "pointer" }}
+            className="cursor-pointer p-2"
             onClick={() => setIsExpanded(!isExpanded)}
           >
-            <Icon
-              as={ChevronDownIcon}
-              w={10}
-              h={10}
-              color={colorMode === "dark" ? "white" : "gray.700"}
-              transform={isExpanded ? "rotate(180deg)" : "rotate(0deg)"}
-              transition="transform 0.3s ease"
+            <FiChevronDown
+              className={`w-10 h-10 transition-transform duration-300 ${
+                isExpanded ? "rotate-180" : "rotate-0"
+              } ${isDark ? "text-white" : "text-gray-700"}`}
             />
           </motion.div>
         ) : (
-          <Icon
-            as={ChevronDownIcon}
-            w={10}
-            h={10}
-            color={colorMode === "dark" ? "white" : "gray.700"}
-            cursor="pointer"
+          <button
+            type="button"
+            aria-label="Expand projects"
             onClick={() => setIsExpanded(!isExpanded)}
-          />
+            className="p-2 cursor-pointer"
+          >
+            <FiChevronDown
+              className={`w-10 h-10 ${
+                isExpanded ? "rotate-180" : "rotate-0"
+              } ${isDark ? "text-white" : "text-gray-700"}`}
+            />
+          </button>
         )}
-      </Flex>
-    </Box>
+      </div>
+    </div>
   );
 };
 

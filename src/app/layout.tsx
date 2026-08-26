@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ColorModeScript } from "@chakra-ui/react";
-import { theme } from "@/theme";
+import "@fontsource/ruslan-display";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -91,8 +90,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var m=localStorage.getItem('chakra-ui-color-mode');if(m==='dark'||(!m&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body>
-        <ColorModeScript initialColorMode={theme.config.initialColorMode} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

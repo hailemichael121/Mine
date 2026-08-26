@@ -1,5 +1,8 @@
-import { Box, Text, VStack, Image, useColorMode } from "@chakra-ui/react";
+"use client";
+
 import React from "react";
+import Image from "next/image";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface ServiceSecCardProps {
   iconSrc: string;
@@ -15,53 +18,29 @@ const ServiceSecCard: React.FC<ServiceSecCardProps> = ({
   titleText,
 }) => {
   const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const surfaceColor = colorMode === "light" ? "#FFFFFF" : "#262626";
+  const isLight = colorMode === "light";
 
   return (
-    <Box
-      bg={surfaceColor}
-      borderRadius="2xl"
-      p={{ base: 5, md: 6 }}
-      border="1px solid"
-      borderColor={baseColor}
-      boxShadow={`0 22px 40px -32px ${baseColor}`}
-      transition="transform 0.3s ease, box-shadow 0.3s ease"
-      _hover={{
-        transform: "translateY(-6px)",
-        boxShadow: `0 28px 50px -36px ${baseColor}`,
-      }}
-      textAlign="center"
-      flex={1}
-      minWidth={{ base: "100%", md: "280px" }}
-      maxWidth={{ base: "100%", md: "300px" }}
-      whiteSpace={"normal"}
-      wordBreak={"break-word"}
+    <div
+      className={`rounded-2xl p-6 border text-center transition-all duration-300 hover:-translate-y-1.5 min-w-[280px] max-w-[300px] flex flex-col items-center gap-4 ${
+        isLight
+          ? "bg-white text-black border-black/15 shadow-[0_22px_40px_-32px_rgba(0,0,0,0.3)] hover:shadow-xl"
+          : "bg-[#262626] text-white border-white/15 shadow-[0_22px_40px_-32px_rgba(255,255,255,0.2)] hover:shadow-xl"
+      }`}
     >
-      <VStack spacing={4}>
-        <Box
-          boxSize={{ base: "64px", md: "72px" }}
-          border="1px solid"
-          borderColor={baseColor}
-          borderRadius="full"
-          p={3}
-        >
+      <div className="w-16 h-16 rounded-full border border-current/20 p-3 flex items-center justify-center relative">
+        <div className="relative w-8 h-8">
           <Image
-            src={iconSrc}
+            src={iconSrc.startsWith("/") ? iconSrc : `/${iconSrc}`}
             alt={altText}
-            boxSize="100%"
-            objectFit="contain"
-            filter="grayscale(1)"
+            fill
+            className="object-contain grayscale"
           />
-        </Box>
-        <Text fontSize="lg" fontWeight="bold" color={baseColor}>
-          {titleText}
-        </Text>
-      </VStack>
-      <Text fontSize="sm" color={baseColor} opacity={0.75}>
-        {serviceText}
-      </Text>
-    </Box>
+        </div>
+      </div>
+      <h3 className="text-lg font-bold">{titleText}</h3>
+      <p className="text-sm opacity-75 leading-relaxed">{serviceText}</p>
+    </div>
   );
 };
 

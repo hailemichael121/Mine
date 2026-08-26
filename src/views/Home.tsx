@@ -1,10 +1,6 @@
-import {
-  Box,
-  Flex,
-  HStack,
-  VStack,
-  useBreakpointValue,
-} from "@chakra-ui/react";
+"use client";
+
+import React from "react";
 import HomeContactBtn from "../components/HomeSec/HomeContactBtn";
 import HomeMobileActionBtns from "../components/HomeSec/HomeMobileActionBtns";
 import HomeProfilePhoto from "../components/HomeSec/HomeProfilePhoto";
@@ -13,59 +9,42 @@ import HomeResumeBtn from "../components/HomeSec/HomeResumeBtn";
 import HomeSocialMediaBtn from "../components/HomeSec/HomeSocialMEdiaBtn";
 import GitHubActivity from "../components/shared/GitHubActivity";
 
-const Home = () => {
-  const isMobile = useBreakpointValue({ base: true, md: false });
-
+const Home: React.FC = () => {
   return (
-    <VStack>
-      <HStack
-        backgroundColor="none"
-        display="flex"
-        flexDirection={{ base: "column", md: "row" }}
-        alignItems="center"
-        spacing={{ base: 5, md: 5 }}
-        mt={{ base: "0px", md: "-100px" }}
-        ml={{ base: "0px", md: "200px" }}
-      >
-        <Box width={{ base: "100%", md: "auto" }}>
+    <section className="w-full flex flex-col items-center px-4 sm:px-6 md:px-8 py-6 md:py-12 max-w-7xl mx-auto">
+      <div className="w-full flex flex-col md:flex-row items-center justify-center gap-8 md:gap-14 mt-0 md:-mt-6">
+        {/* Profile Avatar Card on Left */}
+        <div className="flex-shrink-0 flex justify-center">
           <HomeProfilePhoto />
-        </Box>
-        <VStack
-          spacing={{ base: 5, md: 10 }}
-          pb={{ base: "30px", md: "50px" }}
-          width={{ base: "100%", md: "auto" }}
-          textAlign={{ base: "center", md: "left" }}
-          pt={{ base: "10px", md: "140px" }}
-        >
+        </div>
+
+        {/* Hero Details & Actions shifted to right */}
+        <div className="flex flex-col items-center text-center gap-3 pt-2 md:pt-8 md:pl-6 max-w-xl">
           <HomeProfileText />
 
-          <Flex
-            width="100%"
-            justifyContent="center"
-            gap={{ base: "20px", md: "100px" }}
-            p={5}
-            flexDirection={{ base: "column", md: "row" }}
-          >
-            {/* Conditionally render buttons */}
-            {isMobile ? (
+          {/* Action CTA Buttons (thinner, spaced, and centered below text) */}
+          <div className="w-full flex justify-center items-center gap-4 mt-2">
+            <div className="hidden md:flex items-center justify-center gap-4">
+              <HomeResumeBtn />
+              <HomeContactBtn />
+            </div>
+            <div className="w-full md:hidden flex justify-center">
               <HomeMobileActionBtns />
-            ) : (
-              <>
-                <HomeResumeBtn />
-                <HomeContactBtn />
-              </>
-            )}
-          </Flex>
+            </div>
+          </div>
 
-          <Box width={{ base: "100%", md: "50%" }}>
+          {/* Social Links Centered */}
+          <div className="w-full flex justify-center mt-2">
             <HomeSocialMediaBtn />
-          </Box>
-        </VStack>
-      </HStack>
-      <Box width="100%" overflowX="auto">
+          </div>
+        </div>
+      </div>
+
+      {/* GitHub Calendar Activity */}
+      <div className="w-full mt-10 md:mt-16">
         <GitHubActivity />
-      </Box>
-    </VStack>
+      </div>
+    </section>
   );
 };
 

@@ -1,19 +1,14 @@
-import { Box, Text } from "@chakra-ui/react";
+"use client";
 
-const Footer = () => {
+import React from "react";
+
+const Footer: React.FC = () => {
   return (
-    <Box
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      padding="10px"
-      borderRadius="5px"
-    >
-      <Text fontFamily="monospace" fontSize="14px" textAlign="center">
-        Made with <span>❤</span> By Yihun Shekuri
-      </Text>
-    </Box>
+    <footer className="flex flex-col items-center justify-center p-4 rounded text-sm font-mono text-center opacity-70">
+      <p>
+        Made with <span className="text-red-500">❤</span> By Yihun Shekuri
+      </p>
+    </footer>
   );
 };
 

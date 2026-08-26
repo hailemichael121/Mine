@@ -1,15 +1,14 @@
-import { Heading, HStack } from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import { GiPapers } from "react-icons/gi";
 
 const AboutSecHeader: React.FC = () => {
   return (
-    <HStack spacing={3} align="center">
-      <Heading fontSize={{ base: "30px", md: "50px" }} pb={4}>
-        About Me
-      </Heading>
-      <GiPapers fontSize={"25px"} />
-    </HStack>
+    <div className="flex items-center gap-3 pb-4">
+      <h2 className="text-3xl md:text-5xl font-bold tracking-tight">About Me</h2>
+      <GiPapers className="text-2xl text-teal-400" />
+    </div>
   );
 };
 

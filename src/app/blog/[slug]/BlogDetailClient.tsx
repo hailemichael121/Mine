@@ -1,74 +1,55 @@
 "use client";
 
-import { useMemo } from "react";
-import {
-  Box,
-  Heading,
-  Text,
-  Image,
-  VStack,
-  HStack,
-  Tag,
-  Divider,
-  Link as ChakraLink,
-  useColorMode,
-} from "@chakra-ui/react";
+import React, { useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { FaArrowLeft } from "react-icons/fa";
 import { blogPosts, BlogContentBlock } from "@/components/blogsSec/blogsData";
 import NavigationBar from "@/views/NavigationBar";
 import Footer from "@/components/shared/Footer";
 
-const renderBlock = (block: BlogContentBlock, key: number, color: string) => {
+const renderBlock = (block: BlogContentBlock, key: number) => {
   switch (block.type) {
     case "heading":
       return (
-        <Heading key={key} size="md" color={color}>
+        <h3 key={key} className="text-xl md:text-2xl font-bold mt-6 mb-2">
           {block.text}
-        </Heading>
+        </h3>
       );
     case "quote":
       return (
-        <Box
+        <blockquote
           key={key}
-          borderLeft="2px solid"
-          borderColor={color}
-          pl={4}
-          py={2}
-          fontStyle="italic"
-          color={color}
-          opacity={0.85}
+          className="border-l-2 border-teal-400 pl-4 py-2 my-4 italic opacity-90 text-base md:text-lg"
         >
-          “{block.text}”
-        </Box>
+          &ldquo;{block.text}&rdquo;
+        </blockquote>
       );
     case "list":
       return (
-        <VStack key={key} align="start" spacing={2}>
+        <ul key={key} className="flex flex-col gap-2 my-3 pl-2">
           {block.items.map((item, index) => (
-            <HStack key={`${key}-${index}`} align="start" spacing={3}>
-              <Box mt="6px" w="6px" h="6px" borderRadius="full" bg={color} />
-              <Text color={color} opacity={0.85}>
+            <li key={`${key}-${index}`} className="flex items-start gap-2.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 flex-shrink-0" />
+              <span className="text-sm md:text-base opacity-85 leading-relaxed">
                 {item}
-              </Text>
-            </HStack>
+              </span>
+            </li>
           ))}
-        </VStack>
+        </ul>
       );
     default:
       return (
-        <Text key={key} color={color} opacity={0.82} lineHeight="tall">
+        <p key={key} className="text-sm md:text-base opacity-85 leading-relaxed my-2">
           {block.text}
-        </Text>
+        </p>
       );
   }
 };
 
 export default function BlogDetailClient({ slug }: { slug: string }) {
   const router = useRouter();
-  const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
-  const surfaceColor = colorMode === "light" ? "#FFFFFF" : "#262626";
 
   const post = useMemo(
     () => blogPosts.find((item) => item.slug === slug),
@@ -83,118 +64,77 @@ export default function BlogDetailClient({ slug }: { slug: string }) {
     router.replace("/blogs/");
   };
 
-  return (
-    <Box bg={surfaceColor} minH="100vh" color={baseColor}>
-      <NavigationBar />
-      <Box
-        maxW="900px"
-        mx="auto"
-        px={{ base: 5, md: 8 }}
-        py={{ base: 8, md: 12 }}
-      >
-        <ChakraLink
-          as="button"
-          onClick={handleBack}
-          display="inline-flex"
-          alignItems="center"
-          gap={2}
-          color={baseColor}
-          border="1px solid"
-          borderColor={baseColor}
-          borderRadius="full"
-          px={4}
-          py={2}
-          mb={8}
-          _hover={{ textDecoration: "none", opacity: 0.85 }}
+  if (!post) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <h1 className="text-2xl font-bold mb-4">Article Not Found</h1>
+        <Link
+          href="/blogs/"
+          className="px-5 py-2 rounded-full bg-teal-500 text-white font-semibold"
         >
-          ← Back to blogs
-        </ChakraLink>
+          Back to Articles
+        </Link>
+      </div>
+    );
+  }
 
-        {!post ? (
-          <Box
-            border="1px solid"
-            borderColor={baseColor}
-            borderRadius="2xl"
-            p={{ base: 6, md: 10 }}
-            textAlign="center"
+  return (
+    <div className="min-h-screen flex flex-col justify-between">
+      <div>
+        <NavigationBar />
+        <main className="max-w-3xl mx-auto px-5 md:px-8 py-8 md:py-12">
+          {/* Back button */}
+          <button
+            type="button"
+            onClick={handleBack}
+            className="flex items-center gap-2 text-sm font-semibold opacity-75 hover:opacity-100 mb-8 transition-opacity cursor-pointer"
           >
-            <Heading size="lg" mb={3} color={baseColor}>
-              Blog not found
-            </Heading>
-            <Text color={baseColor} opacity={0.7}>
-              The blog entry you’re looking for doesn’t exist yet.
-            </Text>
-            <ChakraLink
-              as={Link}
-              href="/blogs/"
-              mt={4}
-              display="inline-block"
-              color={baseColor}
-              textDecoration="underline"
-            >
-              Browse all articles
-            </ChakraLink>
-          </Box>
-        ) : (
-          <VStack align="start" spacing={{ base: 6, md: 8 }}>
-            <Box
-              w="100%"
-              border="1px solid"
-              borderColor={baseColor}
-              borderRadius="2xl"
-              overflow="hidden"
-            >
-              <Image
-                src={post.image}
-                alt={post.title}
-                w="100%"
-                h="320px"
-                objectFit="cover"
-              />
-            </Box>
+            <FaArrowLeft />
+            <span>Back to all articles</span>
+          </button>
 
-            <VStack align="start" spacing={3} w="100%">
-              <HStack spacing={3} flexWrap="wrap">
-                {post.tags.map((tag) => (
-                  <Tag
-                    key={tag}
-                    variant="outline"
-                    borderColor={baseColor}
-                    color={baseColor}
-                  >
-                    {tag}
-                  </Tag>
-                ))}
-              </HStack>
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {post.tags.map((tag) => (
+              <span
+                key={tag}
+                className="px-3 py-1 text-xs font-semibold rounded-full border border-current opacity-85"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
-              <Heading size="xl" color={baseColor}>
-                {post.title}
-              </Heading>
-              <HStack spacing={4} color={baseColor} opacity={0.7} fontSize="sm">
-                <Text>{post.date}</Text>
-                <Divider
-                  orientation="vertical"
-                  height="12px"
-                  borderColor={baseColor}
-                />
-                <Text>{post.readTime}</Text>
-              </HStack>
-              <Text color={baseColor} opacity={0.8} fontSize="lg">
-                {post.excerpt}
-              </Text>
-            </VStack>
+          {/* Title */}
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+            {post.title}
+          </h1>
 
-            <Divider borderColor={baseColor} opacity={0.2} />
+          {/* Metadata */}
+          <div className="flex items-center gap-4 text-xs font-mono opacity-70 mb-8 pb-4 border-b border-current/15">
+            <span>{post.date}</span>
+            <span>•</span>
+            <span>{post.readTime}</span>
+          </div>
 
-            <VStack align="start" spacing={6} w="100%">
-              {post.content.map((block, index) =>
-                renderBlock(block, index, baseColor),
-              )}
-            </VStack>
-          </VStack>
-        )}
-      </Box>
+          {/* Featured Image */}
+          <div className="relative aspect-video w-full rounded-2xl overflow-hidden mb-10 shadow-lg border border-current/15">
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          {/* Content Body */}
+          <div className="flex flex-col gap-3 leading-relaxed">
+            {post.content.map((block, idx) => renderBlock(block, idx))}
+          </div>
+        </main>
+      </div>
+
       <Footer />
-    </Box>
+    </div>
   );
 }

@@ -1,70 +1,23 @@
-import {
-  Button,
-  useColorMode,
-  HStack,
-  Text,
-  keyframes,
-} from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import { FaPhone } from "react-icons/fa6";
 
-// subtle glowing animation
-const glow = keyframes`
-  0% { box-shadow: 0 0 8px rgba(245,197,66,0.4); }
-  50% { box-shadow: 0 0 16px rgba(245,197,66,0.7); }
-  100% { box-shadow: 0 0 8px rgba(245,197,66,0.4); }
-`;
-
 const HomeContactBtn: React.FC = () => {
-  const { colorMode } = useColorMode();
-  const isLight = colorMode === "light";
-
   const scrollToSection = (sectionId: string) => {
     const section = document.getElementById(sectionId);
     if (section) section.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <Button
+    <button
+      type="button"
       onClick={() => scrollToSection("contacts")}
-      width={{ base: "full", md: "auto" }}
-      borderRadius={{ base: "20px", md: "30% 12px 45px" }}
-      background={isLight ? "#1E2A4A" : "#F5C542"}
-      color={isLight ? "#FFFFFF" : "#0B0F1A"}
-      border="1px solid #F5C542"
-      fontWeight="semibold"
-      fontSize={{ base: "md", md: "lg" }}
-      transition="all 0.4s ease"
-      position="relative"
-      overflow="hidden"
-      _hover={{
-        background: isLight
-          ? "linear-gradient(45deg, #F5C542, #FFD966)"
-          : "linear-gradient(45deg, #FFD966, #E0B93F)",
-        color: "#0B0F1A",
-        transform: "translateY(-3px)",
-        animation: `${glow} 1.5s infinite alternate`,
-      }}
-      _active={{
-        transform: "translateY(0)",
-        boxShadow: "0 0 12px rgba(245,197,66,0.5)",
-      }}
+      className="px-5 py-2 rounded-[20px] md:rounded-[30%_12px_45px] font-bold text-xs md:text-sm relative overflow-hidden transition-all duration-300 border border-[#F5C542] shadow-[0px_3px_8px_rgba(245,197,66,0.35)] hover:-translate-y-0.5 hover:shadow-[0_0_14px_rgba(245,197,66,0.6)] active:translate-y-0 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap bg-[#F5C542] text-black hover:bg-[#E0B93F]"
     >
-      <HStack spacing={3}>
-        <FaPhone
-          style={{
-            transition: "all 0.3s ease",
-          }}
-          className="icon-hover"
-        />{" "}
-        <Text>Contact</Text>
-      </HStack>
-      <style>{`
-        .icon-hover:hover {
-          transform: translateX(4px) rotate(10deg);
-        }
-      `}</style>
-    </Button>
+      <FaPhone className="transition-transform group-hover:rotate-12 text-xs" />
+      <span>Contact</span>
+    </button>
   );
 };
 

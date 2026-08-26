@@ -1,10 +1,5 @@
-import {
-  Box,
-  useColorMode,
-  HStack,
-  VStack,
-  useBreakpointValue,
-} from "@chakra-ui/react";
+"use client";
+
 import React from "react";
 import AboutMeParagraph from "../components/aboutSec/AboutMeParagraph";
 import AboutSecDivider from "../components/aboutSec/AboutSecDivider";
@@ -14,39 +9,25 @@ import AboutSecPersonalDetails from "../components/aboutSec/AboutSecPersonalDeta
 import AboutSecSkills from "../components/aboutSec/AboutSecSkills";
 
 const About: React.FC = () => {
-  const { colorMode } = useColorMode();
-  const isMobile = useBreakpointValue({ base: true, md: false });
-
   return (
-    <VStack
-      bgColor={colorMode === "dark" ? "#222222" : "#FFFFFF"}
-      spacing={6}
-      align="center"
-      p={5}
-    >
-      <HStack
-        spacing={6}
-        justifyContent="center"
-        align="flex-start"
-        direction={isMobile ? "column" : "row"}
-        w="100%"
-      >
-        <VStack spacing={4} w={isMobile ? "100%" : "50%"} align="flex-start">
+    <section className="w-full flex flex-col items-center gap-6 px-4 sm:px-6 md:px-8 md:pl-28 py-10 max-w-7xl mx-auto">
+      <div className="w-full flex flex-col md:flex-row items-start justify-center gap-8 md:gap-12">
+        <div className="w-full md:w-1/2 flex flex-col gap-6">
           <AboutSecHeader />
           <AboutMeParagraph />
-          <Box p={10}>
+          <div className="pt-4">
             <AboutSecPersonalDetails />
-          </Box>
-        </VStack>
-        {!isMobile && (
-          <Box>
-            <AboutSecImage />
-          </Box>
-        )}
-      </HStack>
+          </div>
+        </div>
+
+        <div className="w-full md:w-auto flex justify-center">
+          <AboutSecImage />
+        </div>
+      </div>
+
       <AboutSecDivider />
       <AboutSecSkills />
-    </VStack>
+    </section>
   );
 };
 

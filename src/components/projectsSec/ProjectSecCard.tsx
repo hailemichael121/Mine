@@ -1,21 +1,12 @@
-// components/projectsSec/ProjectSecCard.tsx
+"use client";
+
 import React, { useState } from "react";
-import {
-  Box,
-  Text,
-  Heading,
-  Link as ChakraLink,
-  HStack,
-  Tag,
-  Flex,
-  useColorMode,
-  Icon,
-} from "@chakra-ui/react";
+import { motion } from "framer-motion";
 import { BsGithub } from "react-icons/bs";
 import { GrLink } from "react-icons/gr";
 import { FiChevronRight } from "react-icons/fi";
-import { motion } from "framer-motion";
 import ProjectModal from "./ProjectModal";
+import { useColorMode } from "@/context/ThemeContext";
 
 interface Props {
   title: string;
@@ -42,236 +33,159 @@ const ProjectSecCard: React.FC<Props> = ({
 }) => {
   const { colorMode } = useColorMode();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const baseColor = colorMode === "dark" ? "#FFFFFF" : "#262626";
-  const surfaceColor = colorMode === "dark" ? "#262626" : "#FFFFFF";
+  const isLight = colorMode === "light";
 
   const links = (
-    <HStack spacing={3}>
+    <div className="flex items-center gap-3">
       {sourceLink && (
-        <ChakraLink
+        <a
           href={sourceLink}
-          isExternal
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          color={baseColor}
-          border="1px solid"
-          borderColor={baseColor}
-          borderRadius="full"
-          px={3}
-          py={1}
-          _hover={{ textDecoration: "none", opacity: 0.85 }}
+          className={`px-3 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all hover:opacity-80 ${
+            isLight
+              ? "border-black text-black"
+              : "border-white text-white"
+          }`}
+          title="GitHub Repository"
         >
-          <BsGithub fontSize="20px" />
-        </ChakraLink>
+          <BsGithub className="text-base" />
+        </a>
       )}
       {siteLink && (
-        <ChakraLink
+        <a
           href={siteLink}
-          isExternal
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          color={baseColor}
-          border="1px solid"
-          borderColor={baseColor}
-          borderRadius="full"
-          px={3}
-          py={1}
-          _hover={{ textDecoration: "none", opacity: 0.85 }}
+          className={`px-3 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 transition-all hover:opacity-80 ${
+            isLight
+              ? "border-black text-black"
+              : "border-white text-white"
+          }`}
+          title="Live Site"
         >
-          <GrLink fontSize="20px" />
-        </ChakraLink>
+          <GrLink className="text-base" />
+        </a>
       )}
-    </HStack>
+    </div>
   );
 
   return (
     <>
       {variant === "compact" ? (
-        <Box
-          as="button"
+        <button
           type="button"
-          w="100%"
-          textAlign="left"
-          borderRadius="xl"
-          bg={surfaceColor}
-          border="1px solid"
-          borderColor={baseColor}
-          boxShadow={`0 18px 36px -30px ${baseColor}`}
-          cursor="pointer"
           onClick={() => setIsModalOpen(true)}
-          transition="all 0.3s ease"
-          p={4}
+          className={`w-full text-left p-4 rounded-xl border transition-all duration-300 flex flex-col gap-3 cursor-pointer ${
+            isLight
+              ? "bg-white text-black border-black shadow-[0_18px_36px_-30px_rgba(0,0,0,0.3)]"
+              : "bg-[#262626] text-white border-white shadow-[0_18px_36px_-30px_rgba(255,255,255,0.2)]"
+          }`}
         >
-          <Flex direction="column" gap={3}>
-            <Box>
-              {category && (
-                <Text
-                  fontSize="xs"
-                  color={baseColor}
-                  opacity={0.55}
-                  fontWeight="600"
-                  textTransform="uppercase"
-                  letterSpacing="0.06em"
-                  mb={1}
-                >
-                  {category}
-                </Text>
-              )}
-              <Heading size="sm" mb={1} color={baseColor} noOfLines={1}>
-                {title}
-              </Heading>
-              <Text noOfLines={2} mb={3} color={baseColor} opacity={0.72} fontSize="sm">
-                {description}
-              </Text>
-              <HStack spacing={2} flexWrap="wrap" mb={2}>
-                {tags?.slice(0, 3).map((tag, index) => (
-                  <Tag
-                    key={index}
-                    size="sm"
-                    variant="outline"
-                    borderColor={baseColor}
-                    color={baseColor}
-                    opacity={0.8}
-                    borderRadius="full"
+          <div>
+            {category && (
+              <span className="text-xs opacity-60 font-semibold uppercase tracking-wider block mb-1">
+                {category}
+              </span>
+            )}
+            <h4 className="font-bold text-base truncate mb-1">{title}</h4>
+            <p className="text-xs opacity-75 line-clamp-2 mb-3">{description}</p>
+            {tags && tags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-2">
+                {tags.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2 py-0.5 text-[10px] font-medium rounded-full border border-current opacity-80"
                   >
                     {tag}
-                  </Tag>
+                  </span>
                 ))}
-                {tags && tags.length > 3 && (
-                  <Tag
-                    size="sm"
-                    variant="outline"
-                    borderColor={baseColor}
-                    color={baseColor}
-                    opacity={0.8}
-                    borderRadius="full"
-                  >
+                {tags.length > 3 && (
+                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-full border border-current opacity-80">
                     +{tags.length - 3}
-                  </Tag>
+                  </span>
                 )}
-              </HStack>
-            </Box>
+              </div>
+            )}
+          </div>
 
-            <HStack spacing={2} justify="flex-end">
-              {sourceLink && (
-                <ChakraLink
-                  href={sourceLink}
-                  isExternal
-                  onClick={(e) => e.stopPropagation()}
-                  color={baseColor}
-                  border="1px solid"
-                  borderColor={baseColor}
-                  borderRadius="full"
-                  p={2}
-                  display="inline-flex"
-                  _hover={{ textDecoration: "none", opacity: 0.85 }}
-                >
-                  <BsGithub fontSize="16px" />
-                </ChakraLink>
-              )}
-              {siteLink && (
-                <ChakraLink
-                  href={siteLink}
-                  isExternal
-                  onClick={(e) => e.stopPropagation()}
-                  color={baseColor}
-                  border="1px solid"
-                  borderColor={baseColor}
-                  borderRadius="full"
-                  p={2}
-                  display="inline-flex"
-                  _hover={{ textDecoration: "none", opacity: 0.85 }}
-                >
-                  <GrLink fontSize="16px" />
-                </ChakraLink>
-              )}
-              <Box
-                border="1px solid"
-                borderColor={baseColor}
-                borderRadius="full"
-                p={2}
-                color={baseColor}
-                display="inline-flex"
+          <div className="flex items-center justify-end gap-2 pt-1">
+            {sourceLink && (
+              <a
+                href={sourceLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-1.5 rounded-full border border-current inline-flex hover:opacity-80"
               >
-                <Icon as={FiChevronRight} boxSize={4} />
-              </Box>
-            </HStack>
-          </Flex>
-        </Box>
+                <BsGithub className="text-sm" />
+              </a>
+            )}
+            {siteLink && (
+              <a
+                href={siteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="p-1.5 rounded-full border border-current inline-flex hover:opacity-80"
+              >
+                <GrLink className="text-sm" />
+              </a>
+            )}
+            <span className="p-1.5 rounded-full border border-current inline-flex">
+              <FiChevronRight className="text-sm" />
+            </span>
+          </div>
+        </button>
       ) : (
         <motion.div
-          initial={{ scale: 0.92, opacity: 0 }}
+          initial={{ scale: 0.94, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
           viewport={{ once: true }}
-          whileHover={{ scale: 1.015 }}
+          whileHover={{ scale: 1.015, translateY: -5 }}
+          className="h-full"
         >
-          <Box
-            borderRadius="3xl"
-            overflow="hidden"
-            bg={surfaceColor}
-            border="1px solid"
-            borderColor={baseColor}
-            boxShadow={`0 40px 70px -52px ${baseColor}`}
-            cursor="pointer"
+          <div
             onClick={() => setIsModalOpen(true)}
-            transition="all 0.35s ease"
-            position="relative"
-            _before={{
-              content: '""',
-              position: "absolute",
-              top: "-14px",
-              left: "36px",
-              width: "120px",
-              height: "16px",
-              borderRadius: "999px",
-              border: "1px solid",
-              borderColor: baseColor,
-              bg: surfaceColor,
-              boxShadow: `0 10px 24px -18px ${baseColor}`,
-            }}
-            _after={{
-              content: '""',
-              position: "absolute",
-              inset: "14px",
-              borderRadius: "2xl",
-              border: "1px dashed",
-              borderColor: baseColor,
-              opacity: 0.15,
-              pointerEvents: "none",
-            }}
-            _hover={{
-              transform: "translateY(-5px)",
-              boxShadow: `0 48px 80px -60px ${baseColor}`,
-            }}
+            className={`relative w-full h-full rounded-3xl border p-5 pt-7 cursor-pointer transition-all duration-350 flex flex-col justify-between ${
+              isLight
+                ? "bg-white text-black border-black shadow-[0_40px_70px_-52px_rgba(0,0,0,0.4)] hover:shadow-[0_48px_80px_-60px_rgba(0,0,0,0.5)]"
+                : "bg-[#262626] text-white border-white shadow-[0_40px_70px_-52px_rgba(255,255,255,0.25)] hover:shadow-[0_48px_80px_-60px_rgba(255,255,255,0.35)]"
+            } before:content-[''] before:absolute before:-top-3.5 before:left-9 before:w-28 before:h-4 before:rounded-full before:border before:border-current before:bg-inherit before:shadow-sm after:content-[''] after:absolute after:inset-3.5 after:rounded-2xl after:border after:border-dashed after:border-current after:opacity-15 after:pointer-events-none`}
           >
-            <Box p={5} pt={7} position="relative" zIndex={2}>
-              <Heading size="md" mb={2} color={baseColor}>
+            <div className="relative z-10">
+              <h3 className="text-lg md:text-xl font-bold tracking-tight mb-2">
                 {title}
-              </Heading>
-              <Text noOfLines={3} mb={4} color={baseColor} opacity={0.75}>
+              </h3>
+              <p className="text-sm opacity-75 line-clamp-3 leading-relaxed mb-4">
                 {description}
-              </Text>
+              </p>
 
-              <HStack spacing={2} mb={4} flexWrap="wrap">
-                {tags?.map((tag, index) => (
-                  <Tag
-                    key={index}
-                    size="sm"
-                    variant="outline"
-                    borderColor={baseColor}
-                    color={baseColor}
-                    opacity={0.85}
-                  >
-                    {tag}
-                  </Tag>
-                ))}
-              </HStack>
+              {/* Tags */}
+              {tags && tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 text-xs font-medium rounded-full border border-current opacity-85"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
 
-              {links}
-            </Box>
-          </Box>
+            {/* Links at bottom */}
+            <div className="relative z-10 pt-2">{links}</div>
+          </div>
         </motion.div>
       )}
 
+      {/* Detail Modal */}
       <ProjectModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

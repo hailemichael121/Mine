@@ -1,6 +1,8 @@
-import { Box, Tag, Text, Wrap, useColorMode } from "@chakra-ui/react";
-import ResumeSecCard from "./ResumeSecCard";
+"use client";
+
+import React from "react";
 import { FaCode } from "react-icons/fa";
+import ResumeSecCard from "./ResumeSecCard";
 
 const skillCategories = [
   {
@@ -25,44 +27,33 @@ const skillCategories = [
 ];
 
 const ResumeSecSkills: React.FC = () => {
-  const { colorMode } = useColorMode();
-  const baseColor = colorMode === "light" ? "#262626" : "#FFFFFF";
   return (
-    <Box h="100%" w="100%">
+    <div className="h-full w-full">
       <ResumeSecCard
         title="Technical Skills"
         description={
-          <Box mt={3} h="100%">
+          <div className="flex flex-col gap-4 mt-3">
             {skillCategories.map((category) => (
-              <Box key={category.name} mb={4}>
-                <Text fontWeight="600" mb={2} color={baseColor}>
-                  {category.name}
-                </Text>
-                <Wrap spacing={{ base: 1.5, md: 2 }}>
+              <div key={category.name}>
+                <p className="font-semibold text-sm mb-2">{category.name}</p>
+                <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
-                    <Tag
+                    <span
                       key={skill}
-                      variant="outline"
-                      size="sm"
-                      px={{ base: 2, md: 3 }}
-                      py={1}
-                      borderRadius="full"
-                      borderColor={baseColor}
-                      color={baseColor}
-                      opacity={0.85}
+                      className="px-3 py-1 text-xs font-medium rounded-full border border-current opacity-85"
                     >
                       {skill}
-                    </Tag>
+                    </span>
                   ))}
-                </Wrap>
-              </Box>
+                </div>
+              </div>
             ))}
-          </Box>
+          </div>
         }
-        icon={<FaCode color={baseColor} />}
+        icon={<FaCode />}
         variant="skills"
       />
-    </Box>
+    </div>
   );
 };
 
