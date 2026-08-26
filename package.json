@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && (rm -rf dist && cp -r out dist || true)",
+    "buil": "next build && (rm -rf dist && cp -r out dist || true)",
     "start": "next start",
     "lint": "next lint"
   },
