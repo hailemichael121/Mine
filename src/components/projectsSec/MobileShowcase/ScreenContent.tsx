@@ -15,6 +15,7 @@ export interface MobileProjectData extends MobileAppItem {
   apkLink?: string;
   sourceLink?: string;
   playStoreLink?: string;
+  siteLink?: string;
 }
 
 interface Props {

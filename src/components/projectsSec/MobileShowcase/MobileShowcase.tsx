@@ -7,6 +7,8 @@ import { ScreenContent, MobileProjectData } from "./ScreenContent";
 import { AppDetailsPane } from "./AppDetailsPane";
 import { AppListPane } from "./AppListPane";
 import { ExtraItem } from "./MobileHomeScreen";
+import { useColorMode } from "@/context/ThemeContext";
+import { glassPanelClasses } from "../glassStyles";
 
 interface Props {
   projects: MobileProjectData[];
@@ -23,6 +25,8 @@ const HOME_SCREEN_EXTRAS: ExtraItem[] = [
 ];
 
 export const MobileShowcase: React.FC<Props> = ({ projects }) => {
+  const { colorMode } = useColorMode();
+  const isLight = colorMode === "light";
   const [selectedAppId, setSelectedAppId] = useState<number | null>(projects[0]?.id ?? null);
   const [isLocked, setIsLocked] = useState<boolean>(false);
   const showcaseContainerRef = useRef<HTMLDivElement>(null);
@@ -35,7 +39,6 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   const keepPhoneInView = () => {
     if (showcaseContainerRef.current) {
       const rect = showcaseContainerRef.current.getBoundingClientRect();
-      // If phone top has scrolled out of view, gently scroll it back into view
       if (rect.top < 60) {
         showcaseContainerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
       }
@@ -69,50 +72,66 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   return (
     <div ref={showcaseContainerRef} className="w-full py-4 md:py-8 scroll-mt-24">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-6xl mx-auto flex flex-col gap-8"
       >
-        <div className="w-full flex flex-col items-center gap-8 max-w-4xl mx-auto">
-          {/* 1. Phone Frame on Screen View */}
-          <div className="w-full flex justify-center py-2">
-            <IPhoneFrame
-              isLocked={isLocked}
-              isHomeScreen={selectedAppId === null}
-              onLockToggle={(locked) => setIsLocked(locked)}
-              onHomeBarTap={() => setSelectedAppId(null)}
-            >
-              <ScreenContent
-                selectedApp={selectedApp}
+        <motion.div
+          layout
+          className={`w-full p-4 sm:p-6 lg:p-8 ${glassPanelClasses(isLight, "lg")}`}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+            <div className="flex flex-col items-center gap-6 w-full mx-auto lg:sticky lg:top-24 order-1">
+              <IPhoneFrame
+                isLocked={isLocked}
+                isHomeScreen={selectedAppId === null}
+                onLockToggle={(locked) => setIsLocked(locked)}
+                onHomeBarTap={() => setSelectedAppId(null)}
+              >
+                <ScreenContent
+                  selectedApp={selectedApp}
+                  apps={projects}
+                  extras={HOME_SCREEN_EXTRAS}
+                  onAppSelect={(id) => handleAppSelect(id)}
+                  onDoubleTapLock={() => setIsLocked(true)}
+                />
+              </IPhoneFrame>
+            </div>
+
+            <div className="flex flex-col gap-5 min-w-0 w-full order-2 lg:order-2">
+              {selectedApp ? (
+                <motion.div
+                  key={selectedApp.id}
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className={`p-5 sm:p-8 ${glassPanelClasses(isLight, "md")}`}
+                >
+                  <AppDetailsPane
+                    selectedApp={selectedApp}
+                    onNextApp={handleNextApp}
+                    onPrevApp={handlePrevApp}
+                    onHomeClick={() => setSelectedAppId(null)}
+                  />
+                </motion.div>
+              ) : (
+                <div
+                  className={`p-6 sm:p-8 text-center text-sm opacity-70 ${glassPanelClasses(isLight, "md")}`}
+                >
+                  Tap an app on the phone or choose one below for details, screenshots, and
+                  GitHub or APK links.
+                </div>
+              )}
+
+              <AppListPane
                 apps={projects}
-                extras={HOME_SCREEN_EXTRAS}
+                selectedAppId={selectedAppId}
                 onAppSelect={(id) => handleAppSelect(id)}
-                onDoubleTapLock={() => setIsLocked(true)}
-              />
-            </IPhoneFrame>
-          </div>
-
-          {/* 2. Horizontally Listed Mobile Apps */}
-          <div className="w-full">
-            <AppListPane
-              apps={projects}
-              selectedAppId={selectedAppId}
-              onAppSelect={(id) => handleAppSelect(id)}
-            />
-          </div>
-
-          {/* 3. Mobile Application Details & CTA Buttons */}
-          {selectedApp && (
-            <div className="w-full max-w-2xl bg-gray-50/80 dark:bg-[#1A1A1A]/80 border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-lg">
-              <AppDetailsPane
-                selectedApp={selectedApp}
-                onNextApp={handleNextApp}
-                onPrevApp={handlePrevApp}
-                onHomeClick={() => setSelectedAppId(null)}
               />
             </div>
-          )}
-        </div>
+          </div>
+        </motion.div>
       </motion.div>
     </div>
   );

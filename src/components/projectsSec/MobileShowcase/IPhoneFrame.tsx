@@ -197,10 +197,10 @@ export const IPhoneFrame: React.FC<Props> = ({
             borderRadius: FRAME_CONFIG.borderRadius,
           }}
           onClick={handleScreenClick}
-          className={`relative w-full h-full p-2 sm:p-2.5 overflow-hidden shadow-2xl transition-colors duration-300 ${
+          className={`relative w-full h-full p-2 sm:p-2.5 overflow-hidden transition-colors duration-300 ${
             isLight
-              ? "bg-gradient-to-br from-[#E4E4E7] via-[#B9BABD] to-[#DCDDE0] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.35)]"
-              : "bg-gradient-to-br from-[#3A3A3C] via-[#19191B] to-[#2C2C2E] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]"
+              ? "bg-[#C8C9CC] shadow-[0_28px_64px_rgba(15,23,42,0.28),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-2px_0_rgba(0,0,0,0.08)]"
+              : "bg-[#1C1C1E] shadow-[0_32px_72px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_-2px_0_rgba(0,0,0,0.35)]"
           }`}
         >
           {/* Inner OLED Display */}
