@@ -23,7 +23,6 @@ export const AppListPane: React.FC<Props> = ({
   const selectedIndex = apps.findIndex((a) => a.id === selectedAppId);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
-  const drag = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
   const [page, setPage] = useState(0);
   const [pageCount, setPageCount] = useState(1);
 
@@ -42,40 +41,17 @@ export const AppListPane: React.FC<Props> = ({
   }, [apps.length]);
 
   useEffect(() => {
-    if (selectedAppId && itemRefs.current[selectedAppId]) {
-      itemRefs.current[selectedAppId]?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
+    const el = scrollerRef.current;
+    const item = selectedAppId ? itemRefs.current[selectedAppId] : null;
+    if (!el || !item) return;
+    const target = item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
   }, [selectedAppId]);
 
   const scrollByPage = (dir: -1 | 1) => {
     const el = scrollerRef.current;
     if (!el) return;
     el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
-  };
-
-  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    drag.current = { active: true, startX: event.clientX, scrollLeft: el.scrollLeft, moved: false };
-    el.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const el = scrollerRef.current;
-    if (!el || !drag.current.active) return;
-    const dx = event.clientX - drag.current.startX;
-    if (Math.abs(dx) > 6) drag.current.moved = true;
-    el.scrollLeft = drag.current.scrollLeft - dx;
-  };
-
-  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
-    drag.current.active = false;
-    scrollerRef.current?.releasePointerCapture(event.pointerId);
-    measure();
   };
 
   return (
@@ -107,11 +83,7 @@ export const AppListPane: React.FC<Props> = ({
       <div
         ref={scrollerRef}
         onScroll={measure}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        className="w-full overflow-x-auto pb-1 pt-1 flex items-stretch gap-3 no-scrollbar scroll-smooth snap-x snap-mandatory px-0.5 cursor-grab active:cursor-grabbing touch-pan-x"
+        className="w-full overflow-x-auto pb-1 pt-1 flex items-stretch gap-3 no-scrollbar scroll-smooth snap-x snap-mandatory px-0.5 touch-pan-x"
       >
         {apps.map((app) => {
           const isSelected = app.id === selectedAppId;
@@ -122,13 +94,7 @@ export const AppListPane: React.FC<Props> = ({
                 itemRefs.current[app.id] = el;
               }}
               type="button"
-              onClick={() => {
-                if (drag.current.moved) {
-                  drag.current.moved = false;
-                  return;
-                }
-                onAppSelect(app.id);
-              }}
+              onClick={() => onAppSelect(app.id)}
               className={`flex-shrink-0 snap-start p-3 cursor-pointer flex items-center gap-3 min-w-[200px] sm:min-w-[228px] max-w-[272px] text-left ${glassCardClasses(isLight, isSelected)}`}
             >
               <div

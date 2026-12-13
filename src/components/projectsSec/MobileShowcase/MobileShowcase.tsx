@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { IPhoneFrame } from "./IPhoneFrame";
 import { ScreenContent, MobileProjectData } from "./ScreenContent";
@@ -30,27 +30,16 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   const [selectedAppId, setSelectedAppId] = useState<number | null>(projects[0]?.id ?? null);
   const [imageIndex, setImageIndex] = useState(0);
   const [isLocked, setIsLocked] = useState<boolean>(false);
-  const showcaseContainerRef = useRef<HTMLDivElement>(null);
 
   const selectedApp = useMemo(
     () => projects.find((p) => p.id === selectedAppId) || null,
     [projects, selectedAppId],
   );
 
-  const keepPhoneInView = () => {
-    if (showcaseContainerRef.current) {
-      const rect = showcaseContainerRef.current.getBoundingClientRect();
-      if (rect.top < 60) {
-        showcaseContainerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-  };
-
   const handleAppSelect = (id: number) => {
     setSelectedAppId(id);
     setImageIndex(0);
     setIsLocked(false);
-    keepPhoneInView();
   };
 
   const handleNextApp = () => {
@@ -60,7 +49,6 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     setSelectedAppId(projects[nextIdx].id);
     setImageIndex(0);
     setIsLocked(false);
-    keepPhoneInView();
   };
 
   const handlePrevApp = () => {
@@ -70,11 +58,10 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     setSelectedAppId(projects[prevIdx].id);
     setImageIndex(0);
     setIsLocked(false);
-    keepPhoneInView();
   };
 
   return (
-    <div ref={showcaseContainerRef} className="w-full py-4 md:py-8 scroll-mt-24">
+    <div className="w-full py-4 md:py-8">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -120,10 +107,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                     onPrevApp={handlePrevApp}
                     onHomeClick={() => setSelectedAppId(null)}
                     imageIndex={imageIndex}
-                    onImageSelect={(index) => {
-                      setImageIndex(index);
-                      keepPhoneInView();
-                    }}
+                    onImageSelect={setImageIndex}
                   />
                 </motion.div>
               ) : (
