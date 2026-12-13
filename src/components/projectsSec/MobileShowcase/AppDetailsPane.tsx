@@ -19,6 +19,8 @@ interface Props {
   onNextApp: () => void;
   onPrevApp: () => void;
   onHomeClick: () => void;
+  imageIndex?: number;
+  onImageSelect?: (index: number) => void;
 }
 
 export const AppDetailsPane: React.FC<Props> = ({
@@ -26,6 +28,8 @@ export const AppDetailsPane: React.FC<Props> = ({
   onNextApp,
   onPrevApp,
   onHomeClick,
+  imageIndex = 0,
+  onImageSelect,
 }) => {
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
@@ -85,10 +89,17 @@ export const AppDetailsPane: React.FC<Props> = ({
       {selectedApp.images.length > 0 && (
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5">
           {selectedApp.images.map((src, idx) => (
-            <div
+            <button
               key={src}
-              className={`relative flex-shrink-0 w-[52px] h-[96px] rounded-xl overflow-hidden border ${
-                isLight ? "border-black/10 shadow-sm" : "border-white/15"
+              type="button"
+              onClick={() => onImageSelect?.(idx)}
+              aria-label={`Show screen ${idx + 1} on the phone`}
+              className={`relative flex-shrink-0 w-[52px] h-[96px] rounded-xl overflow-hidden border cursor-pointer transition-transform hover:scale-[1.04] ${
+                idx === imageIndex
+                  ? "ring-2 ring-offset-2 ring-emerald-500 border-transparent scale-[1.04]"
+                  : isLight
+                    ? "border-black/10 shadow-sm"
+                    : "border-white/15"
               }`}
             >
               <Image
@@ -98,7 +109,7 @@ export const AppDetailsPane: React.FC<Props> = ({
                 className="object-cover object-top"
                 sizes="52px"
               />
-            </div>
+            </button>
           ))}
         </div>
       )}

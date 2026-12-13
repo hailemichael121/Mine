@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { MobileProjectData } from "./ScreenContent";
 import { useColorMode } from "@/context/ThemeContext";
 import { glassCardClasses } from "../glassStyles";
@@ -20,7 +21,25 @@ export const AppListPane: React.FC<Props> = ({
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
   const selectedIndex = apps.findIndex((a) => a.id === selectedAppId);
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({});
+  const drag = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
+  const [page, setPage] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
+
+  const measure = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const pages = Math.max(1, Math.ceil(el.scrollWidth / el.clientWidth));
+    setPageCount(pages);
+    setPage(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  useEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [apps.length]);
 
   useEffect(() => {
     if (selectedAppId && itemRefs.current[selectedAppId]) {
@@ -32,18 +51,68 @@ export const AppListPane: React.FC<Props> = ({
     }
   }, [selectedAppId]);
 
+  const scrollByPage = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    drag.current = { active: true, startX: event.clientX, scrollLeft: el.scrollLeft, moved: false };
+    el.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = scrollerRef.current;
+    if (!el || !drag.current.active) return;
+    const dx = event.clientX - drag.current.startX;
+    if (Math.abs(dx) > 6) drag.current.moved = true;
+    el.scrollLeft = drag.current.scrollLeft - dx;
+  };
+
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    drag.current.active = false;
+    scrollerRef.current?.releasePointerCapture(event.pointerId);
+    measure();
+  };
+
   return (
     <div className="flex flex-col gap-3 w-full">
       <div className="flex items-center justify-between w-full px-1">
         <span className="text-xs font-bold uppercase tracking-wider opacity-75">
           Apps ({apps.length})
         </span>
-        <span className="text-xs opacity-55 font-mono">
-          {selectedIndex >= 0 ? `${selectedIndex + 1} / ${apps.length}` : "Select an app"}
-        </span>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Previous apps"
+            onClick={() => scrollByPage(-1)}
+            className="w-8 h-8 rounded-full border border-current/15 flex items-center justify-center hover:bg-current/5"
+          >
+            <FiChevronLeft />
+          </button>
+          <button
+            type="button"
+            aria-label="Next apps"
+            onClick={() => scrollByPage(1)}
+            className="w-8 h-8 rounded-full border border-current/15 flex items-center justify-center hover:bg-current/5"
+          >
+            <FiChevronRight />
+          </button>
+        </div>
       </div>
 
-      <div className="w-full overflow-x-auto pb-1 pt-1 flex items-stretch gap-3 no-scrollbar scroll-smooth snap-x snap-mandatory px-0.5">
+      <div
+        ref={scrollerRef}
+        onScroll={measure}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        className="w-full overflow-x-auto pb-1 pt-1 flex items-stretch gap-3 no-scrollbar scroll-smooth snap-x snap-mandatory px-0.5 cursor-grab active:cursor-grabbing touch-pan-x"
+      >
         {apps.map((app) => {
           const isSelected = app.id === selectedAppId;
           return (
@@ -53,7 +122,13 @@ export const AppListPane: React.FC<Props> = ({
                 itemRefs.current[app.id] = el;
               }}
               type="button"
-              onClick={() => onAppSelect(app.id)}
+              onClick={() => {
+                if (drag.current.moved) {
+                  drag.current.moved = false;
+                  return;
+                }
+                onAppSelect(app.id);
+              }}
               className={`flex-shrink-0 snap-start p-3 cursor-pointer flex items-center gap-3 min-w-[200px] sm:min-w-[228px] max-w-[272px] text-left ${glassCardClasses(isLight, isSelected)}`}
             >
               <div
@@ -83,6 +158,29 @@ export const AppListPane: React.FC<Props> = ({
           );
         })}
       </div>
+
+      {pageCount > 1 && (
+        <div className="flex items-center justify-center gap-1.5" aria-label="App pages">
+          {Array.from({ length: pageCount }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`App page ${i + 1}`}
+              onClick={() => {
+                const el = scrollerRef.current;
+                if (!el) return;
+                el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+              }}
+              className={`h-1.5 rounded-full transition-all ${
+                i === Math.min(page, pageCount - 1) ? "w-5 bg-current" : "w-1.5 bg-current/30"
+              }`}
+            />
+          ))}
+          <span className="sr-only">
+            {selectedIndex >= 0 ? `${selectedIndex + 1} of ${apps.length}` : ""}
+          </span>
+        </div>
+      )}
     </div>
   );
 };

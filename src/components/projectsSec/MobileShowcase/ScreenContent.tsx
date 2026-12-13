@@ -24,6 +24,8 @@ interface Props {
   extras: ExtraItem[];
   onAppSelect: (id: number) => void;
   onDoubleTapLock?: () => void;
+  imageIndex?: number;
+  onImageIndexChange?: (index: number) => void;
 }
 
 export const ScreenContent: React.FC<Props> = ({
@@ -32,8 +34,17 @@ export const ScreenContent: React.FC<Props> = ({
   extras,
   onAppSelect,
   onDoubleTapLock,
+  imageIndex = 0,
+  onImageIndexChange,
 }) => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndex, setCurrentImageIndex] = useState(imageIndex);
+  const activeIndex = onImageIndexChange ? imageIndex : currentImageIndex;
+
+  const setIndex = (next: number | ((prev: number) => number)) => {
+    const resolved = typeof next === "function" ? next(activeIndex) : next;
+    if (onImageIndexChange) onImageIndexChange(resolved);
+    else setCurrentImageIndex(resolved);
+  };
   const [showVideo, setShowVideo] = useState(false);
   const [swipeDirection, setSwipeDirection] = useState<number>(0);
 
@@ -43,13 +54,13 @@ export const ScreenContent: React.FC<Props> = ({
   const handleNextImage = () => {
     if (images.length <= 1) return;
     setSwipeDirection(1);
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    setIndex((prev) => (prev + 1) % images.length);
   };
 
   const handlePrevImage = () => {
     if (images.length <= 1) return;
     setSwipeDirection(-1);
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    setIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
   const handleScreenAreaClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -75,7 +86,7 @@ export const ScreenContent: React.FC<Props> = ({
     );
   }
 
-  const currentImg = images[currentImageIndex];
+  const currentImg = images[Math.min(activeIndex, Math.max(images.length - 1, 0))];
 
   return (
     <div className="w-full h-full relative bg-[#050508] overflow-hidden select-none">
@@ -86,9 +97,9 @@ export const ScreenContent: React.FC<Props> = ({
             <div
               key={idx}
               className={`flex-1 h-[2.5px] rounded-full transition-all duration-200 ${
-                idx === currentImageIndex
+                idx === activeIndex
                   ? "bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
-                  : idx < currentImageIndex
+                  : idx < activeIndex
                   ? "bg-white/75"
                   : "bg-white/20"
               }`}
@@ -151,7 +162,7 @@ export const ScreenContent: React.FC<Props> = ({
           <div className="relative w-full h-full">
             <AnimatePresence initial={false} custom={swipeDirection}>
               <motion.div
-                key={currentImageIndex}
+                key={activeIndex}
                 custom={swipeDirection}
                 initial={{ opacity: 0, x: swipeDirection * 40 }}
                 animate={{ opacity: 1, x: 0 }}

@@ -28,6 +28,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
   const [selectedAppId, setSelectedAppId] = useState<number | null>(projects[0]?.id ?? null);
+  const [imageIndex, setImageIndex] = useState(0);
   const [isLocked, setIsLocked] = useState<boolean>(false);
   const showcaseContainerRef = useRef<HTMLDivElement>(null);
 
@@ -47,6 +48,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
 
   const handleAppSelect = (id: number) => {
     setSelectedAppId(id);
+    setImageIndex(0);
     setIsLocked(false);
     keepPhoneInView();
   };
@@ -56,6 +58,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     const currentIdx = projects.findIndex((p) => p.id === selectedAppId);
     const nextIdx = (currentIdx + 1) % projects.length;
     setSelectedAppId(projects[nextIdx].id);
+    setImageIndex(0);
     setIsLocked(false);
     keepPhoneInView();
   };
@@ -65,6 +68,7 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
     const currentIdx = projects.findIndex((p) => p.id === selectedAppId);
     const prevIdx = (currentIdx - 1 + projects.length) % projects.length;
     setSelectedAppId(projects[prevIdx].id);
+    setImageIndex(0);
     setIsLocked(false);
     keepPhoneInView();
   };
@@ -95,6 +99,8 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                   extras={HOME_SCREEN_EXTRAS}
                   onAppSelect={(id) => handleAppSelect(id)}
                   onDoubleTapLock={() => setIsLocked(true)}
+                  imageIndex={imageIndex}
+                  onImageIndexChange={setImageIndex}
                 />
               </IPhoneFrame>
             </div>
@@ -113,6 +119,8 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                     onNextApp={handleNextApp}
                     onPrevApp={handlePrevApp}
                     onHomeClick={() => setSelectedAppId(null)}
+                    imageIndex={imageIndex}
+                    onImageSelect={setImageIndex}
                   />
                 </motion.div>
               ) : (

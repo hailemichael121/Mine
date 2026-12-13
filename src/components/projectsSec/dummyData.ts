@@ -235,7 +235,7 @@ export const projects = [
       "/images/ProjectsImage/aura3.png",
     ],
     tags: ["NextJs", "Mental Health", "Community Support"],
-    siteLink: "https://aura-community.netlify.app/",
+    siteLink: "https://www.auramentalhealth.org/",
   },
   {
     id: 4,
