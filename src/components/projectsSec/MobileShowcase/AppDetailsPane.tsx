@@ -87,14 +87,15 @@ export const AppDetailsPane: React.FC<Props> = ({
       </p>
 
       {selectedApp.images.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-0.5 px-0.5">
           {selectedApp.images.map((src, idx) => (
             <button
-              key={src}
+              key={`${src}-${idx}`}
               type="button"
               onClick={() => onImageSelect?.(idx)}
+              aria-pressed={idx === imageIndex}
               aria-label={`Show screen ${idx + 1} on the phone`}
-              className={`relative flex-shrink-0 w-[52px] h-[96px] rounded-xl overflow-hidden border cursor-pointer transition-transform hover:scale-[1.04] ${
+              className={`relative flex-shrink-0 w-[72px] h-[128px] rounded-xl overflow-hidden border cursor-pointer transition-transform hover:scale-[1.04] active:scale-[0.98] ${
                 idx === imageIndex
                   ? "ring-2 ring-offset-2 ring-emerald-500 border-transparent scale-[1.04]"
                   : isLight
@@ -106,8 +107,8 @@ export const AppDetailsPane: React.FC<Props> = ({
                 src={src}
                 alt={`${selectedApp.title} screen ${idx + 1}`}
                 fill
-                className="object-cover object-top"
-                sizes="52px"
+                className="object-cover object-top pointer-events-none"
+                sizes="72px"
               />
             </button>
           ))}

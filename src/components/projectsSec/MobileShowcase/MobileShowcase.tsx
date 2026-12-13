@@ -120,7 +120,10 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                     onPrevApp={handlePrevApp}
                     onHomeClick={() => setSelectedAppId(null)}
                     imageIndex={imageIndex}
-                    onImageSelect={setImageIndex}
+                    onImageSelect={(index) => {
+                      setImageIndex(index);
+                      keepPhoneInView();
+                    }}
                   />
                 </motion.div>
               ) : (
