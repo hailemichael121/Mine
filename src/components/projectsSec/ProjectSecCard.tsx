@@ -17,6 +17,7 @@ interface Props {
   siteLink?: string;
   sourceLink?: string;
   category?: string;
+  featured?: boolean;
   variant?: "card" | "compact";
 }
 
@@ -29,6 +30,7 @@ const ProjectSecCard: React.FC<Props> = ({
   siteLink,
   sourceLink,
   category,
+  featured,
   variant = "card",
 }) => {
   const { colorMode } = useColorMode();
@@ -150,13 +152,22 @@ const ProjectSecCard: React.FC<Props> = ({
         >
           <div
             onClick={() => setIsModalOpen(true)}
-            className={`relative w-full h-full rounded-3xl border p-5 pt-7 cursor-pointer transition-all duration-350 flex flex-col justify-between ${
+            className={`relative w-full h-full rounded-[28px] border p-6 cursor-pointer transition-all duration-300 flex flex-col justify-between backdrop-blur-2xl backdrop-saturate-150 hover:-translate-y-0.5 ${
               isLight
-                ? "bg-white text-black border-black shadow-[0_40px_70px_-52px_rgba(0,0,0,0.4)] hover:shadow-[0_48px_80px_-60px_rgba(0,0,0,0.5)]"
-                : "bg-[#262626] text-white border-white shadow-[0_40px_70px_-52px_rgba(255,255,255,0.25)] hover:shadow-[0_48px_80px_-60px_rgba(255,255,255,0.35)]"
-            } before:content-[''] before:absolute before:-top-3.5 before:left-9 before:w-28 before:h-4 before:rounded-full before:border before:border-current before:bg-inherit before:shadow-sm after:content-[''] after:absolute after:inset-3.5 after:rounded-2xl after:border after:border-dashed after:border-current after:opacity-15 after:pointer-events-none`}
+                ? "bg-white/[0.82] text-black border-white/90 shadow-[0_18px_48px_rgba(15,23,42,0.1),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(15,23,42,0.04)] hover:shadow-[0_22px_56px_rgba(15,23,42,0.14)]"
+                : "bg-white/[0.07] text-white border-white/14 shadow-[0_22px_56px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)] hover:shadow-[0_26px_64px_rgba(0,0,0,0.58)]"
+            }`}
           >
             <div className="relative z-10">
+              {featured && (
+                <span
+                  className={`inline-block mb-2 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full ${
+                    isLight ? "bg-black/5 text-black/70" : "bg-white/10 text-white/80"
+                  }`}
+                >
+                  Featured
+                </span>
+              )}
               <h3 className="text-lg md:text-xl font-bold tracking-tight mb-2">
                 {title}
               </h3>

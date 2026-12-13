@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "packageManager": "pnpm@9.15.4",
   "scripts": {
+    "clean": "rm -rf .next out dist",
     "dev": "next dev",
+    "dev:clean": "rm -rf .next && next dev",
     "build": "next build && (rm -rf dist && cp -r out dist || true)",
     "buil": "next build && (rm -rf dist && cp -r out dist || true)",
     "start": "next start",

@@ -8,6 +8,7 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiGrid,
+  FiExternalLink,
 } from "react-icons/fi";
 import { BsGithub } from "react-icons/bs";
 import { MobileProjectData } from "./ScreenContent";
@@ -35,11 +36,10 @@ export const AppDetailsPane: React.FC<Props> = ({
 
   return (
     <div className="flex flex-col gap-5 w-full">
-      {/* App Header & Icon */}
       <div className="flex items-center gap-4 w-full">
         <div
-          className={`relative w-16 h-16 rounded-[20px] overflow-hidden border shadow-lg flex-shrink-0 ${
-            isLight ? "border-black/20" : "border-white/20"
+          className={`relative w-[72px] h-[72px] rounded-[22px] overflow-hidden border flex-shrink-0 shadow-[0_8px_24px_rgba(0,0,0,0.12)] ${
+            isLight ? "border-black/10" : "border-white/15"
           }`}
         >
           <Image
@@ -52,14 +52,16 @@ export const AppDetailsPane: React.FC<Props> = ({
         <div className="flex-1 min-w-0">
           <div className="mb-1">
             <span
-              className={`px-2.5 py-0.5 text-xs font-bold rounded-full text-white ${
-                selectedApp.status === "wip" ? "bg-amber-500" : "bg-emerald-500"
+              className={`px-2.5 py-1 text-[10px] font-bold rounded-full uppercase tracking-wide ${
+                selectedApp.status === "wip"
+                  ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                  : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
               }`}
             >
-              {selectedApp.status === "wip" ? "In Progress" : "Live Release"}
+              {selectedApp.status === "wip" ? "In progress" : "Live"}
             </span>
           </div>
-          <h3 className="text-xl font-bold truncate">{selectedApp.title}</h3>
+          <h3 className="text-2xl font-semibold tracking-tight truncate">{selectedApp.title}</h3>
         </div>
       </div>
 
@@ -68,7 +70,7 @@ export const AppDetailsPane: React.FC<Props> = ({
         {selectedApp.tags.map((tag, idx) => (
           <span
             key={idx}
-            className="px-2.5 py-0.5 text-xs font-medium rounded-full border border-current opacity-80"
+            className="px-2.5 py-1 text-xs font-medium rounded-full border border-current/15 bg-current/[0.04]"
           >
             {tag}
           </span>
@@ -79,6 +81,27 @@ export const AppDetailsPane: React.FC<Props> = ({
       <p className="text-sm opacity-80 leading-relaxed">
         {selectedApp.description}
       </p>
+
+      {selectedApp.images.length > 0 && (
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5 -mx-0.5 px-0.5">
+          {selectedApp.images.map((src, idx) => (
+            <div
+              key={src}
+              className={`relative flex-shrink-0 w-[52px] h-[96px] rounded-xl overflow-hidden border ${
+                isLight ? "border-black/10 shadow-sm" : "border-white/15"
+              }`}
+            >
+              <Image
+                src={src}
+                alt={`${selectedApp.title} screen ${idx + 1}`}
+                fill
+                className="object-cover object-top"
+                sizes="52px"
+              />
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Key Highlights */}
       {selectedApp.features.length > 0 && (
@@ -104,8 +127,8 @@ export const AppDetailsPane: React.FC<Props> = ({
             href={selectedApp.apkLink}
             target="_blank"
             rel="noopener noreferrer"
-            className={`w-full py-2.5 px-4 rounded-full flex items-center justify-center gap-2 text-sm font-semibold shadow-md transition-opacity hover:opacity-90 ${
-              isLight ? "bg-black text-white" : "bg-white text-black"
+            className={`w-full py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 text-sm font-semibold transition-all hover:scale-[1.01] active:scale-[0.99] shadow-[0_8px_24px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.2)] ${
+              isLight ? "bg-neutral-900 text-white" : "bg-white/95 text-neutral-900"
             }`}
           >
             <FiDownload />
@@ -113,16 +136,27 @@ export const AppDetailsPane: React.FC<Props> = ({
           </a>
         )}
 
-        <div className="flex items-center gap-2 w-full">
+        <div className="flex flex-wrap items-center gap-2 w-full">
+          {selectedApp.siteLink && (
+            <a
+              href={selectedApp.siteLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 min-w-[140px] py-2.5 px-3 rounded-2xl border border-current/15 bg-current/[0.03] text-xs font-semibold flex items-center justify-center gap-2 hover:bg-current/[0.06] transition-colors"
+            >
+              <FiExternalLink />
+              <span>Live site</span>
+            </a>
+          )}
           {selectedApp.sourceLink && (
             <a
               href={selectedApp.sourceLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-2 px-3 rounded-full border border-current text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-80 transition-opacity"
+              className="flex-1 min-w-[140px] py-2.5 px-3 rounded-2xl border border-current/15 bg-current/[0.03] text-xs font-semibold flex items-center justify-center gap-2 hover:bg-current/[0.06] transition-colors"
             >
               <BsGithub />
-              <span>GitHub Code</span>
+              <span>GitHub</span>
             </a>
           )}
 

@@ -6,6 +6,7 @@ import ProjectSecCard from "../components/projectsSec/ProjectSecCard";
 import ProjectSecCategory from "../components/projectsSec/ProjectSecCategory";
 import ProjectSecHeader from "../components/projectsSec/ProjectSecHeader";
 import { projects } from "../components/projectsSec/dummyData";
+import { compareProjectsForShowcase } from "../components/projectsSec/projectSort";
 import MobileShowcase from "../components/projectsSec/MobileShowcase/MobileShowcase";
 
 const INITIAL_VISIBLE_MOBILE = 4;
@@ -32,20 +33,34 @@ const Projects: React.FC = () => {
     [],
   );
 
+  const withFeaturedFirst = <T extends { id: number }>(list: T[]) =>
+    [...list].sort((a, b) =>
+      compareProjectsForShowcase(
+        a as { id: number; featured?: boolean; showcaseOrder?: number },
+        b as { id: number; featured?: boolean; showcaseOrder?: number },
+      ),
+    );
+
   const filteredProjects = useMemo(() => {
     if (activeCategory === "Web")
-      return projects.filter((p) => isWebProject(p.category));
+      return withFeaturedFirst(projects.filter((p) => isWebProject(p.category)));
     if (activeCategory === "Mobile")
-      return projects.filter((p) => isMobileProject(p.category));
+      return withFeaturedFirst(projects.filter((p) => isMobileProject(p.category)));
     if (activeCategory === "Others")
       return projects.filter((p) => isOthersProject(p.category));
-    return projects.filter((project) => project.category === activeCategory);
+    return withFeaturedFirst(projects.filter((project) => project.category === activeCategory));
   }, [activeCategory]);
 
   const mobileShowcaseProjects = useMemo(
     () =>
       projects
         .filter((p) => isMobileProject(p.category))
+        .sort((a, b) =>
+          compareProjectsForShowcase(
+            a as { id: number; featured?: boolean; showcaseOrder?: number },
+            b as { id: number; featured?: boolean; showcaseOrder?: number },
+          ),
+        )
         .map((p) => ({
           id: p.id,
           title: p.title,
@@ -60,6 +75,7 @@ const Projects: React.FC = () => {
           features: (((p as unknown) as Record<string, unknown>).features as string[]) || [],
           tags: p.tags,
           sourceLink: ((p as unknown) as Record<string, unknown>).sourceLink as string | undefined,
+          siteLink: ((p as unknown) as Record<string, unknown>).siteLink as string | undefined,
         })),
     [],
   );
@@ -104,6 +120,9 @@ const Projects: React.FC = () => {
                   siteLink={((project as unknown) as Record<string, unknown>).siteLink as string | undefined}
                   sourceLink={((project as unknown) as Record<string, unknown>).sourceLink as string | undefined}
                   category={project.category}
+                  featured={
+                    ((project as unknown) as Record<string, unknown>).featured === true
+                  }
                 />
               </motion.div>
             ))}
