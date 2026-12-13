@@ -67,7 +67,7 @@ const Projects: React.FC = () => {
           category: "Mobile" as const,
           status: ((p as unknown) as Record<string, unknown>).status as "live" | "wip" || "live",
           description: p.description,
-          icon: ((p as unknown) as Record<string, unknown>).icon as string || "/images/mobile/mezgebe_sbhat.png",
+          icon: ((p as unknown) as Record<string, unknown>).icon as string || "/images/mobile/velum.png",
           apkLink: ((p as unknown) as Record<string, unknown>).apkLink as string | undefined,
           playStoreLink: ((p as unknown) as Record<string, unknown>).playStoreLink as string | undefined,
           images: p.images,

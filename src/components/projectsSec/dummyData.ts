@@ -109,7 +109,6 @@ export const projects = [
     description:
       "Offline construction document controller — letters, material submittals, and consultant responses, with phone-to-desktop .replyline sync and optional audit reporting.",
     icon: "/images/mobile/replyline.png",
-    apkLink: undefined,
     images: [
       "/images/mobile/replyline/screen_01.webp",
       "/images/mobile/replyline/screen_02.webp",
@@ -160,7 +159,6 @@ export const projects = [
     description:
       "ቤተ-ዕንዚራ — searchable offline Begena hymn library: 336 hymns in 29 sections, parsed from the printed book with Amharic reader and audio links.",
     icon: "/images/mobile/bete_enzira.png",
-    apkLink: undefined,
     images: [
       "/images/mobile/bete_enzira/screen_01.webp",
       "/images/mobile/bete_enzira/screen_02.webp",
@@ -174,7 +172,6 @@ export const projects = [
       "Capacitor Android release pipeline",
     ],
     tags: ["Capacitor", "React", "Amharic", "Hymnal"],
-    sourceLink: undefined,
   },
   {
     id: 19,
@@ -185,7 +182,7 @@ export const projects = [
     description:
       "ማኅሌተ ጽጌ — Ethiopian Orthodox hymn library with PNG page reader, Telegram-hosted audio zema, and optional desktop shell.",
     icon: "/images/mobile/mahlete_tsige.png",
-    apkLink: undefined,
+    apkLink: "/downloads/MahleteTsige-release-universal.apk",
     images: [
       "/images/mobile/mahlete_tsige/screen_01.webp",
       "/images/mobile/mahlete_tsige/screen_02.webp",
@@ -198,7 +195,6 @@ export const projects = [
       "Kifl-based navigation & favorites",
     ],
     tags: ["Capacitor", "Electron", "Telegram", "Reader"],
-    sourceLink: undefined,
   },
   {
     id: 1,
