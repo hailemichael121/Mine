@@ -11,12 +11,16 @@ interface Props {
   apps: MobileProjectData[];
   selectedAppId: number | null;
   onAppSelect: (id: number) => void;
+  className?: string;
+  hint?: string;
 }
 
 export const AppListPane: React.FC<Props> = ({
   apps,
   selectedAppId,
   onAppSelect,
+  className = "",
+  hint,
 }) => {
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
@@ -55,7 +59,10 @@ export const AppListPane: React.FC<Props> = ({
   };
 
   return (
-    <div className="flex flex-col gap-3 w-full">
+    <div className={`flex flex-col gap-3 w-full ${className}`.trim()}>
+      {hint ? (
+        <p className="text-xs sm:text-sm opacity-70 leading-relaxed px-0.5 lg:hidden">{hint}</p>
+      ) : null}
       <div className="flex items-center justify-between w-full px-1">
         <span className="text-xs font-bold uppercase tracking-wider opacity-75">
           Apps ({apps.length})

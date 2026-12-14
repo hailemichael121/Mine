@@ -27,7 +27,7 @@ const HOME_SCREEN_EXTRAS: ExtraItem[] = [
 export const MobileShowcase: React.FC<Props> = ({ projects }) => {
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
-  const [selectedAppId, setSelectedAppId] = useState<number | null>(projects[0]?.id ?? null);
+  const [selectedAppId, setSelectedAppId] = useState<number | null>(null);
   const [imageIndex, setImageIndex] = useState(0);
   const [isLocked, setIsLocked] = useState<boolean>(false);
 
@@ -72,13 +72,24 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
           layout
           className={`w-full p-4 sm:p-6 lg:p-8 ${glassPanelClasses(isLight, "lg")}`}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
-            <div className="flex flex-col items-center gap-6 w-full mx-auto lg:sticky lg:top-24 order-1">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] gap-6 lg:gap-12 items-start">
+            <AppListPane
+              className="order-1 lg:order-3 lg:col-start-2 min-w-0"
+              apps={projects}
+              selectedAppId={selectedAppId}
+              onAppSelect={(id) => handleAppSelect(id)}
+              hint="Pick an app to open it in the preview phone."
+            />
+
+            <div className="flex flex-col items-center gap-6 w-full mx-auto lg:sticky lg:top-24 order-2 lg:order-1 lg:col-start-1 lg:row-start-1 lg:row-span-2">
               <IPhoneFrame
                 isLocked={isLocked}
                 isHomeScreen={selectedAppId === null}
                 onLockToggle={(locked) => setIsLocked(locked)}
-                onHomeBarTap={() => setSelectedAppId(null)}
+                onHomeBarTap={() => {
+                  setSelectedAppId(null);
+                  setImageIndex(0);
+                }}
               >
                 <ScreenContent
                   selectedApp={selectedApp}
@@ -90,9 +101,13 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                   onImageIndexChange={setImageIndex}
                 />
               </IPhoneFrame>
+              <p className="lg:hidden text-center text-xs opacity-60 max-w-[280px] leading-relaxed">
+                Interactive preview — same icons as a real home screen. Tap an app in the row
+                above or on the phone.
+              </p>
             </div>
 
-            <div className="flex flex-col gap-5 min-w-0 w-full order-2 lg:order-2">
+            <div className="flex flex-col gap-5 min-w-0 w-full order-3 lg:order-2 lg:col-start-2 lg:row-start-1">
               {selectedApp ? (
                 <motion.div
                   key={selectedApp.id}
@@ -105,25 +120,22 @@ export const MobileShowcase: React.FC<Props> = ({ projects }) => {
                     selectedApp={selectedApp}
                     onNextApp={handleNextApp}
                     onPrevApp={handlePrevApp}
-                    onHomeClick={() => setSelectedAppId(null)}
+                    onHomeClick={() => {
+                      setSelectedAppId(null);
+                      setImageIndex(0);
+                    }}
                     imageIndex={imageIndex}
                     onImageSelect={setImageIndex}
                   />
                 </motion.div>
               ) : (
                 <div
-                  className={`p-6 sm:p-8 text-center text-sm opacity-70 ${glassPanelClasses(isLight, "md")}`}
+                  className={`hidden lg:block p-6 sm:p-8 text-center text-sm opacity-70 ${glassPanelClasses(isLight, "md")}`}
                 >
-                  Tap an app on the phone or choose one below for details, screenshots, and
-                  GitHub or APK links.
+                  Choose an app from the list, or tap an icon on the phone home screen, for
+                  details, screenshots, and download links.
                 </div>
               )}
-
-              <AppListPane
-                apps={projects}
-                selectedAppId={selectedAppId}
-                onAppSelect={(id) => handleAppSelect(id)}
-              />
             </div>
           </div>
         </motion.div>
