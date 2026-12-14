@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useId } from "react";
 import { useColorMode } from "@/context/ThemeContext";
+import { contactFieldClasses, contactMutedText } from "./contactStyles";
 
 interface Props {
   label: string;
@@ -11,13 +12,15 @@ interface Props {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => void;
   error: string;
-  placeholder?: string;
   type?: string;
   isTextArea?: boolean;
   isDisabled?: boolean;
+  autoComplete?: string;
+  rows?: number;
+  placeholder?: string;
 }
 
-const FloatingLabelInput: React.FC<Props> = ({
+const FormLabelWithError: React.FC<Props> = ({
   label,
   name,
   value,
@@ -26,29 +29,33 @@ const FloatingLabelInput: React.FC<Props> = ({
   type = "text",
   isTextArea = false,
   isDisabled = false,
+  autoComplete,
+  rows = 6,
+  placeholder,
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const { colorMode } = useColorMode();
   const isLight = colorMode === "light";
+  const id = useId();
+  const errorId = `${id}-error`;
 
-  const isLifted = Boolean(value || isFocused);
+  const fieldClass = contactFieldClasses(isLight, {
+    error: Boolean(error),
+    focused: isFocused,
+  });
 
   return (
-    <div className="relative w-full mt-4 flex flex-col">
+    <div className="flex w-full flex-col gap-1.5">
       <label
-        htmlFor={name}
-        className={`absolute left-3 transition-all duration-200 pointer-events-none z-10 font-medium ${
-          isLifted
-            ? "top-1 text-[11px] text-teal-400 font-bold"
-            : "top-1/2 -translate-y-1/2 text-sm text-gray-400"
-        }`}
+        htmlFor={id}
+        className={`text-[11px] font-medium tracking-wide uppercase ${contactMutedText(isLight)}`}
       >
         {label}
       </label>
 
       {!isTextArea ? (
         <input
-          id={name}
+          id={id}
           name={name}
           type={type}
           value={value}
@@ -56,39 +63,35 @@ const FloatingLabelInput: React.FC<Props> = ({
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           disabled={isDisabled}
-          className={`w-full min-w-[260px] sm:min-w-[300px] h-[56px] pt-4 px-3 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-1 focus:ring-teal-400 ${
-            error ? "border-red-500" : "border-gray-300 dark:border-gray-700"
-          } ${
-            isLight
-              ? "bg-[#d6d6d6]/50 text-black focus:bg-white"
-              : "bg-[#1A1A1A] text-white focus:bg-[#222222]"
-          } ${isFocused ? "shadow-[4px_5px_4px_#E47580]" : ""}`}
+          autoComplete={autoComplete}
+          placeholder={placeholder}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
+          className={`${fieldClass} h-11`}
         />
       ) : (
         <textarea
-          id={name}
+          id={id}
           name={name}
           value={value}
           onChange={onChange}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          rows={4}
+          rows={rows}
           disabled={isDisabled}
-          className={`w-full min-w-[260px] sm:min-w-[300px] pt-5 px-3 rounded-lg border text-sm font-medium transition-all focus:outline-none focus:ring-1 focus:ring-teal-400 ${
-            error ? "border-red-500" : "border-gray-300 dark:border-gray-700"
-          } ${
-            isLight
-              ? "bg-[#d6d6d6]/50 text-black focus:bg-white"
-              : "bg-[#1A1A1A] text-white focus:bg-[#222222]"
-          } ${isFocused ? "shadow-[4px_5px_4px_#E47580]" : ""}`}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
+          className={`${fieldClass} min-h-[140px] resize-y py-3 leading-relaxed`}
         />
       )}
 
-      {error && (
-        <span className="text-xs text-red-500 mt-1 font-medium">{error}</span>
-      )}
+      {error ? (
+        <p id={errorId} className="text-xs font-medium text-red-500/90">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 };
 
-export default FloatingLabelInput;
+export default FormLabelWithError;

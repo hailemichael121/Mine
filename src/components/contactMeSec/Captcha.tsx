@@ -2,45 +2,56 @@
 
 import React, { useState, useEffect } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
+import { useColorMode } from "@/context/ThemeContext";
+import { contactMutedText } from "./contactStyles";
 
 interface CaptchaProps {
   onVerify: (isVerified: boolean) => void;
-  isDisabled?: boolean;
+  showHint?: boolean;
 }
 
-const Captcha: React.FC<CaptchaProps> = ({ onVerify }) => {
+const Captcha: React.FC<CaptchaProps> = ({ onVerify, showHint = false }) => {
   const [isVerified, setIsVerified] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { colorMode } = useColorMode();
+  const isLight = colorMode === "light";
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const handleCaptchaChange = (token: string | null) => {
-    if (token) {
-      setIsVerified(true);
-      onVerify(true);
-    } else {
-      setIsVerified(false);
-      onVerify(false);
-    }
+    const verified = Boolean(token);
+    setIsVerified(verified);
+    onVerify(verified);
   };
 
   return (
-    <div className="w-full flex flex-col items-center gap-2 my-2 min-h-[78px]">
-      {mounted ? (
-        <ReCAPTCHA
-          sitekey="6LePgrkqAAAAAArc6ZeYcz-u6rws1jPz8-Bqbe0J"
-          onChange={handleCaptchaChange}
-        />
-      ) : (
-        <div className="w-[304px] h-[78px] rounded bg-gray-100 dark:bg-gray-800 animate-pulse" />
-      )}
-      {!isVerified && (
-        <p className="text-xs text-amber-500 font-medium">
-          Please complete the CAPTCHA to proceed.
+    <div className="flex w-full flex-col gap-2">
+      <span
+        className={`text-[11px] font-medium tracking-wide uppercase ${contactMutedText(isLight)}`}
+      >
+        Verification
+      </span>
+      <div className="flex w-full justify-start overflow-hidden rounded-md">
+        {mounted ? (
+          <ReCAPTCHA
+            sitekey="6LePgrkqAAAAAArc6ZeYcz-u6rws1jPz8-Bqbe0J"
+            onChange={handleCaptchaChange}
+          />
+        ) : (
+          <div
+            className={`h-[78px] w-[304px] animate-pulse rounded-md border ${
+              isLight ? "border-slate-200" : "border-white/15"
+            }`}
+          />
+        )}
+      </div>
+      {showHint && !isVerified ? (
+        <p className={`text-xs ${contactMutedText(isLight)}`}>
+          Complete verification to send your message.
         </p>
-      )}
+      ) : null}
     </div>
   );
 };

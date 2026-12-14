@@ -11,8 +11,12 @@ node_modules
 dist
 dist-ssr
 out
+.netlify
 .next
 *.local
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*

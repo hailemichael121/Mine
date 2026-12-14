@@ -1,28 +1,33 @@
 "use client";
 
 import React, { useState } from "react";
+import { useColorMode } from "@/context/ThemeContext";
 import { validateForm } from "./formValidation";
 import { ContactFormValues, initialFormValues } from "./formTypes";
 import FormLabelWithError from "./FormLabelWithError";
 import ContactSecFormSubmitButton from "./ContactSecFormSubmitButton";
 import Captcha from "./Captcha";
-
-const FORMSPREE_URL = "https://formspree.io/f/mdkdpjyg";
+import { CONTACT_FORM_ENDPOINT } from "@/config/siteContact";
+import { contactMutedText } from "./contactStyles";
 
 const ContactForm: React.FC = () => {
+  const { colorMode } = useColorMode();
+  const isLight = colorMode === "light";
+
   const [formValues, setFormValues] =
     useState<ContactFormValues>(initialFormValues);
   const [errors, setErrors] = useState<ContactFormValues>(initialFormValues);
   const [isCaptchaValid, setIsCaptchaValid] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
+  const [submitAttempted, setSubmitAttempted] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
 
-  const handleCaptchaVerify = (isValid: boolean) => {
-    setIsCaptchaValid(isValid);
+  const isFormValid = (validationErrors: ContactFormValues) => {
+    const { _hp: _honeypot, ...fieldErrors } = validationErrors;
+    return Object.values(fieldErrors).every((err) => err === "");
   };
 
   const handleInputChange = (
@@ -32,12 +37,9 @@ const ContactForm: React.FC = () => {
     setFormValues({ ...formValues, [name]: value });
   };
 
-  const isFormValid = (validationErrors: ContactFormValues) => {
-    return Object.values(validationErrors).every((err) => err === "");
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitAttempted(true);
     setIsLoading(true);
     setStatusMessage(null);
 
@@ -47,28 +49,45 @@ const ContactForm: React.FC = () => {
     if (!isFormValid(validationErrors) || !isCaptchaValid) {
       setStatusMessage({
         type: "error",
-        text: "Please fill out all fields correctly and complete the CAPTCHA.",
+        text: "Check the fields below and complete verification.",
       });
       setIsLoading(false);
       return;
     }
 
+    const meta = {
+      page:
+        typeof window !== "undefined"
+          ? window.location.pathname || "/contact"
+          : "/contact",
+      tz:
+        typeof Intl !== "undefined"
+          ? Intl.DateTimeFormat().resolvedOptions().timeZone
+          : undefined,
+    };
+
     try {
-      const response = await fetch(FORMSPREE_URL, {
+      const response = await fetch(CONTACT_FORM_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(formValues),
+        body: JSON.stringify({ ...formValues, meta }),
       });
 
-      if (response.ok) {
+      const payload = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+
+      if (response.ok && payload?.ok !== false) {
         setStatusMessage({
           type: "success",
-          text: "Thank you for your message! I'll get back to you shortly.",
+          text: "Message sent — I'll reply as soon as I can.",
         });
         setFormValues(initialFormValues);
+        setSubmitAttempted(false);
       } else {
         throw new Error("Form submission error");
       }
@@ -76,7 +95,7 @@ const ContactForm: React.FC = () => {
       console.error(err);
       setStatusMessage({
         type: "error",
-        text: "Something went wrong sending your message. Please try again later.",
+        text: "Could not send right now. Try again or email me directly.",
       });
     }
 
@@ -84,95 +103,93 @@ const ContactForm: React.FC = () => {
   };
 
   return (
-    <div className="w-full p-4 rounded-xl">
-      <form onSubmit={handleSubmit} className="w-full">
-        <div className="flex flex-col md:flex-row gap-6 w-full items-start">
-          {/* Left column: Captcha + Name + Email + Subject */}
-          <div className="flex flex-col flex-1 w-full gap-2">
-            <Captcha onVerify={handleCaptchaVerify} />
-            <FormLabelWithError
-              label="Name"
-              name="name"
-              value={formValues.name}
-              onChange={handleInputChange}
-              error={errors.name}
-              placeholder="Your Name"
-            />
-            <FormLabelWithError
-              label="Email"
-              name="email"
-              type="email"
-              value={formValues.email}
-              onChange={handleInputChange}
-              error={errors.email}
-              placeholder="Your Email"
-            />
-            <FormLabelWithError
-              label="Subject"
-              name="subject"
-              value={formValues.subject}
-              onChange={handleInputChange}
-              error={errors.subject}
-              placeholder="Subject"
-            />
-          </div>
+    <div className="w-full max-w-lg lg:max-w-xl">
+      <div className="mb-5">
+        <h3 className="text-base font-semibold tracking-tight sm:text-lg">
+          Send a message
+        </h3>
+        <p className={`mt-1.5 text-sm leading-relaxed ${contactMutedText(isLight)}`}>
+          How to reach you can be email, Telegram, or phone in one line. I
+          typically respond within a couple of days.
+        </p>
+      </div>
 
-          {/* Right column: Message + Tooltip Info + Submit Button */}
-          <div className="flex flex-col flex-1 w-full gap-4">
-            <div className="relative w-full">
-              <FormLabelWithError
-                label="Message"
-                name="message"
-                value={formValues.message}
-                onChange={handleInputChange}
-                error={errors.message}
-                placeholder="Your Message"
-                isTextArea
-              />
+      <form onSubmit={handleSubmit} className="relative flex w-full flex-col gap-4">
+        <input
+          type="text"
+          name="_hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={formValues._hp}
+          onChange={handleInputChange}
+          className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden"
+          aria-hidden
+        />
 
-              {/* Requirement Tooltip Icon */}
-              <div className="absolute top-1 right-0 z-20">
-                <button
-                  type="button"
-                  onMouseEnter={() => setShowTooltip(true)}
-                  onMouseLeave={() => setShowTooltip(false)}
-                  onClick={() => setShowTooltip((p) => !p)}
-                  className="w-5 h-5 rounded-full bg-teal-500 hover:bg-teal-400 text-white text-xs font-bold flex items-center justify-center shadow-sm cursor-pointer"
-                >
-                  i
-                </button>
-                {showTooltip && (
-                  <div className="absolute right-0 bottom-full mb-2 w-48 p-2.5 rounded-lg bg-black/90 text-white text-xs shadow-xl border border-white/10 z-30 pointer-events-none">
-                    <ul className="list-disc pl-3.5 space-y-0.5">
-                      <li>Name: ≥ 3 chars</li>
-                      <li>Email: valid email</li>
-                      <li>Subject: ≥ 8 chars</li>
-                      <li>Message: ≥ 15 chars</li>
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
+        <FormLabelWithError
+          label="Name"
+          name="name"
+          value={formValues.name}
+          onChange={handleInputChange}
+          error={submitAttempted ? errors.name : ""}
+          autoComplete="name"
+        />
 
-            {statusMessage && (
-              <div
-                className={`p-3 rounded-lg text-xs font-medium w-full text-center ${
-                  statusMessage.type === "success"
-                    ? "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30"
-                    : "bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30"
-                }`}
-              >
-                {statusMessage.text}
-              </div>
-            )}
+        <FormLabelWithError
+          label="How to reach you"
+          name="reach"
+          value={formValues.reach}
+          onChange={handleInputChange}
+          error={submitAttempted ? errors.reach : ""}
+          autoComplete="email"
+          placeholder="you@email.com, @telegram, or +251…"
+        />
 
-            <div className="pt-2">
-              <ContactSecFormSubmitButton
-                isDisabled={!isCaptchaValid || !isFormValid(errors)}
-                isLoading={isLoading}
-              />
-            </div>
-          </div>
+        <FormLabelWithError
+          label="Subject"
+          name="subject"
+          value={formValues.subject}
+          onChange={handleInputChange}
+          error={submitAttempted ? errors.subject : ""}
+        />
+
+        <FormLabelWithError
+          label="Message"
+          name="message"
+          value={formValues.message}
+          onChange={handleInputChange}
+          error={submitAttempted ? errors.message : ""}
+          isTextArea
+          rows={6}
+        />
+
+        <Captcha
+          onVerify={setIsCaptchaValid}
+          showHint={submitAttempted && !isCaptchaValid}
+        />
+
+        {statusMessage ? (
+          <p
+            role="status"
+            className={`rounded-md border px-3 py-2 text-sm ${
+              statusMessage.type === "success"
+                ? isLight
+                  ? "border-slate-300 text-slate-700"
+                  : "border-white/20 text-white/75"
+                : isLight
+                  ? "border-red-300 text-red-800"
+                  : "border-red-500/40 text-red-200"
+            }`}
+          >
+            {statusMessage.text}
+          </p>
+        ) : null}
+
+        <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between pt-1">
+          <p className={`text-xs ${contactMutedText(isLight)}`}>
+            Reach: email · @telegram · +phone (use , or / for several)
+          </p>
+          <ContactSecFormSubmitButton isDisabled={false} isLoading={isLoading} />
         </div>
       </form>
     </div>

@@ -10,7 +10,8 @@
     "build": "next build && (rm -rf dist && cp -r out dist || true)",
     "buil": "next build && (rm -rf dist && cp -r out dist || true)",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "netlify:env:push": "node scripts/push-env-to-netlify.mjs"
   },
   "dependencies": {
     "@fontsource/ruslan-display": "^5.0.23",

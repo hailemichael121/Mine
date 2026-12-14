@@ -1,13 +1,17 @@
 export interface ContactFormValues {
   name: string;
-  email: string;
+  /** Email, @telegram, t.me/…, and/or phone — comma or / separated. */
+  reach: string;
   subject: string;
   message: string;
+  /** Honeypot — must stay empty (bots only). */
+  _hp: string;
 }
 
 export const initialFormValues: ContactFormValues = {
   name: "",
-  email: "",
+  reach: "",
   subject: "",
   message: "",
+  _hp: "",
 };

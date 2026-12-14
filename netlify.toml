@@ -1,6 +1,12 @@
 [build]
   command = "pnpm build"
   publish = "out"
+  functions = "netlify/functions"
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200

@@ -90,6 +90,31 @@ More on [portfolio](https://yihun.netlify.app/)
 
 [![committers.top badge](https://user-badge.committers.top/ethiopia/hailemichael121.svg)](https://user-badge.committers.top/ethiopia/hailemichael121)
 
+## Contact form (Netlify)
+
+The contact form posts to `/api/contact`, which runs a Netlify Function and forwards submissions to Telegram.
+
+Put secrets in **`.env.local`** (see `.env.example`), then push to Netlify from the terminal:
+
+```bash
+cd /home/yihun/Desktop/Mine
+export NETLIFY_AUTH_TOKEN="nfp_…"   # https://app.netlify.com/user/applications#personal-access-tokens
+export NETLIFY_SITE_ID="…"          # Site configuration → General → Site ID
+pnpm run netlify:env:push
+# optional: pnpm run netlify:env:push -- --deploy
+```
+
+Or set variables manually under **Netlify → Site configuration → Environment variables**:
+
+- `TELEGRAM_BOT_TOKEN` — bot token from [@BotFather](https://t.me/BotFather)
+- `TELEGRAM_CHAT_ID` — your group/channel chat id (e.g. `-100…`)
+
+For local testing:
+
+`node --env-file=.env.local scripts/test-contact-telegram.mjs`
+
+Use `netlify dev` if you want to exercise the full form + function locally.
+
 ---
 
 ⭐️ *Thanks for stopping by. Explore the repos, or reach out if you want to build something.*

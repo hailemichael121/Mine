@@ -1,27 +1,22 @@
 import { ContactFormValues } from "./formTypes";
+import { isReachValid } from "./parseReach";
 
-// Helper function to validate email format
-export const validateEmail = (email: string): boolean => {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-};
-
-// Main form validation function
 export const validateForm = (values: ContactFormValues): ContactFormValues => {
   const errors: ContactFormValues = {
     name: "",
-    email: "",
+    reach: "",
     subject: "",
     message: "",
+    _hp: "",
   };
 
-  // Updated name validation to allow spaces and require at least 3 characters
   if (!/^[a-zA-Z\s]{3,}$/.test(values.name)) {
     errors.name = "Name must be at least 3 characters and can include spaces.";
   }
 
-  if (!validateEmail(values.email)) {
-    errors.email = "Invalid email format.";
+  if (!isReachValid(values.reach)) {
+    errors.reach =
+      "Use email, @telegram, t.me/username, or phone. Separate with , or /.";
   }
 
   if (values.subject.length < 8) {
